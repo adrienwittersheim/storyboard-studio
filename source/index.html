@@ -154,17 +154,21 @@
 </div></div>
 
 <div id="format-modal" class="format-modal-overlay" style="display:none;">
-  <div class="format-modal">
+  <div class="format-modal new-project-dialog">
     <h3>Nouveau storyboard</h3>
-    <label class="field-label" for="new-project-name">Nom du projet</label><input id="new-project-name" class="new-project-name" type="text" placeholder="Ex. Campagne de lancement" maxlength="200" /><label class="field-label" for="new-project-client">Client <span style="font-weight:400">· facultatif</span></label><input id="new-project-client" class="new-project-name" maxlength="120" placeholder="Nom du client" /><span class="field-label">Format des frames</span>
-    <div class="format-choices">
+    <div class="new-project-fields">
+      <div class="new-project-field"><label class="field-label" for="new-project-name">Nom du projet</label><input id="new-project-name" class="new-project-name" type="text" placeholder="Ex. Campagne de lancement" maxlength="200" /></div>
+      <div class="new-project-field"><label class="field-label" for="new-project-client">Client <span>· facultatif</span></label><input id="new-project-client" class="new-project-name" maxlength="120" placeholder="Nom du client" /></div>
+    </div>
+    <span class="field-label new-project-format-label" id="new-project-format-label">Format des frames</span>
+    <div class="format-choices" role="group" aria-labelledby="new-project-format-label">
       <button type="button" class="format-choice selected" data-ratio="16/9" aria-pressed="true">
-        <div class="format-choice-preview" style="width:80px;height:45px;"></div>
-        <span>16 / 9 — Horizontal</span>
+        <span class="format-choice-preview" aria-hidden="true"></span>
+        <span class="format-choice-text"><strong>16:9</strong><span>Horizontal</span><small>2 frames par page</small></span>
       </button>
       <button type="button" class="format-choice" data-ratio="9/16" aria-pressed="false">
-        <div class="format-choice-preview" style="width:45px;height:80px;"></div>
-        <span>9 / 16 — Vertical</span>
+        <span class="format-choice-preview" aria-hidden="true"></span>
+        <span class="format-choice-text"><strong>9:16</strong><span>Vertical</span><small>3 frames par page</small></span>
       </button>
     </div>
     <div class="format-modal-actions">
