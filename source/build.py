@@ -7,7 +7,7 @@ Markers in index.html / app.js / fonts.css:
   @@raw:path@@         file contents as text
   @@datajs:path@@      data:application/javascript;base64,… of the file
   @@b64:path@@         base64 of the file
-  @@font:path@@        data:font/ttf;base64,… of the file
+  @@font:path@@        data:font/ttf (or woff2);base64,… of the file
 """
 import base64, os, re, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -16,7 +16,7 @@ def read(path, binary=False):
         return f.read()
 def b64(path): return base64.b64encode(read(path, True)).decode()
 def expand(text):
-    text = re.sub(r'@@font:([^@]+)@@', lambda m: 'data:font/ttf;base64,' + b64(m.group(1)), text)
+    text = re.sub(r'@@font:([^@]+)@@', lambda m: 'data:font/' + ('woff2' if m.group(1).endswith('.woff2') else 'ttf') + ';base64,' + b64(m.group(1)), text)
     text = re.sub(r'@@datajs:([^@]+)@@', lambda m: 'data:application/javascript;base64,' + b64(m.group(1)), text)
     text = re.sub(r'@@b64:([^@]+)@@', lambda m: b64(m.group(1)), text)
     return text

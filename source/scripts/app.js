@@ -3952,6 +3952,8 @@ bindUpgradeEvents();
 bindV12Events();
 bindHomeLibraryEvents();
 bindSelectMenus();
+// The title field is sized by measuring its text, so measure again once Inter has loaded
+document.fonts?.ready.then(() => { if (isEditorOpen()) fitProjectName(); });
 showHome().then(() => { if (!homeProjects.length) showOnboardingIfNeeded(); }).catch(err => { console.error(err); showToast(tr("Impossible de lire les projets. Autorisez le stockage de ce navigateur.")); });
 
 if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
