@@ -297,10 +297,9 @@ html[data-theme=dark] .desktop-window-button[data-toggle-theme]{transform:rotate
 .home-title-group{display:flex;flex-direction:column;gap:12px;min-width:0}
 .home-folder-back{align-self:flex-start;height:28px;padding:0 12px;border-radius:var(--r-ctl);background:var(--tile);color:var(--text-2);font:500 12.5px/1 var(--sans)}
 .home-folder-back:hover{color:var(--text)}
-.home-intro h2{font:700 46px/.8 var(--sans);letter-spacing:-.01em;overflow-wrap:anywhere}
-/* Inter has no small caps: they are drawn as smaller capitals, a little heavier
-   and more open, so their strokes and colour match the full capitals */
-.home-intro h2 .sc-small{font-size:.75em;font-weight:780;letter-spacing:.04em;text-transform:uppercase}
+.home-intro h2{font:700 46px/.8 var(--sans);letter-spacing:-.03em;overflow-wrap:anywhere}
+/* Dark mode is set aside for now: its switches are hidden */
+[data-toggle-theme]{display:none!important}
 .home-heading-tools{display:flex;align-items:flex-end;gap:14px}
 #home-folder-options{width:36px;height:36px;background:var(--tile)}
 .home-total{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
