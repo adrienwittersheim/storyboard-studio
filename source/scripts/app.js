@@ -3057,7 +3057,7 @@ function renderProductGallery() {
  if(sort==='created')projects.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
  if(sort==='client')projects.sort((a,b)=>(a.client||'').localeCompare(b.client||'',uiLanguage)||(a.name||'').localeCompare(b.name||'',uiLanguage));
  const caption=folder?.name||(homeFolderId===HOME_UNFILED?tr('Sans dossier'):{active:tr('Projets'),archived:tr('Archivés'),trash:tr('Corbeille')}[projectFilter]);
- for(const id of ['home-section-label','home-heading'])document.getElementById(id).textContent=caption;
+ document.getElementById('home-section-label').textContent=caption;setSmallCapsTitle(document.getElementById('home-heading'),caption);
  document.getElementById('project-total-label').textContent=tr('projets');document.getElementById('project-total').textContent=String(group.length).padStart(2,'0');
  document.getElementById('home-result-count').textContent=tr('{0} projet{1}',projects.length,projects.length!==1?'s':'');
  document.getElementById('home-folder-back').classList.toggle('hidden',!homeFolderId);
@@ -3551,6 +3551,18 @@ const HOME_UNFILED = 'unfiled';
 const HOME_NEW_FOLDER = '__new__';
 const HOME_DRAG_TYPE = 'application/x-storyboard-project';
 
+// Small caps by hand (Inter has none): capitals stay full size, every other run
+// is wrapped and set as smaller capitals by the stylesheet.
+function setSmallCapsTitle(el, text) {
+  el.textContent = '';
+  for (const part of String(text).match(/\p{Lu}+|[^\p{Lu}]+/gu) || []) {
+    if (/\p{Lu}/u.test(part)) { el.append(part); continue; }
+    const small = document.createElement('span');
+    small.className = 'sc-small';
+    small.textContent = part;
+    el.appendChild(small);
+  }
+}
 function homeIcon(name) { return uiIcon(name); }
 
 
