@@ -1330,15 +1330,10 @@ function createFrameElement(frame, index) {
     </div>
     <div class="frame-card-footer"><span class="frame-source"></span><div class="frame-footer-actions"><button type="button" class="btn btn-ghost-text btn-move-prev" title="Move earlier (Alt + ←)" aria-label="Move earlier">←</button><button type="button" class="btn btn-ghost-text btn-move-next" title="Move later (Alt + →)" aria-label="Move later">→</button>
       <button type="button" class="btn btn-ghost-text btn-duplicate-frame" data-frame-id="${frame.id}" title="Duplicate frame" aria-label="Duplicate frame">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-          <rect x="5" y="5" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.3"/>
-          <path d="M3 11V4a1 1 0 011-1h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>
+        ${uiIcon("copy")}
       </button>
       <button type="button" class="btn btn-danger-text btn-delete-frame" data-frame-id="${frame.id}" title="Delete frame" aria-label="Delete frame">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-          <path d="M3 5h10M6 5V3h4v2M5 5v7h6V5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        ${uiIcon("trash")}
       </button>
     </div></div>
   `:`
@@ -1395,15 +1390,10 @@ function createFrameElement(frame, index) {
     </div>
     <div class="frame-card-footer"><span class="frame-source"></span><div class="frame-footer-actions"><button type="button" class="btn btn-ghost-text btn-move-prev" title="Déplacer avant (Alt + ←)" aria-label="Déplacer avant">←</button><button type="button" class="btn btn-ghost-text btn-move-next" title="Déplacer après (Alt + →)" aria-label="Déplacer après">→</button>
       <button type="button" class="btn btn-ghost-text btn-duplicate-frame" data-frame-id="${frame.id}" title="Dupliquer la frame" aria-label="Dupliquer la frame">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-          <rect x="5" y="5" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.3"/>
-          <path d="M3 11V4a1 1 0 011-1h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        </svg>
+        ${uiIcon("copy")}
       </button>
       <button type="button" class="btn btn-danger-text btn-delete-frame" data-frame-id="${frame.id}" title="Supprimer la frame" aria-label="Supprimer la frame">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-          <path d="M3 5h10M6 5V3h4v2M5 5v7h6V5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        ${uiIcon("trash")}
       </button>
     </div></div>
   `);
@@ -2527,13 +2517,8 @@ function storePreference(key, value) {
   try { localStorage.setItem(key, value); } catch (_) { /* Preferences are optional. */ }
 }
 function uiIcon(name) {
-  const paths = {
-    ...PRODUCT_ICON_PATHS,
-    copy:'<rect x="8" y="8" width="11" height="11" rx="2"/><path d="M14 4H5a1 1 0 0 0-1 1v9"/>',
-    trash:'<path d="M4 6h14M8 6V3h6v3M6 6l1 13h8l1-13M9 10v5M13 10v5"/>',
-    film:'<rect x="3" y="4" width="16" height="14" rx="2"/><path d="M3 8h16M3 14h16M7 4v4M15 4v4M7 14v4M15 14v4"/>',
-  };
-  return `<svg class="ui-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.film}</svg>`;
+  const paths = PRODUCT_ICON_PATHS;
+  return `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.film}</svg>`;
 }
 
 async function buildProjectList() {
@@ -2979,18 +2964,43 @@ function bindWorkspaceEvents() {
 }
 
 // ── Product edition: local project lifecycle, recovery and document preview ──
+// One icon set for the whole studio: 20px grid, one stroke, filled dots as accents.
 const PRODUCT_ICON_PATHS = {
-  grid:'<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="13" y="3" width="6" height="6" rx="1"/><rect x="3" y="13" width="6" height="6" rx="1"/><rect x="13" y="13" width="6" height="6" rx="1"/>',
-  archive:'<rect x="3" y="3" width="16" height="4" rx="1"/><path d="M5 7v12h12V7M9 11h4"/>',
-  restore:'<path d="M4 9a8 8 0 1 1 0 6M4 3v6h6"/>',
-  help:'<circle cx="11" cy="11" r="8"/><path d="M8.5 8a2.6 2.6 0 1 1 4.3 2c-1 .7-1.8 1.1-1.8 2.5M11 16h.01"/>',
-  theme:'<path d="M18 13A8 8 0 0 1 9 4a8 8 0 1 0 9 9Z"/>',
-  arrow:'<path d="m9 5 6 6-6 6"/>', left:'<path d="m13 5-6 6 6 6"/>',
-  download:'<path d="M11 3v11m-4-4 4 4 4-4M4 15v4h14v-4"/>',
-  eye:'<path d="M2 11s3-6 9-6 9 6 9 6-3 6-9 6-9-6-9-6Z"/><circle cx="11" cy="11" r="2.5"/>',
-  close:'<path d="m6 6 10 10M16 6 6 16"/>',
-  replace:'<path d="M18 8a7.5 7.5 0 0 0-13-3M4 2v5h5M4 14a7.5 7.5 0 0 0 13 3m1 3v-5h-5"/>',
-  expand:'<path d="M8 3H3v5M14 3h5v5M3 14v5h5M19 14v5h-5"/>',
+  plus:'<path d="M10 4.5v11M4.5 10h11"/>',
+  close:'<path d="m5.5 5.5 9 9m0-9-9 9"/>',
+  arrow:'<path d="m8 5 5 5-5 5"/>',
+  left:'<path d="m12 5-5 5 5 5"/>',
+  grid:'<path d="M3.5 3.5h5v5h-5zM11.5 3.5h5v5h-5zM3.5 11.5h5v5h-5zM11.5 11.5h5v5h-5z"/>',
+  archive:'<path d="M3 4h14v3.5H3zM4.5 7.5V16h11V7.5"/><circle cx="10" cy="11" r="1" fill="currentColor" stroke="none"/>',
+  trash:'<path d="M3.5 5.5h13M7.5 5.5v-2h5v2M5.25 5.5l.9 11h7.7l.9-11"/>',
+  restore:'<path d="M4.6 12.2A5.75 5.75 0 1 0 5.9 6M4.5 3.5V7H8"/>',
+  help:'<circle cx="10" cy="10" r="7"/><path d="M8 8.1a2 2 0 1 1 2.9 1.8c-.6.3-.9.7-.9 1.3v.3"/><circle cx="10" cy="13.9" r=".85" fill="currentColor" stroke="none"/>',
+  theme:'<circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13Z" fill="currentColor" stroke="none"/>',
+  download:'<path d="M10 3.5v9M6.5 9 10 12.5 13.5 9M3.5 13.5v3h13v-3"/>',
+  upload:'<path d="M10 12.5v-9M6.5 7 10 3.5 13.5 7M3.5 13.5v3h13v-3"/>',
+  eye:'<path d="M2.5 10S5 5 10 5s7.5 5 7.5 5-2.5 5-7.5 5-7.5-5-7.5-5Z"/><circle cx="10" cy="10" r="1.6" fill="currentColor" stroke="none"/>',
+  replace:'<path d="M15.6 8.2A6 6 0 0 0 5 6.3M4.5 3v3.5H8M4.4 11.8A6 6 0 0 0 15 13.7M15.5 17v-3.5H12"/>',
+  expand:'<path d="M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4"/>',
+  copy:'<path d="M7 7h9.5v9.5H7z"/><path d="M13 7V3.5H3.5V13H7"/>',
+  film:'<path d="M3 4.5h14v11H3zM3 8h14M3 12h14"/>',
+  image:'<path d="M3 4.5h14v11H3z"/><path d="m3 13 4-3.5 3 2.5 2.5-2 4.5 3.5"/><circle cx="12.75" cy="7.75" r="1.1" fill="currentColor" stroke="none"/>',
+  folder:'<path d="M3 5h5l1.5 2H17v9H3z"/>',
+  more:'<circle cx="5" cy="10" r="1.15" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1.15" fill="currentColor" stroke="none"/>',
+  move:'<path d="M3 5h5l1.5 2H17v9H3z"/><path d="M7.5 11.5h5M10.5 9.5l2 2-2 2"/>',
+  rename:'<path d="m12.5 4 3.5 3.5L7.5 16H4v-3.5zM10.5 6l3.5 3.5"/>',
+  pen:'<path d="m12.5 4 3.5 3.5L7.5 16H4v-3.5zM10.5 6l3.5 3.5"/>',
+  eraser:'<path d="m3.75 11.5 7.5-7.5 4.75 4.75-6.75 6.75H7.75zM7.5 8l4.5 4.5M9.5 16.5h7"/>',
+  line:'<path d="m5 15 10-10"/><circle cx="4.5" cy="15.5" r="1.25" fill="currentColor" stroke="none"/><circle cx="15.5" cy="4.5" r="1.25" fill="currentColor" stroke="none"/>',
+  arrowline:'<path d="m4.5 15.5 11-11M8.5 4.5h7v7"/>',
+  rect:'<path d="M3.5 5.5h13v9h-13z"/>',
+  ellipse:'<ellipse cx="10" cy="10" rx="6.75" ry="4.75"/>',
+  undo:'<path d="M7 5 4 8l3 3"/><path d="M4 8h7.5a4.25 4.25 0 0 1 0 8.5H9"/>',
+  redo:'<path d="m13 5 3 3-3 3"/><path d="M16 8H8.5a4.25 4.25 0 0 0 0 8.5H11"/>',
+  play:'<path d="M6.5 4.5v11l9-5.5z"/>',
+  panel:'<path d="M3 4.5h14v11H3zM12 4.5v11"/><circle cx="14.5" cy="7.5" r=".8" fill="currentColor" stroke="none"/>',
+  search:'<circle cx="8.75" cy="8.75" r="5.25"/><path d="m12.5 12.5 4 4"/>',
+  external:'<path d="M8.5 4.5h-4v11h11v-4M11.5 4h4.5v4.5M16 4l-7 7"/>',
+  device:'<path d="M3 4.5h14v9H3zM7 16.5h6M10 13.5v3"/>'
 };
 function projectStatusLabel(status){return {draft:tr("En préparation"),review:tr("À présenter"),approved:tr("Validé")}[status] || tr("En préparation");}
 let projectFilter = 'active';
@@ -3541,17 +3551,7 @@ const HOME_UNFILED = 'unfiled';
 const HOME_NEW_FOLDER = '__new__';
 const HOME_DRAG_TYPE = 'application/x-storyboard-project';
 
-function homeIcon(name) {
- const paths = {
-  plus:'<path d="M11 4v14M4 11h14"/>',
-  folder:'<path d="M3 6h6l2 3h8v10H3V6Z"/>',
-  more:'<circle cx="5" cy="11" r="1"/><circle cx="11" cy="11" r="1"/><circle cx="17" cy="11" r="1"/>',
-  image:'<rect x="3" y="4" width="16" height="14"/><circle cx="8" cy="9" r="1.5"/><path d="m5 16 4-4 3 3 3-5 3 6"/>',
-  move:'<path d="M3 7h7l2 3h7v9H3V7Zm10-5 4 3-4 3M8 5h9"/>',
-  rename:'<path d="m5 17 1-5L16 2l4 4-10 10-5 1ZM14 4l4 4M3 21h16"/>'
- };
- return paths[name] ? `<svg class="ui-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">${paths[name]}</svg>` : uiIcon(name);
-}
+function homeIcon(name) { return uiIcon(name); }
 
 
 
@@ -3828,6 +3828,122 @@ function bindHomeLibraryEvents() {
  window.addEventListener('focus',refresh);if(homeLibraryChannel)homeLibraryChannel.onmessage=refresh;
 }
 
+// ══════════════════════════════════════════════════════════
+// MENUS — each native <select> stays the source of truth (value,
+// options, change events); a drawn trigger and list replace its OS menu.
+// ══════════════════════════════════════════════════════════
+const NATIVE_SELECT_VALUE = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+const NATIVE_SELECT_INDEX = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'selectedIndex');
+let selectMenuState = null;
+
+function enhanceSelect(select) {
+  if (select.dataset.enhanced) return;
+  select.dataset.enhanced = 'true';
+  const wrap = document.createElement('span');
+  wrap.className = 'select' + (select.classList.contains('home-folder-mobile') ? ' home-folder-mobile' : '');
+  select.parentNode.insertBefore(wrap, select);
+  wrap.appendChild(select);
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'select-trigger';
+  trigger.setAttribute('aria-haspopup', 'listbox');
+  trigger.setAttribute('aria-expanded', 'false');
+  trigger.innerHTML = '<span class="select-value"></span>';
+  wrap.appendChild(trigger);
+  select.tabIndex = -1;
+  select.setAttribute('aria-hidden', 'true');
+  const sync = () => {
+    const option = select.options[select.selectedIndex];
+    const text = option ? option.textContent.trim() : '';
+    const name = select.getAttribute('aria-label') || select.labels?.[0]?.firstChild?.textContent?.trim() || '';
+    trigger.querySelector('.select-value').textContent = text;
+    trigger.setAttribute('aria-label', name ? `${name} : ${text}` : text);
+    trigger.disabled = select.disabled;
+  };
+  Object.defineProperty(select, 'value', { configurable:true, get() { return NATIVE_SELECT_VALUE.get.call(this); }, set(v) { NATIVE_SELECT_VALUE.set.call(this, v); sync(); } });
+  Object.defineProperty(select, 'selectedIndex', { configurable:true, get() { return NATIVE_SELECT_INDEX.get.call(this); }, set(v) { NATIVE_SELECT_INDEX.set.call(this, v); sync(); } });
+  new MutationObserver(sync).observe(select, { childList:true, subtree:true, characterData:true, attributes:true });
+  select.addEventListener('change', sync);
+  select.addEventListener('focus', () => trigger.focus());
+  trigger.addEventListener('click', () => selectMenuState?.trigger === trigger ? closeSelectMenu(true) : openSelectMenu(select, trigger));
+  trigger.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openSelectMenu(select, trigger); } });
+  sync();
+}
+
+function openSelectMenu(select, trigger) {
+  closeSelectMenu();
+  closeHomeMenu();
+  const menu = document.createElement('div');
+  menu.className = 'select-menu';
+  menu.setAttribute('role', 'listbox');
+  [...select.options].forEach((option, index) => {
+    if (option.hidden) return;
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'select-option';
+    item.setAttribute('role', 'option');
+    item.setAttribute('aria-selected', String(index === select.selectedIndex));
+    item.disabled = option.disabled;
+    item.dataset.index = index;
+    item.textContent = option.textContent.trim();
+    menu.appendChild(item);
+  });
+  (trigger.closest('.format-modal-overlay') || document.body).appendChild(menu);
+  const rect = trigger.getBoundingClientRect();
+  menu.style.minWidth = `${Math.round(rect.width)}px`;
+  const height = menu.offsetHeight, width = menu.offsetWidth;
+  const below = window.innerHeight - rect.bottom - 8;
+  const top = below >= height || rect.top < height ? rect.bottom + 6 : rect.top - height - 6;
+  menu.style.top = `${Math.max(8, Math.round(top))}px`;
+  menu.style.left = `${Math.round(Math.max(8, Math.min(rect.left, window.innerWidth - width - 8)))}px`;
+  trigger.setAttribute('aria-expanded', 'true');
+  trigger.classList.add('is-open');
+  const items = [...menu.querySelectorAll('.select-option:not(:disabled)')];
+  const current = items.find(item => item.getAttribute('aria-selected') === 'true') || items[0];
+  current?.focus({ preventScroll:true });
+  current?.scrollIntoView({ block:'nearest' });
+  const choose = index => {
+    if (select.selectedIndex !== index) {
+      select.selectedIndex = index;
+      select.dispatchEvent(new Event('input', { bubbles:true }));
+      select.dispatchEvent(new Event('change', { bubbles:true }));
+    }
+    closeSelectMenu(true);
+  };
+  menu.addEventListener('click', e => { const item = e.target.closest('.select-option'); if (item && !item.disabled) choose(Number(item.dataset.index)); });
+  menu.addEventListener('keydown', e => {
+    const at = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(at + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length]?.focus(); }
+    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); (e.key === 'Home' ? items[0] : items[items.length - 1])?.focus(); }
+    else if (e.key === 'Tab') { e.preventDefault(); closeSelectMenu(true); }
+    else if (e.key.length === 1 && /\S/.test(e.key)) {
+      const key = e.key.toLowerCase();
+      const starts = item => item.textContent.toLowerCase().startsWith(key);
+      (items.slice(at + 1).find(starts) || items.find(starts))?.focus();
+    }
+  });
+  selectMenuState = { menu, trigger };
+}
+
+function closeSelectMenu(refocus = false) {
+  if (!selectMenuState) return;
+  const { menu, trigger } = selectMenuState;
+  selectMenuState = null;
+  menu.remove();
+  trigger.setAttribute('aria-expanded', 'false');
+  trigger.classList.remove('is-open');
+  if (refocus) trigger.focus({ preventScroll:true });
+}
+
+function bindSelectMenus() {
+  document.querySelectorAll('select').forEach(enhanceSelect);
+  // Capture on window so Escape closes the menu before any dialog sees it
+  window.addEventListener('keydown', e => { if (selectMenuState && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeSelectMenu(true); } }, true);
+  document.addEventListener('pointerdown', e => { if (selectMenuState && !selectMenuState.menu.contains(e.target) && !selectMenuState.trigger.contains(e.target)) closeSelectMenu(); }, true);
+  document.addEventListener('scroll', e => { if (selectMenuState && !selectMenuState.menu.contains(e.target)) closeSelectMenu(); }, true);
+  window.addEventListener('resize', () => closeSelectMenu());
+}
+
 initLanguage();
 bindProductEvents();
 bindEvents();
@@ -3835,6 +3951,7 @@ bindWorkspaceEvents();
 bindUpgradeEvents();
 bindV12Events();
 bindHomeLibraryEvents();
+bindSelectMenus();
 showHome().then(() => { if (!homeProjects.length) showOnboardingIfNeeded(); }).catch(err => { console.error(err); showToast(tr("Impossible de lire les projets. Autorisez le stockage de ce navigateur.")); });
 
 if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
