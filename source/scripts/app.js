@@ -2561,13 +2561,7 @@ function syncWorkspace(rebuildNavigator = true) {
   frameList.classList.toggle('is-vertical', vertical);
   const counts = [frames.filter(f => f.imageBlob).length, frames.filter(f => f.description?.trim()).length, frames.filter(f => f.voiceover?.trim()).length];
   document.getElementById('project-progress').innerHTML = ['Images','Actions',tr("Voix off")].map((label,i) => `<div><div class="progress-row"><span>${label}</span><strong>${counts[i]} / ${n}</strong></div><div class="progress-track"><span style="width:${n ? counts[i] / n * 100 : 0}%"></span></div></div>`).join('');
-  if (!rebuildNavigator) {
-    document.querySelectorAll('.navigator-item').forEach(button => {
-      const frame = frames.find(f => f.id === button.dataset.frameId);
-      if (frame) button.querySelector('.navigator-copy span').textContent = frame.description?.trim() || (frame.imageBlob ? tr("Sans action") : tr("Sans image"));
-    });
-    return;
-  }
+  if (!rebuildNavigator) return;
   const nav = document.getElementById('navigator-list');
   const scroll = nav.scrollTop;
   const fragment = document.createDocumentFragment();
@@ -2583,9 +2577,8 @@ function syncWorkspace(rebuildNavigator = true) {
     button.dataset.frameId = frame.id;
     button.setAttribute('aria-label', tr("Aller à la frame {0}",i + 1));
     button.setAttribute('aria-current', frame.id === selectedFrameId ? 'true' : 'false');
-    button.innerHTML = `<span class="navigator-thumb">${frame.objectUrl ? '<img alt="" loading="lazy" />' : uiIcon('film')}</span><span class="navigator-copy"><strong>${String(i + 1).padStart(2, '0')}</strong><span></span></span>`;
+    button.innerHTML = `<span class="navigator-thumb">${frame.objectUrl ? '<img alt="" loading="lazy" />' : ''}</span><strong class="navigator-number">${String(i + 1).padStart(2, '0')}</strong>`;
     if (frame.objectUrl) button.querySelector('img').src = frame.objectUrl;
-    button.querySelector('.navigator-copy span').textContent = frame.description?.trim() || (frame.imageBlob ? tr("Sans action") : tr("Sans image"));
     button.addEventListener('click', () => revealFrame(frame.id));
     fragment.appendChild(button);
   });
@@ -2785,9 +2778,9 @@ function bindDialogAccessibility() {
 }
 
 // Screen-only Sequence drawer. Preferences never enter the project or PDF data.
-const SEQUENCE_DEFAULT_WIDTH = 196;
-const SEQUENCE_MIN_WIDTH = 164;
-const SEQUENCE_MAX_WIDTH = 420;
+const SEQUENCE_DEFAULT_WIDTH = 168;
+const SEQUENCE_MIN_WIDTH = 152;
+const SEQUENCE_MAX_WIDTH = 240;
 let sequenceWidth = Number(readPreference('storyboard-sequence-width', String(SEQUENCE_DEFAULT_WIDTH)));
 if (!Number.isFinite(sequenceWidth) || sequenceWidth <= 0) sequenceWidth = SEQUENCE_DEFAULT_WIDTH;
 sequenceWidth = Math.min(SEQUENCE_MAX_WIDTH, Math.max(SEQUENCE_MIN_WIDTH, Math.round(sequenceWidth)));
