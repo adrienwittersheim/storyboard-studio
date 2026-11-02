@@ -605,7 +605,7 @@ html[lang=en] .editor-main.is-file-dragging::after{content:"Drop your images her
 .batch-bar .batch-danger{color:#FF8A70}
 html[data-theme=dark] .batch-bar .batch-danger{color:var(--danger)}
 .batch-bar .btn-icon{width:34px}
-.toast{position:fixed;left:50%;bottom:56px;z-index:210;display:flex;align-items:center;gap:16px;max-width:min(560px,calc(100vw - 32px));padding:12px 14px 12px 20px;border-radius:var(--r-ctl);background:var(--ink);color:var(--on-ink);font:500 14px/1.35 var(--sans);box-shadow:var(--shadow-pop);opacity:0;transform:translate(-50%,10px);pointer-events:none;transition:opacity .2s var(--ease-ui),transform .36s var(--ease-arrive)}
+.toast{position:fixed;left:50%;bottom:56px;z-index:210;display:flex;align-items:center;gap:16px;max-width:min(560px,calc(100vw - 32px));padding:12px 14px 12px 20px;border-radius:var(--r-ctl);background:var(--ink);color:var(--on-ink);font:500 14px/1.35 var(--sans);box-shadow:var(--shadow-pop);opacity:0;transform:translate(-50%,10px);pointer-events:none;transition:opacity .18s var(--ease-ui),transform .26s var(--ease-arrive)}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button{height:30px;padding:0 12px;border-radius:var(--r-ctl);background:transparent;color:var(--accent);font-weight:600;white-space:nowrap;box-shadow:inset 0 0 0 1px currentColor}
 
@@ -796,33 +796,34 @@ html[data-theme=dark] .sketch-color-ink{box-shadow:inset 0 0 0 1px #ffffff33}
 /* Layers are shown with display, so each keeps its box through the exit
    (allow-discrete) and starts from @starting-style. Dialogs rise and settle;
    the scrim fades. Exits are shorter than entrances. */
-.format-modal-overlay,.onboarding{transition:opacity .22s var(--ease-ui),display .22s allow-discrete}
-.format-modal-overlay>:not(.select-menu),.onboarding>*{transition:transform .38s var(--ease-arrive)}
-.format-modal-overlay:is([style*="display: none"],[style*="display:none"]),.onboarding.hidden{opacity:0;pointer-events:none;transition-duration:.16s}
-.format-modal-overlay:is([style*="display: none"],[style*="display:none"])>:not(.select-menu),.onboarding.hidden>*{transform:translateY(6px) scale(.99);transition:transform .16s var(--ease-ui)}
+.format-modal-overlay,.onboarding{transition:opacity .16s var(--ease-ui),display .16s allow-discrete}
+.format-modal-overlay>:not(.select-menu),.onboarding>*{transition:transform .26s var(--ease-arrive)}
+.format-modal-overlay:is([style*="display: none"],[style*="display:none"]),.onboarding.hidden{opacity:0;pointer-events:none;transition-duration:.12s}
+.format-modal-overlay:is([style*="display: none"],[style*="display:none"])>:not(.select-menu),.onboarding.hidden>*{transform:translateY(4px) scale(.995);transition:transform .12s var(--ease-ui)}
 @starting-style{
  .format-modal-overlay,.onboarding{opacity:0}
- .format-modal-overlay>:not(.select-menu),.onboarding>*{transform:translateY(14px) scale(.98)}
+ .format-modal-overlay>:not(.select-menu),.onboarding>*{transform:translateY(8px) scale(.985)}
 }
-/* Views and the header slot that goes with them cross in place */
-#view-home,#view-editor,.app-slot{transition:opacity .26s var(--ease-ui),translate .4s var(--ease-arrive)}
-@starting-style{#view-home,#view-editor{opacity:0;translate:0 8px}.app-slot{opacity:0}}
+/* Views and the header slot that goes with them cross-fade in place; the
+   screen itself never slides (a full-screen move is heavy and reads as lag) */
+#view-home,#view-editor,.app-slot{transition:opacity .18s var(--ease-ui)}
+@starting-style{#view-home,#view-editor,.app-slot{opacity:0}}
 /* Side panel, selection bar and menus arrive from where they sit */
-.project-panel{transition:opacity .22s var(--ease-ui),translate .34s var(--ease-arrive),display .34s allow-discrete}
-.project-panel.hidden{opacity:0;translate:16px 0;transition-duration:.16s}
-.batch-bar{transition:opacity .2s var(--ease-ui),translate .36s var(--ease-arrive),display .36s allow-discrete}
-.batch-bar.hidden{opacity:0;translate:0 10px;transition-duration:.16s}
-.home-action-menu{transform-origin:top right;transition:opacity .16s var(--ease-ui),scale .22s var(--ease-ui),translate .22s var(--ease-ui),display .22s allow-discrete}
-.home-action-menu.hidden{opacity:0;scale:.98;translate:0 -3px;transition-duration:.12s}
-.sequence-dock>.frame-navigator,.sequence-dock>.sequence-tab{transition:opacity .24s var(--ease-ui),translate .34s var(--ease-arrive)}
-.empty-state{transition:opacity .3s var(--ease-ui),translate .42s var(--ease-arrive)}
+.project-panel{transition:opacity .16s var(--ease-ui),translate .24s var(--ease-arrive),display .24s allow-discrete}
+.project-panel.hidden{opacity:0;translate:12px 0;transition-duration:.12s}
+.batch-bar{transition:opacity .16s var(--ease-ui),translate .24s var(--ease-arrive),display .24s allow-discrete}
+.batch-bar.hidden{opacity:0;translate:0 8px;transition-duration:.12s}
+.home-action-menu{transform-origin:top right;transition:opacity .12s var(--ease-ui),scale .16s var(--ease-ui),translate .16s var(--ease-ui),display .16s allow-discrete}
+.home-action-menu.hidden{opacity:0;scale:.98;translate:0 -2px;transition-duration:.1s}
+.sequence-dock>.frame-navigator,.sequence-dock>.sequence-tab{transition:opacity .18s var(--ease-ui),translate .24s var(--ease-arrive)}
+.empty-state{transition:opacity .2s var(--ease-ui),translate .28s var(--ease-arrive)}
 @starting-style{
- .project-panel{opacity:0;translate:16px 0}
- .batch-bar{opacity:0;translate:0 12px}
- .home-action-menu{opacity:0;scale:.98;translate:0 -4px}
- .sequence-dock>.frame-navigator{opacity:0;translate:-8px 0}
- .sequence-dock>.sequence-tab{opacity:0;translate:-6px 0}
- .empty-state{opacity:0;translate:0 8px}
+ .project-panel{opacity:0;translate:12px 0}
+ .batch-bar{opacity:0;translate:0 8px}
+ .home-action-menu{opacity:0;scale:.98;translate:0 -3px}
+ .sequence-dock>.frame-navigator{opacity:0;translate:-6px 0}
+ .sequence-dock>.sequence-tab{opacity:0;translate:-4px 0}
+ .empty-state{opacity:0;translate:0 6px}
 }
 /* A highlight travels between options (see followSelection in app.js): while
    it does, the options' own fills step aside for the travelling one. */
@@ -833,7 +834,7 @@ html[data-theme=dark] .sketch-color-ink{box-shadow:inset 0 0 0 1px #ffffff33}
 .frame-desc-tabs{position:relative}
 .frame-desc-tabs>.follow-thumb{border-radius:0;background:var(--ink)}
 .is-following>.btn[aria-pressed=true],.is-following>button[aria-selected=true]{background:transparent!important;box-shadow:none!important}
-.is-following :is(.home-nav,.home-folder-link)[aria-current=true]{background:transparent!important;transition:color .14s .1s}
+.is-following :is(.home-nav,.home-folder-link)[aria-current=true]{background:transparent!important;transition:color .1s .08s}
 .is-following .desc-tab.active{box-shadow:none}
 /* Rolling digits: the old one leaves, the new one arrives in the same cell */
 .roll-slot{display:inline-grid}

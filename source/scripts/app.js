@@ -1245,21 +1245,47 @@ function fitProjectName() {
 
 function renderFrames() {
   fitProjectName();
+  // Cards that still show the same frame and image are kept and only
+  // relabelled: rebuilding them would decode every image again mid-animation.
   animateList(frameList, '.frame-card', 'frameId', () => {
-    frameList.querySelectorAll('.frame-card').forEach((el) => el.remove());
+    const existing = new Map();
+    frameList.querySelectorAll('.frame-card').forEach(el => { if (el.dataset.frameId) existing.set(el.dataset.frameId, el); });
     updateFrameCount();
     syncBatchSelection();
-
-    if (frames.length === 0) {
-      emptyFrames.classList.remove('hidden');
-      return;
-    }
-    emptyFrames.classList.add('hidden');
-
+    emptyFrames.classList.toggle('hidden', frames.length > 0);
+    let previous = null;
     frames.forEach((frame, index) => {
-      frameList.insertBefore(createFrameElement(frame, index), emptyFrames);
+      let card = existing.get(frame.id);
+      if (card && canReuseFrameCard(card, frame)) { existing.delete(frame.id); refreshFrameCard(card, frame, index); }
+      else card = createFrameElement(frame, index);
+      const next = previous ? previous.nextElementSibling : frameList.firstElementChild;
+      if (next !== card) frameList.insertBefore(card, next);
+      previous = card;
     });
+    existing.forEach(el => el.remove());
+    if (frameList.lastElementChild !== emptyFrames) frameList.appendChild(emptyFrames);
   }, { onPersist:settleFrameCard });
+}
+
+function canReuseFrameCard(card, frame) {
+  return card._frame === frame && card._image === (frame.objectUrl || '') && card._sketch === !!frame.sketch && card._language === uiLanguage;
+}
+
+// Everything on a kept card that depends on its place or on shared state
+function refreshFrameCard(card, frame, index) {
+  labelFrameCard(card, index);
+  card.classList.toggle('selected', selectedFrameId === frame.id);
+  card.classList.toggle('batch-selected', selectedFrameIds.has(frame.id));
+  const check = card.querySelector('.frame-check');
+  if (check) check.checked = selectedFrameIds.has(frame.id);
+  const taAction = card.querySelector('.desc-action'), taVo = card.querySelector('.desc-vo');
+  if (document.activeElement !== taAction && taAction.value !== (frame.description || '')) taAction.value = frame.description || '';
+  if (document.activeElement !== taVo && taVo.value !== (frame.voiceover || '')) taVo.value = frame.voiceover || '';
+  const activeTab = frame.activeTab || globalNoteMode;
+  card.querySelectorAll('.desc-tab').forEach(b => { b.classList.toggle('active', b.dataset.tab === activeTab); b.setAttribute('aria-pressed', b.dataset.tab === activeTab); });
+  taAction.classList.toggle('hidden', activeTab !== 'action');
+  taVo.classList.toggle('hidden', activeTab !== 'vo');
+  updateCardStatus(card, frame);
 }
 
 // A card that stayed through a re-render: its number rolls to its new place,
@@ -1269,7 +1295,7 @@ function settleFrameCard(card, previous) {
   if (was && index && was !== index.textContent) rollText(index, index.textContent, was);
   const img = card.querySelector('.frame-image-area img');
   if (img && previous.querySelector('.frame-image-area.empty'))
-    img.animate(moving({ opacity:0, transform:'scale(1.02)' }, { opacity:1, transform:'none' }), { duration:480, easing:EASE_ARRIVE });
+    img.animate(moving({ opacity:0, transform:'scale(1.02)' }, { opacity:1, transform:'none' }), { duration:320, easing:EASE_ARRIVE });
 }
 
 function updateFrameCount() {
@@ -1461,7 +1487,7 @@ function createFrameElement(frame, index) {
       card.querySelectorAll('.desc-tab').forEach(b => { b.classList.toggle('active', b.dataset.tab === tab); b.setAttribute('aria-pressed', b.dataset.tab === tab); });
       taAction.classList.toggle('hidden', tab !== 'action');
       taVo.classList.toggle('hidden',     tab !== 'vo');
-      if (motionOK()) (tab === 'vo' ? taVo : taAction).animate(moving({ opacity:0, transform:'translateY(4px)' }, { opacity:1, transform:'none' }), { duration:260, easing:EASE_UI });
+      if (motionOK()) (tab === 'vo' ? taVo : taAction).animate(moving({ opacity:0, transform:'translateY(4px)' }, { opacity:1, transform:'none' }), { duration:180, easing:EASE_UI });
     });
   });
 
@@ -1479,6 +1505,7 @@ function createFrameElement(frame, index) {
   }
 
   decorateFrame(card, frame, index);
+  Object.assign(card, { _frame:frame, _image:frame.objectUrl || '', _sketch:!!frame.sketch, _language:uiLanguage });
   return card;
 }
 
@@ -1486,7 +1513,7 @@ function initSortable() {
   if (sortable) {sortable.destroy();sortable=null;}
   sortable=Sortable.create(frameList,{
     handle:'.drag-handle',draggable:'.frame-card',filter:'input,textarea,button',preventOnFilter:false,
-    forceFallback:true,fallbackOnBody:true,fallbackTolerance:3,animation:240,easing:EASE_TRAVEL,ghostClass:'sortable-ghost',chosenClass:'sortable-chosen',
+    forceFallback:true,fallbackOnBody:true,fallbackTolerance:3,animation:200,easing:EASE_TRAVEL,ghostClass:'sortable-ghost',chosenClass:'sortable-chosen',
     onStart:()=>document.activeElement?.blur(),
     onEnd:event=>{
       const order=[...frameList.querySelectorAll('.frame-card')].map(el=>el.dataset.frameId);
@@ -1505,11 +1532,15 @@ function initSortable() {
 
 
 function updateFrameNumbers() {
-  frameList.querySelectorAll('.frame-card').forEach((card, i) => {
-    const label = card.querySelector('.frame-number');
-    const indexLabel = label.querySelector('.frame-index');
-    if (indexLabel) indexLabel.textContent = String(i + 1).padStart(2, '0');
+  frameList.querySelectorAll('.frame-card[data-frame-id]').forEach(labelFrameCard);
+  syncWorkspace();
+}
+
+function labelFrameCard(card, i) {
+    const indexLabel = card.querySelector('.frame-index');
+    if (indexLabel) rollText(indexLabel, String(i + 1).padStart(2, '0'), indexLabel._rollValue ?? indexLabel.textContent);
     card.setAttribute('aria-label', `Frame ${i + 1}`);
+    card.querySelector('.frame-image-area.empty')?.setAttribute('aria-label', tr("Importer une image pour la frame {0}",i + 1));
     card.querySelector('.frame-check')?.setAttribute('aria-label', tr("Sélectionner la frame {0}",i+1));
     card.querySelector('.desc-action').setAttribute('aria-label', tr("Action de la frame {0}",i + 1));
     card.querySelector('.desc-vo').setAttribute('aria-label', tr("Voix off de la frame {0}",i + 1));
@@ -1517,8 +1548,6 @@ function updateFrameNumbers() {
     if (img) img.alt = `Frame ${i + 1}`;
     card.querySelector('.btn-move-prev').disabled = i === 0;
     card.querySelector('.btn-move-next').disabled = i === frames.length - 1;
-  });
-  syncWorkspace();
 }
 
 function makeFrame(imageData = null, sourceFilename = '') {
@@ -2519,7 +2548,7 @@ let workspaceMode = ['grid','list'].includes(readPreference('storyboard-view','g
 let homeProjects = [];
 let homeFrameMeta = [];
 let homeRenderToken = 0;
-let homePreviewUrls = [];
+const homeCoverUrls = new Map();
 let assetImportBusy = false;
 let presentationIndex = 0;
 
@@ -2584,24 +2613,31 @@ function syncWorkspace(rebuildNavigator = true) {
     empty.textContent = tr("Aucune frame");
     fragment.appendChild(empty);
   }
+  const kept = new Map([...nav.querySelectorAll('.navigator-item[data-frame-id]')].map(item => [item.dataset.frameId, item]));
   frames.forEach((frame, i) => {
-    const button = document.createElement('button');
-    button.className = 'navigator-item';
-    button.dataset.frameId = frame.id;
+    const number = String(i + 1).padStart(2, '0');
+    let button = kept.get(frame.id);
+    if (button && button._image === (frame.objectUrl || '')) {
+      const label = button.querySelector('.navigator-number');
+      rollText(label, number, label._rollValue ?? label.textContent);
+    } else {
+      button = document.createElement('button');
+      button.className = 'navigator-item';
+      button.dataset.frameId = frame.id;
+      button._image = frame.objectUrl || '';
+      button.innerHTML = `<span class="navigator-thumb">${frame.objectUrl ? '<img alt="" decoding="async" />' : ''}</span><strong class="navigator-number">${number}</strong>`;
+      if (frame.objectUrl) button.querySelector('img').src = frame.objectUrl;
+      button.addEventListener('click', () => revealFrame(frame.id));
+    }
     button.setAttribute('aria-label', tr("Aller à la frame {0}",i + 1));
     button.setAttribute('aria-current', frame.id === selectedFrameId ? 'true' : 'false');
-    button.innerHTML = `<span class="navigator-thumb">${frame.objectUrl ? '<img alt="" loading="lazy" />' : ''}</span><strong class="navigator-number">${String(i + 1).padStart(2, '0')}</strong>`;
-    if (frame.objectUrl) button.querySelector('img').src = frame.objectUrl;
-    button.addEventListener('click', () => revealFrame(frame.id));
+    button.classList.toggle('batch-selected', selectedFrameIds.has(frame.id));
     fragment.appendChild(button);
   });
   animateList(nav, '.navigator-item', 'frameId', () => {
     nav.replaceChildren(fragment);
     nav.scrollTop = scroll;
-  }, { onPersist:(item, previous) => {
-    const was = previous.querySelector('.navigator-number')?.textContent, number = item.querySelector('.navigator-number');
-    if (was && number && was !== number.textContent) rollText(number, number.textContent, was);
-  } });
+  });
   syncBatchSelection();
 }
 
@@ -2637,7 +2673,7 @@ function setWorkspaceMode(mode) {
   const previous=workspaceMode;
   workspaceMode=['grid','list'].includes(mode)?mode:'grid';
   frameList.classList.toggle('is-list',workspaceMode==='list');
-  if(previous!==workspaceMode&&motionOK()&&frameList.getClientRects().length)frameList.animate(moving({opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}),{duration:380,easing:EASE_ARRIVE});
+  if(previous!==workspaceMode&&motionOK()&&frameList.getClientRects().length)frameList.animate(moving({opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}),{duration:240,easing:EASE_ARRIVE});
   for(const view of ['grid','list'])document.getElementById('view-'+view).setAttribute('aria-pressed',workspaceMode===view);
   document.querySelector('.zoom-control').classList.toggle('hidden',workspaceMode==='list');document.getElementById('frame-zoom').disabled=workspaceMode==='list';
   storePreference('storyboard-view',workspaceMode);
@@ -2675,7 +2711,7 @@ function renderPresentation() {
   img.classList.toggle('hidden', !frame.objectUrl);
   if (frame.objectUrl && img.getAttribute('src') !== frame.objectUrl) {
     img.src = frame.objectUrl; img.alt = `Frame ${presentationIndex + 1}`;
-    if (motionOK()) img.animate(moving({ opacity:0, transform:'scale(.99)' }, { opacity:1, transform:'none' }), { duration:320, easing:EASE_UI });
+    if (motionOK()) img.animate(moving({ opacity:0, transform:'scale(.99)' }, { opacity:1, transform:'none' }), { duration:220, easing:EASE_UI });
   }
   else img.removeAttribute('src');
   document.getElementById('presentation-empty').classList.toggle('hidden', !!frame.objectUrl);
@@ -3064,11 +3100,11 @@ let homeIntroPlayed=false;
 const homeCoversShown=new Set();
 function renderProductGallery() {
  const enterFirst=!homeIntroPlayed;homeIntroPlayed=true;
- animateList(projectList,'.project-card','projectId',renderProductGalleryNow,{stagger:60,enterFirst});
+ animateList(projectList,'.project-card','projectId',renderProductGalleryNow,{stagger:36,enterFirst});
 }
 function renderProductGalleryNow() {
  closeHomeMenu();const token=++homeRenderToken;
- homePreviewUrls.forEach(url=>URL.revokeObjectURL(url));homePreviewUrls=[];projectList.replaceChildren();
+ projectList.replaceChildren();
  renderHomeFolders();
  const query=homeSearchText(document.getElementById('project-search').value.trim());
  const sort=document.getElementById('project-sort').value;
@@ -3114,12 +3150,18 @@ function renderProductGalleryNow() {
    coverButton=document.createElement('button');coverButton.type='button';coverButton.className='btn project-cover-shortcut';coverButton.title=project.thumbnailBlob?tr('Modifier la couverture'):tr('Ajouter une couverture');coverButton.setAttribute('aria-label',`${coverButton.title} · ${title}`);coverButton.addEventListener('click',()=>openHomeCover(project.id).catch(error=>showToast(error.message)));card.querySelector('.project-cover-overlay').appendChild(coverButton);updateShortcut(true);
   }
   projectList.appendChild(card);
-  const preview=project.thumbnailBlob?Promise.resolve(project.thumbnailBlob):project.coverBlob?Promise.resolve(project.coverBlob):framesMeta[0]?getOne('images',framesMeta[0].id).then(image=>image?.blob):Promise.resolve(null);
-  preview.then(blob=>{
-   if(!blob||token!==homeRenderToken||!card.isConnected||isEditorOpen())return;
-   const url=URL.createObjectURL(blob);homePreviewUrls.push(url);const image=document.createElement('img');image.alt='';image.loading='lazy';image.decoding='async';
+  // A cover already shown keeps its URL, so a re-render paints it at once instead of reloading it
+  const coverKey=`${project.updatedAt||''}|${project.thumbnailBlob?.size||''}|${project.coverBlob?.size||''}|${framesMeta[0]?.id||''}`;
+  const cached=homeCoverUrls.get(project.id);
+  const preview=cached?.key===coverKey?Promise.resolve(cached.url):(project.thumbnailBlob?Promise.resolve(project.thumbnailBlob):project.coverBlob?Promise.resolve(project.coverBlob):framesMeta[0]?getOne('images',framesMeta[0].id).then(image=>image?.blob):Promise.resolve(null)).then(blob=>{
+   if(!blob)return null;if(cached)URL.revokeObjectURL(cached.url);
+   const url=URL.createObjectURL(blob);homeCoverUrls.set(project.id,{key:coverKey,url});return url;
+  });
+  preview.then(url=>{
+   if(!url||token!==homeRenderToken||!card.isConnected||isEditorOpen())return;
+   const image=document.createElement('img');image.alt='';image.decoding='async';
    const pos=project.thumbnailBlob?normalizeHomePosition(project.thumbnailPosition):{x:50,y:50};image.style.objectPosition=`${pos.x}% ${pos.y}%`;
-   image.onload=()=>{if(!card.isConnected)return;updateShortcut(false);if(!homeCoversShown.has(project.id)){homeCoversShown.add(project.id);if(motionOK())image.animate([{opacity:0},{opacity:1}],{duration:420,easing:EASE_UI});}};image.onerror=()=>{image.remove();updateShortcut(true);};image.src=url;card.querySelector('.project-thumb-pattern').replaceChildren(image);
+   image.onload=()=>{if(!card.isConnected)return;updateShortcut(false);if(!homeCoversShown.has(project.id)){homeCoversShown.add(project.id);if(motionOK())image.animate([{opacity:0},{opacity:1}],{duration:260,easing:EASE_UI});}};image.onerror=()=>{image.remove();updateShortcut(true);};image.src=url;card.querySelector('.project-thumb-pattern').replaceChildren(image);
   }).catch(()=>{});
  }
 }
@@ -3992,7 +4034,7 @@ const moving = (from, to) => travelOK() ? [from, to] : [{ opacity:from.opacity ?
 const nearViewport = r => r.bottom > -160 && r.top < innerHeight + 160 && r.right > -160 && r.left < innerWidth + 160;
 
 // Re-renders a keyed list inside render(), then animates the difference.
-function animateList(container, selector, key, render, { stagger = 50, enterFirst = false, onPersist = null } = {}) {
+function animateList(container, selector, key, render, { stagger = 28, enterFirst = false, onPersist = null } = {}) {
   if (!container || !motionOK()) return render();
   const before = new Map();
   for (const el of container.querySelectorAll(selector)) {
@@ -4011,10 +4053,10 @@ function animateList(container, selector, key, render, { stagger = 50, enterFirs
       if (prev.el !== el) onPersist?.(el, prev.el);
       const dx = prev.rect.left - rect.left, dy = prev.rect.top - rect.top;
       if (travelOK() && (Math.abs(dx) > 1 || Math.abs(dy) > 1) && (nearViewport(rect) || nearViewport(prev.rect)))
-        el.animate([{ transform:`translate(${dx}px,${dy}px)` }, { transform:'none' }], { duration:460, easing:EASE_TRAVEL });
+        el.animate([{ transform:`translate(${dx}px,${dy}px)` }, { transform:'none' }], { duration:320, easing:EASE_TRAVEL });
     } else if ((before.size || enterFirst) && nearViewport(rect)) {
-      el.animate(moving({ opacity:0, transform:'translateY(10px) scale(.985)' }, { opacity:1, transform:'none' }),
-        { duration:520, easing:EASE_ARRIVE, delay:Math.min(entering++, 8) * stagger, fill:'backwards' });
+      el.animate(moving({ opacity:0, transform:'translateY(6px) scale(.99)' }, { opacity:1, transform:'none' }),
+        { duration:300, easing:EASE_ARRIVE, delay:Math.min(entering++, 6) * stagger, fill:'backwards' });
     }
   });
   // What left fades in its old place, but only when the list changed rather than swapped
@@ -4031,7 +4073,7 @@ function animateList(container, selector, key, render, { stagger = 50, enterFirs
         width:`${rect.width}px`, height:`${rect.height}px`
       });
       container.appendChild(el);
-      el.animate(moving({ opacity:1, transform:'none' }, { opacity:0, transform:'scale(.96)' }), { duration:220, easing:'cubic-bezier(.4,0,1,1)', fill:'forwards' })
+      el.animate(moving({ opacity:1, transform:'none' }, { opacity:0, transform:'scale(.97)' }), { duration:160, easing:'cubic-bezier(.4,0,1,1)', fill:'forwards' })
         .finished.then(() => el.remove(), () => el.remove());
     }
   }
@@ -4043,7 +4085,7 @@ function rollText(el, text, from = el._rollValue ?? el.textContent) {
   text = String(text);
   el._rollValue = text;
   clearTimeout(el._rollTimer);
-  if (from === text || from.length !== text.length || !travelOK() || !el.isConnected || !el.getClientRects().length) { el.textContent = text; return; }
+  if (from === text || from.length !== text.length || !travelOK() || !el.isConnected) { el.textContent = text; return; }
   const up = !(Number(text) < Number(from));
   el.replaceChildren(...[...text].map((ch, i) => {
     if (ch === from[i]) return document.createTextNode(ch);
@@ -4053,12 +4095,12 @@ function rollText(el, text, from = el._rollValue ?? el.textContent) {
     out.textContent = from[i];
     into.textContent = ch;
     slot.append(out, into);
-    const delay = (text.length - 1 - i) * 60, shift = up ? .42 : -.42;
-    out.animate([{ transform:'none', opacity:1 }, { transform:`translateY(${-shift}em)`, opacity:0 }], { duration:300, delay, easing:EASE_UI, fill:'both' });
-    into.animate([{ transform:`translateY(${shift}em)`, opacity:0 }, { transform:'none', opacity:1 }], { duration:420, delay, easing:EASE_UI, fill:'both' });
+    const delay = (text.length - 1 - i) * 40, shift = up ? .36 : -.36;
+    out.animate([{ transform:'none', opacity:1 }, { transform:`translateY(${-shift}em)`, opacity:0 }], { duration:200, delay, easing:EASE_UI, fill:'both' });
+    into.animate([{ transform:`translateY(${shift}em)`, opacity:0 }, { transform:'none', opacity:1 }], { duration:280, delay, easing:EASE_UI, fill:'both' });
     return slot;
   }));
-  el._rollTimer = setTimeout(() => { el.textContent = text; }, 420 + (text.length - 1) * 60 + 40);
+  el._rollTimer = setTimeout(() => { el.textContent = text; }, 280 + (text.length - 1) * 40 + 40);
 }
 
 // A replaced line of text settles in place.
@@ -4066,7 +4108,7 @@ function settleText(el, text) {
   if (el.textContent === text) return;
   el.textContent = text;
   if (motionOK() && el.getClientRects().length)
-    el.animate(moving({ opacity:0, transform:'translateY(6px)' }, { opacity:1, transform:'none' }), { duration:360, easing:EASE_ARRIVE });
+    el.animate(moving({ opacity:0, transform:'translateY(6px)' }, { opacity:1, transform:'none' }), { duration:240, easing:EASE_ARRIVE });
 }
 
 // When an option becomes the selected one, its highlight travels there from
@@ -4090,7 +4132,7 @@ function followSelection(root, fromRect) {
   let thumb = root.querySelector(':scope>.follow-thumb');
   if (!thumb) { thumb = document.createElement('span'); thumb.className = 'follow-thumb'; thumb.setAttribute('aria-hidden', 'true'); root.prepend(thumb); }
   root.classList.add('is-following');
-  const motion = thumb.animate([place(fromRect), place(toRect)], { duration:300, easing:EASE_UI, fill:'forwards' });
+  const motion = thumb.animate([place(fromRect), place(toRect)], { duration:220, easing:EASE_UI, fill:'forwards' });
   root._follow = motion;
   // The hand-off to the option's own fill happens in one frame, with no fade
   const done = () => {
