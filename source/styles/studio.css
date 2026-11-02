@@ -4,13 +4,18 @@
    hard edges and hairlines on one 20px gutter: no fades, no blur, no lift, no
    decorative drawings — empty states are text. Ink for primary actions,
    orange for the one output of each screen and for selection signals.
+   Motion follows two curves: things travel on --ease-travel and arrive on
+   --ease-arrive; direct feedback stays quick on --ease-ui. Nothing pops.
    tokens → base → controls → app frame → library → editor → dialogs →
-   responsive.
+   motion → responsive.
    ════════════════════════════════════════════════════════════════════ */
 
 /* ── 1. Tokens ─────────────────────────────────────────────────────── */
 :root{
  --sans:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
+ --ease-travel:cubic-bezier(.45,0,.1,1);
+ --ease-arrive:cubic-bezier(.25,.8,.25,1);
+ --ease-ui:cubic-bezier(.3,.75,.1,1);
  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
  --numeral:300 1em/1 var(--sans);
 
@@ -349,6 +354,7 @@ html[data-theme=dark] .desktop-window-button[data-toggle-theme]{transform:rotate
 .project-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px 2px 10px}
 .project-bottom>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .project-options{width:32px;height:32px;background:transparent}
+.project-options[aria-expanded=true]{background:var(--btn-2)}
 .project-options .ui-icon{width:16px;height:16px}
 .project-card.has-no-preview .project-cover-overlay{align-items:flex-end;justify-content:flex-end}
 .empty-state{display:flex;flex-direction:column;align-items:center;gap:10px;padding:56px 24px;border-radius:var(--r-tile);background:var(--tile);text-align:center}
@@ -439,13 +445,13 @@ html[lang=en] .editor-main.is-file-dragging::after{content:"Drop your images her
 .sequence-collapse svg,.sequence-tab svg{width:12px;height:12px}
 .navigator-list{flex:1;min-height:0;overflow:auto;padding:2px 8px 8px;display:flex;flex-direction:column;gap:2px;overscroll-behavior:contain}
 .navigator-empty{padding:20px 8px;color:var(--text-3);font-size:13px;text-align:center}
-.navigator-item{display:flex;align-items:center;gap:12px;width:100%;padding:6px;border-radius:12px;text-align:left;color:var(--text);transition:background .12s}
+.navigator-item{display:flex;align-items:center;gap:12px;width:100%;padding:6px;border-radius:12px;text-align:left;color:var(--text);transition:background .15s,box-shadow .15s}
 .navigator-item:hover{background:var(--well)}
 .navigator-item[aria-current=true]{background:var(--tile-hi);box-shadow:inset 0 0 0 1.5px var(--select-line)}
 .navigator-item.batch-selected{box-shadow:inset 0 0 0 2px var(--accent)}
 .navigator-thumb{flex:0 0 auto;display:grid;place-items:center;width:56px;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--well);color:var(--text-3)}
 .navigator-thumb img{width:100%;height:100%;object-fit:cover}
-.navigator-number{font-size:17px;line-height:1}
+.navigator-number{font-size:17px;line-height:1;transition:color .2s}
 .navigator-item[aria-current=true] .navigator-number{color:var(--accent)}
 .navigator-foot{padding:8px;box-shadow:inset 0 1px 0 var(--rule)}
 .navigator-foot .btn{width:100%;height:var(--h);background:transparent;font-size:13px}
@@ -474,7 +480,7 @@ html[lang=en] .editor-main.is-file-dragging::after{content:"Drop your images her
 .drag-handle{display:grid;place-items:center;width:20px;height:30px;color:var(--text-4);cursor:grab;border-radius:6px;opacity:0;transition:opacity .12s}
 .frame-card:hover .drag-handle,.drag-handle:focus-visible{opacity:1}
 .drag-handle:hover{color:var(--text);background:var(--well)}
-.frame-index{font-size:34px;line-height:1;letter-spacing:-.028em;color:var(--text)}
+.frame-index{font-size:34px;line-height:1;letter-spacing:-.028em;color:var(--text);transition:color .2s}
 .frame-card.selected .frame-index{color:var(--accent)}
 .frame-status{order:2;margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .frame-status::before{content:'';flex-shrink:0;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--accent)}
@@ -527,9 +533,11 @@ html[lang=en] .editor-main.is-file-dragging::after{content:"Drop your images her
 #empty-frames .btn-primary{height:var(--h-lg);padding:0 22px}
 .editor-main.is-file-dragging #empty-frames{background:var(--accent-tint)}
 /* drag */
-.sortable-ghost{opacity:.25}
+.sortable-ghost{background:var(--well)!important;box-shadow:inset 0 0 0 1.5px var(--select-line)!important}
+.sortable-ghost>*{visibility:hidden}
 .sortable-chosen{box-shadow:var(--shadow-pop)}
-.sortable-fallback{opacity:.9!important;box-shadow:var(--shadow-dialog)!important;transform:rotate(-1.5deg)}
+/* The lifted card is held, not slid: a little larger, tilted, solid */
+.sortable-fallback{opacity:1!important;box-shadow:var(--shadow-dialog)!important;rotate:-1.5deg;scale:1.03;transition:none!important}
 
 /* Project panel: one sheet, sections divided by hairlines */
 .project-panel{flex:0 0 340px;width:340px;min-height:0;overflow:auto;margin:0 var(--gutter) 16px 4px;padding:6px 20px 8px;border-radius:var(--r-tile);background:var(--tile);display:flex;flex-direction:column;counter-reset:panel}
@@ -597,7 +605,7 @@ html[lang=en] .editor-main.is-file-dragging::after{content:"Drop your images her
 .batch-bar .batch-danger{color:#FF8A70}
 html[data-theme=dark] .batch-bar .batch-danger{color:var(--danger)}
 .batch-bar .btn-icon{width:34px}
-.toast{position:fixed;left:50%;bottom:56px;z-index:210;display:flex;align-items:center;gap:16px;max-width:min(560px,calc(100vw - 32px));padding:12px 14px 12px 20px;border-radius:var(--r-ctl);background:var(--ink);color:var(--on-ink);font:500 14px/1.35 var(--sans);box-shadow:var(--shadow-pop);opacity:0;transform:translate(-50%,10px);pointer-events:none;transition:opacity .18s,transform .18s}
+.toast{position:fixed;left:50%;bottom:56px;z-index:210;display:flex;align-items:center;gap:16px;max-width:min(560px,calc(100vw - 32px));padding:12px 14px 12px 20px;border-radius:var(--r-ctl);background:var(--ink);color:var(--on-ink);font:500 14px/1.35 var(--sans);box-shadow:var(--shadow-pop);opacity:0;transform:translate(-50%,10px);pointer-events:none;transition:opacity .2s var(--ease-ui),transform .36s var(--ease-arrive)}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button{height:30px;padding:0 12px;border-radius:var(--r-ctl);background:transparent;color:var(--accent);font-weight:600;white-space:nowrap;box-shadow:inset 0 0 0 1px currentColor}
 
@@ -784,7 +792,61 @@ html[data-theme=dark] .sketch-color-ink{box-shadow:inset 0 0 0 1px #ffffff33}
 .confirmation-icon .ui-icon{width:20px;height:20px}
 #confirmation-message{color:var(--text-2)}
 
-/* ── 8. Responsive ─────────────────────────────────────────────────── */
+/* ── 8. Motion ─────────────────────────────────────────────────────── */
+/* Layers are shown with display, so each keeps its box through the exit
+   (allow-discrete) and starts from @starting-style. Dialogs rise and settle;
+   the scrim fades. Exits are shorter than entrances. */
+.format-modal-overlay,.onboarding{transition:opacity .22s var(--ease-ui),display .22s allow-discrete}
+.format-modal-overlay>:not(.select-menu),.onboarding>*{transition:transform .38s var(--ease-arrive)}
+.format-modal-overlay:is([style*="display: none"],[style*="display:none"]),.onboarding.hidden{opacity:0;pointer-events:none;transition-duration:.16s}
+.format-modal-overlay:is([style*="display: none"],[style*="display:none"])>:not(.select-menu),.onboarding.hidden>*{transform:translateY(6px) scale(.99);transition:transform .16s var(--ease-ui)}
+@starting-style{
+ .format-modal-overlay,.onboarding{opacity:0}
+ .format-modal-overlay>:not(.select-menu),.onboarding>*{transform:translateY(14px) scale(.98)}
+}
+/* Views and the header slot that goes with them cross in place */
+#view-home,#view-editor,.app-slot{transition:opacity .26s var(--ease-ui),translate .4s var(--ease-arrive)}
+@starting-style{#view-home,#view-editor{opacity:0;translate:0 8px}.app-slot{opacity:0}}
+/* Side panel, selection bar and menus arrive from where they sit */
+.project-panel{transition:opacity .22s var(--ease-ui),translate .34s var(--ease-arrive),display .34s allow-discrete}
+.project-panel.hidden{opacity:0;translate:16px 0;transition-duration:.16s}
+.batch-bar{transition:opacity .2s var(--ease-ui),translate .36s var(--ease-arrive),display .36s allow-discrete}
+.batch-bar.hidden{opacity:0;translate:0 10px;transition-duration:.16s}
+.home-action-menu{transform-origin:top right;transition:opacity .16s var(--ease-ui),scale .22s var(--ease-ui),translate .22s var(--ease-ui),display .22s allow-discrete}
+.home-action-menu.hidden{opacity:0;scale:.98;translate:0 -3px;transition-duration:.12s}
+.sequence-dock>.frame-navigator,.sequence-dock>.sequence-tab{transition:opacity .24s var(--ease-ui),translate .34s var(--ease-arrive)}
+.empty-state{transition:opacity .3s var(--ease-ui),translate .42s var(--ease-arrive)}
+@starting-style{
+ .project-panel{opacity:0;translate:16px 0}
+ .batch-bar{opacity:0;translate:0 12px}
+ .home-action-menu{opacity:0;scale:.98;translate:0 -4px}
+ .sequence-dock>.frame-navigator{opacity:0;translate:-8px 0}
+ .sequence-dock>.sequence-tab{opacity:0;translate:-6px 0}
+ .empty-state{opacity:0;translate:0 8px}
+}
+/* A highlight travels between options (see followSelection in app.js): while
+   it does, the options' own fills step aside for the travelling one. */
+.segmented,.help-tabs,.home-sidebar,.segmented>.btn,.help-tabs>button,.home-navigation{position:relative}
+.follow-thumb{position:absolute;left:0;top:0;pointer-events:none;border-radius:var(--r-ctl)}
+.segmented>.follow-thumb,.help-tabs>.follow-thumb{background:var(--thumb);box-shadow:var(--shadow-thumb)}
+.home-sidebar>.follow-thumb{background:var(--ink)}
+.frame-desc-tabs{position:relative}
+.frame-desc-tabs>.follow-thumb{border-radius:0;background:var(--ink)}
+.is-following>.btn[aria-pressed=true],.is-following>button[aria-selected=true]{background:transparent!important;box-shadow:none!important}
+.is-following :is(.home-nav,.home-folder-link)[aria-current=true]{background:transparent!important;transition:color .14s .1s}
+.is-following .desc-tab.active{box-shadow:none}
+/* Rolling digits: the old one leaves, the new one arrives in the same cell */
+.roll-slot{display:inline-grid}
+.roll-slot>span{grid-area:1/1}
+/* Lists keep a box for what is leaving */
+.frame-list,.navigator-list,.project-list{position:relative}
+.is-ghost{position:absolute!important;margin:0!important;pointer-events:none;z-index:0}
+/* Reduce motion: nothing travels, scales or blinks; layers still dissolve.
+   Only these properties keep their transitions, and allow-discrete lets a
+   layer keep its box while it fades out. */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition-property:opacity,color,background-color,box-shadow,display!important;transition-behavior:allow-discrete!important}}
+
+/* ── 9. Responsive ─────────────────────────────────────────────────── */
 @media (max-width:1200px){
  .home-intro h2,.home-total strong{font-size:42px}
  .zoom-control{font-size:0}
@@ -888,5 +950,4 @@ html[data-theme=dark] .sketch-color-ink{box-shadow:inset 0 0 0 1px #ffffff33}
  .onboarding-card h2,.onboarding-card h2+p{font-size:36px}
  .batch-bar{bottom:10px;padding-left:14px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media (forced-colors:active){.btn,.segmented,.frame-card,.project-card,.format-modal{border:1px solid CanvasText}}

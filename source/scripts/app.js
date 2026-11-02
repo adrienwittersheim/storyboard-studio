@@ -1245,19 +1245,31 @@ function fitProjectName() {
 
 function renderFrames() {
   fitProjectName();
-  frameList.querySelectorAll('.frame-card').forEach((el) => el.remove());
-  updateFrameCount();
-  syncBatchSelection();
+  animateList(frameList, '.frame-card', 'frameId', () => {
+    frameList.querySelectorAll('.frame-card').forEach((el) => el.remove());
+    updateFrameCount();
+    syncBatchSelection();
 
-  if (frames.length === 0) {
-    emptyFrames.classList.remove('hidden');
-    return;
-  }
-  emptyFrames.classList.add('hidden');
+    if (frames.length === 0) {
+      emptyFrames.classList.remove('hidden');
+      return;
+    }
+    emptyFrames.classList.add('hidden');
 
-  frames.forEach((frame, index) => {
-    frameList.insertBefore(createFrameElement(frame, index), emptyFrames);
-  });
+    frames.forEach((frame, index) => {
+      frameList.insertBefore(createFrameElement(frame, index), emptyFrames);
+    });
+  }, { onPersist:settleFrameCard });
+}
+
+// A card that stayed through a re-render: its number rolls to its new place,
+// and an image that just arrived settles in.
+function settleFrameCard(card, previous) {
+  const was = previous.querySelector('.frame-index')?.textContent, index = card.querySelector('.frame-index');
+  if (was && index && was !== index.textContent) rollText(index, index.textContent, was);
+  const img = card.querySelector('.frame-image-area img');
+  if (img && previous.querySelector('.frame-image-area.empty'))
+    img.animate(moving({ opacity:0, transform:'scale(1.02)' }, { opacity:1, transform:'none' }), { duration:480, easing:EASE_ARRIVE });
 }
 
 function updateFrameCount() {
@@ -1449,6 +1461,7 @@ function createFrameElement(frame, index) {
       card.querySelectorAll('.desc-tab').forEach(b => { b.classList.toggle('active', b.dataset.tab === tab); b.setAttribute('aria-pressed', b.dataset.tab === tab); });
       taAction.classList.toggle('hidden', tab !== 'action');
       taVo.classList.toggle('hidden',     tab !== 'vo');
+      if (motionOK()) (tab === 'vo' ? taVo : taAction).animate(moving({ opacity:0, transform:'translateY(4px)' }, { opacity:1, transform:'none' }), { duration:260, easing:EASE_UI });
     });
   });
 
@@ -1473,7 +1486,7 @@ function initSortable() {
   if (sortable) {sortable.destroy();sortable=null;}
   sortable=Sortable.create(frameList,{
     handle:'.drag-handle',draggable:'.frame-card',filter:'input,textarea,button',preventOnFilter:false,
-    forceFallback:true,fallbackOnBody:true,fallbackTolerance:3,animation:160,ghostClass:'sortable-ghost',chosenClass:'sortable-chosen',
+    forceFallback:true,fallbackOnBody:true,fallbackTolerance:3,animation:240,easing:EASE_TRAVEL,ghostClass:'sortable-ghost',chosenClass:'sortable-chosen',
     onStart:()=>document.activeElement?.blur(),
     onEnd:event=>{
       const order=[...frameList.querySelectorAll('.frame-card')].map(el=>el.dataset.frameId);
@@ -2547,7 +2560,7 @@ function syncWorkspace(rebuildNavigator = true) {
   const n = frames.length;
   const vertical = currentProject.frameRatio === '9/16';
   document.getElementById('frame-total').textContent = n;
-  document.getElementById('navigator-count').textContent = String(n).padStart(2, '0');
+  rollText(document.getElementById('navigator-count'), String(n).padStart(2, '0'));
   document.getElementById('sequence-tab-count').textContent = String(n).padStart(2, '0');
   document.getElementById('project-ratio').value = currentProject.frameRatio || DEFAULT_RATIO;
   document.getElementById('pdf-layout-note').textContent = tr("PDF A4 paysage · {0} frames par page",vertical ? 3 : 2);
@@ -2582,8 +2595,13 @@ function syncWorkspace(rebuildNavigator = true) {
     button.addEventListener('click', () => revealFrame(frame.id));
     fragment.appendChild(button);
   });
-  nav.replaceChildren(fragment);
-  nav.scrollTop = scroll;
+  animateList(nav, '.navigator-item', 'frameId', () => {
+    nav.replaceChildren(fragment);
+    nav.scrollTop = scroll;
+  }, { onPersist:(item, previous) => {
+    const was = previous.querySelector('.navigator-number')?.textContent, number = item.querySelector('.navigator-number');
+    if (was && number && was !== number.textContent) rollText(number, number.textContent, was);
+  } });
   syncBatchSelection();
 }
 
@@ -2616,8 +2634,10 @@ function moveFrame(id, direction) {
 }
 
 function setWorkspaceMode(mode) {
+  const previous=workspaceMode;
   workspaceMode=['grid','list'].includes(mode)?mode:'grid';
   frameList.classList.toggle('is-list',workspaceMode==='list');
+  if(previous!==workspaceMode&&motionOK()&&frameList.getClientRects().length)frameList.animate(moving({opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}),{duration:380,easing:EASE_ARRIVE});
   for(const view of ['grid','list'])document.getElementById('view-'+view).setAttribute('aria-pressed',workspaceMode===view);
   document.querySelector('.zoom-control').classList.toggle('hidden',workspaceMode==='list');document.getElementById('frame-zoom').disabled=workspaceMode==='list';
   storePreference('storyboard-view',workspaceMode);
@@ -2653,7 +2673,10 @@ function renderPresentation() {
   document.getElementById('presentation-position').textContent = `Frame ${String(presentationIndex + 1).padStart(2, '0')} / ${String(frames.length).padStart(2, '0')}`;
   const img = document.getElementById('presentation-image');
   img.classList.toggle('hidden', !frame.objectUrl);
-  if (frame.objectUrl) { img.src = frame.objectUrl; img.alt = `Frame ${presentationIndex + 1}`; }
+  if (frame.objectUrl && img.getAttribute('src') !== frame.objectUrl) {
+    img.src = frame.objectUrl; img.alt = `Frame ${presentationIndex + 1}`;
+    if (motionOK()) img.animate(moving({ opacity:0, transform:'scale(.99)' }, { opacity:1, transform:'none' }), { duration:320, easing:EASE_UI });
+  }
   else img.removeAttribute('src');
   document.getElementById('presentation-empty').classList.toggle('hidden', !!frame.objectUrl);
   document.getElementById('presentation-action').textContent = frame.description || tr("Aucune action renseignée.");
@@ -3037,7 +3060,13 @@ function setProjectFilter(filter) {
  document.getElementById('project-search').value='';renderProductGallery();
 }
 
+let homeIntroPlayed=false;
+const homeCoversShown=new Set();
 function renderProductGallery() {
+ const enterFirst=!homeIntroPlayed;homeIntroPlayed=true;
+ animateList(projectList,'.project-card','projectId',renderProductGalleryNow,{stagger:60,enterFirst});
+}
+function renderProductGalleryNow() {
  closeHomeMenu();const token=++homeRenderToken;
  homePreviewUrls.forEach(url=>URL.revokeObjectURL(url));homePreviewUrls=[];projectList.replaceChildren();
  renderHomeFolders();
@@ -3050,15 +3079,15 @@ function renderProductGallery() {
  if(sort==='created')projects.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
  if(sort==='client')projects.sort((a,b)=>(a.client||'').localeCompare(b.client||'',uiLanguage)||(a.name||'').localeCompare(b.name||'',uiLanguage));
  const caption=folder?.name||(homeFolderId===HOME_UNFILED?tr('Sans dossier'):{active:tr('Projets'),archived:tr('Archivés'),trash:tr('Corbeille')}[projectFilter]);
- for(const id of ['home-section-label','home-heading'])document.getElementById(id).textContent=caption;
- document.getElementById('project-total-label').textContent=tr('projets');document.getElementById('project-total').textContent=String(group.length).padStart(2,'0');
+ document.getElementById('home-section-label').textContent=caption;settleText(document.getElementById('home-heading'),caption);
+ document.getElementById('project-total-label').textContent=tr('projets');rollText(document.getElementById('project-total'),String(group.length).padStart(2,'0'));
  document.getElementById('home-result-count').textContent=tr('{0} projet{1}',projects.length,projects.length!==1?'s':'');
  document.getElementById('home-folder-back').classList.toggle('hidden',!homeFolderId);
  document.getElementById('home-folder-options').classList.toggle('hidden',!folder);
  document.querySelectorAll('[data-project-filter]').forEach(button=>{
   const filter=button.dataset.projectFilter;button.setAttribute('aria-current',String(filter===projectFilter&&!homeFolderId));
   button.title={active:tr('Tous les projets'),archived:tr('Archivés'),trash:tr('Corbeille')}[filter];button.setAttribute('aria-label',button.title);
-  document.getElementById('count-'+filter).textContent=homeProjects.filter(p=>projectGroup(p)===filter).length;
+  rollText(document.getElementById('count-'+filter),homeProjects.filter(p=>projectGroup(p)===filter).length);
  });
  emptyProjects.classList.toggle('hidden',group.length!==0);document.getElementById('no-project-results').classList.toggle('hidden',projects.length>0||group.length===0);
  const emptyText=homeFolderId?[tr('Ce dossier est vide'),tr('Créez un projet ici ou déplacez un projet existant dans ce dossier.')]:{
@@ -3090,7 +3119,7 @@ function renderProductGallery() {
    if(!blob||token!==homeRenderToken||!card.isConnected||isEditorOpen())return;
    const url=URL.createObjectURL(blob);homePreviewUrls.push(url);const image=document.createElement('img');image.alt='';image.loading='lazy';image.decoding='async';
    const pos=project.thumbnailBlob?normalizeHomePosition(project.thumbnailPosition):{x:50,y:50};image.style.objectPosition=`${pos.x}% ${pos.y}%`;
-   image.onload=()=>{if(card.isConnected)updateShortcut(false);};image.onerror=()=>{image.remove();updateShortcut(true);};image.src=url;card.querySelector('.project-thumb-pattern').replaceChildren(image);
+   image.onload=()=>{if(!card.isConnected)return;updateShortcut(false);if(!homeCoversShown.has(project.id)){homeCoversShown.add(project.id);if(motionOK())image.animate([{opacity:0},{opacity:1}],{duration:420,easing:EASE_UI});}};image.onerror=()=>{image.remove();updateShortcut(true);};image.src=url;card.querySelector('.project-thumb-pattern').replaceChildren(image);
   }).catch(()=>{});
  }
 }
@@ -3676,11 +3705,11 @@ function renderHomeFolders() {
 function closeHomeMenu(restore=false) {
  const menu=document.getElementById('home-action-menu');if(!menu)return;
  const anchor=homeMenuState?.anchor;if(anchor?.isConnected)anchor.setAttribute('aria-expanded','false');
- homeMenuState=null;menu.classList.add('hidden');menu.replaceChildren();if(restore&&anchor?.isConnected)anchor.focus();
+ homeMenuState=null;menu.classList.add('hidden');if(restore&&anchor?.isConnected)anchor.focus();
 }
 function openHomeMenu(kind,id,anchor) {
  if(homeMenuState?.anchor===anchor){closeHomeMenu(true);return;}
- closeHomeMenu();const menu=document.getElementById('home-action-menu');homeMenuState={kind,id,anchor};anchor.setAttribute('aria-expanded','true');
+ closeHomeMenu();const menu=document.getElementById('home-action-menu');menu.replaceChildren();homeMenuState={kind,id,anchor};anchor.setAttribute('aria-expanded','true');
  const project=kind==='project'?homeProjects.find(p=>p.id===id):null;
  if(kind==='project'&&!project){closeHomeMenu(true);return;}
  const entries=kind==='folder'?[
@@ -3939,10 +3968,156 @@ function closeSelectMenu(refocus = false) {
   if (!selectMenuState) return;
   const { menu, trigger } = selectMenuState;
   selectMenuState = null;
-  menu.remove();
+  if (motionOK()) {
+    menu.style.pointerEvents = 'none';
+    menu.animate(moving({ opacity:1, transform:'none' }, { opacity:0, transform:'translateY(-2px)' }), { duration:120, easing:EASE_UI, fill:'forwards' }).finished.then(() => menu.remove(), () => menu.remove());
+  } else menu.remove();
   trigger.setAttribute('aria-expanded', 'false');
   trigger.classList.remove('is-open');
   if (refocus) trigger.focus({ preventScroll:true });
+}
+
+// ── Motion ──────────────────────────────────────────────────────────
+// Things travel on one curve and arrive on another; direct feedback stays
+// quick. Nothing pops: lists move what stayed, bring in what is new and let
+// what left fade where it stood. The CSS handles layers (see studio.css, 8).
+const EASE_TRAVEL = 'cubic-bezier(.45,0,.1,1)';
+const EASE_ARRIVE = 'cubic-bezier(.25,.8,.25,1)';
+const EASE_UI = 'cubic-bezier(.3,.75,.1,1)';
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// With Reduce motion on, nothing travels or scales: the same keyframes keep only their fade.
+const motionOK = () => !document.hidden && typeof Element.prototype.animate === 'function';
+const travelOK = () => motionOK() && !reducedMotion.matches;
+const moving = (from, to) => travelOK() ? [from, to] : [{ opacity:from.opacity ?? 1 }, { opacity:to.opacity ?? 1 }];
+const nearViewport = r => r.bottom > -160 && r.top < innerHeight + 160 && r.right > -160 && r.left < innerWidth + 160;
+
+// Re-renders a keyed list inside render(), then animates the difference.
+function animateList(container, selector, key, render, { stagger = 50, enterFirst = false, onPersist = null } = {}) {
+  if (!container || !motionOK()) return render();
+  const before = new Map();
+  for (const el of container.querySelectorAll(selector)) {
+    const id = el.dataset[key], rect = el.getBoundingClientRect();
+    if (id && (rect.width || rect.height)) before.set(id, { el, rect });
+  }
+  const result = render();
+  const items = [...container.querySelectorAll(selector)].filter(el => el.dataset[key]);
+  const present = new Set(items.map(el => el.dataset[key]));
+  const kept = items.some(el => before.has(el.dataset[key]));
+  const rects = items.map(el => el.getBoundingClientRect());
+  let entering = 0;
+  items.forEach((el, i) => {
+    const prev = before.get(el.dataset[key]), rect = rects[i];
+    if (prev) {
+      if (prev.el !== el) onPersist?.(el, prev.el);
+      const dx = prev.rect.left - rect.left, dy = prev.rect.top - rect.top;
+      if (travelOK() && (Math.abs(dx) > 1 || Math.abs(dy) > 1) && (nearViewport(rect) || nearViewport(prev.rect)))
+        el.animate([{ transform:`translate(${dx}px,${dy}px)` }, { transform:'none' }], { duration:460, easing:EASE_TRAVEL });
+    } else if ((before.size || enterFirst) && nearViewport(rect)) {
+      el.animate(moving({ opacity:0, transform:'translateY(10px) scale(.985)' }, { opacity:1, transform:'none' }),
+        { duration:520, easing:EASE_ARRIVE, delay:Math.min(entering++, 8) * stagger, fill:'backwards' });
+    }
+  });
+  // What left fades in its old place, but only when the list changed rather than swapped
+  if (kept) {
+    const box = container.getBoundingClientRect();
+    for (const [id, { el, rect }] of before) {
+      if (present.has(id) || el.isConnected || !nearViewport(rect)) continue;
+      delete el.dataset[key];
+      el.classList.add('is-ghost');
+      el.inert = true;
+      Object.assign(el.style, {
+        left:`${rect.left - box.left - container.clientLeft + container.scrollLeft}px`,
+        top:`${rect.top - box.top - container.clientTop + container.scrollTop}px`,
+        width:`${rect.width}px`, height:`${rect.height}px`
+      });
+      container.appendChild(el);
+      el.animate(moving({ opacity:1, transform:'none' }, { opacity:0, transform:'scale(.96)' }), { duration:220, easing:'cubic-bezier(.4,0,1,1)', fill:'forwards' })
+        .finished.then(() => el.remove(), () => el.remove());
+    }
+  }
+  return result;
+}
+
+// Digits roll: the changed ones only, last digit first, unchanged ones still.
+function rollText(el, text, from = el._rollValue ?? el.textContent) {
+  text = String(text);
+  el._rollValue = text;
+  clearTimeout(el._rollTimer);
+  if (from === text || from.length !== text.length || !travelOK() || !el.isConnected || !el.getClientRects().length) { el.textContent = text; return; }
+  const up = !(Number(text) < Number(from));
+  el.replaceChildren(...[...text].map((ch, i) => {
+    if (ch === from[i]) return document.createTextNode(ch);
+    const slot = document.createElement('span'), out = document.createElement('span'), into = document.createElement('span');
+    slot.className = 'roll-slot';
+    slot.setAttribute('aria-hidden', 'true');
+    out.textContent = from[i];
+    into.textContent = ch;
+    slot.append(out, into);
+    const delay = (text.length - 1 - i) * 60, shift = up ? .42 : -.42;
+    out.animate([{ transform:'none', opacity:1 }, { transform:`translateY(${-shift}em)`, opacity:0 }], { duration:300, delay, easing:EASE_UI, fill:'both' });
+    into.animate([{ transform:`translateY(${shift}em)`, opacity:0 }, { transform:'none', opacity:1 }], { duration:420, delay, easing:EASE_UI, fill:'both' });
+    return slot;
+  }));
+  el._rollTimer = setTimeout(() => { el.textContent = text; }, 420 + (text.length - 1) * 60 + 40);
+}
+
+// A replaced line of text settles in place.
+function settleText(el, text) {
+  if (el.textContent === text) return;
+  el.textContent = text;
+  if (motionOK() && el.getClientRects().length)
+    el.animate(moving({ opacity:0, transform:'translateY(6px)' }, { opacity:1, transform:'none' }), { duration:360, easing:EASE_ARRIVE });
+}
+
+// When an option becomes the selected one, its highlight travels there from
+// the option it left, instead of jumping. Nothing runs at rest: a temporary
+// thumb covers the move, then the options' own selected style takes over.
+const FOLLOW_ROOTS = '.segmented,.help-tabs,.home-sidebar,.frame-desc-tabs';
+const FOLLOW_ACTIVE = ':is(.segmented>.btn[aria-pressed=true],.help-tabs>button[aria-selected=true],.home-nav[aria-current=true],.home-folder-link[aria-current=true],.desc-tab[aria-pressed=true])';
+function followSelection(root, fromRect) {
+  const to = root.querySelector(FOLLOW_ACTIVE);
+  const box = root.getBoundingClientRect();
+  if (!to || !box.width) return;
+  const toRect = to.getBoundingClientRect();
+  if (!nearViewport(toRect)) return;
+  const line = root.matches('.frame-desc-tabs');
+  const place = r => {
+    const x = r.left - box.left - root.clientLeft + root.scrollLeft;
+    const y = (line ? r.bottom - 1.5 : r.top) - box.top - root.clientTop + root.scrollTop;
+    return { transform:`translate(${x}px,${y}px)`, width:`${r.width}px`, height:`${line ? 1.5 : r.height}px` };
+  };
+  root._follow?.cancel();
+  let thumb = root.querySelector(':scope>.follow-thumb');
+  if (!thumb) { thumb = document.createElement('span'); thumb.className = 'follow-thumb'; thumb.setAttribute('aria-hidden', 'true'); root.prepend(thumb); }
+  root.classList.add('is-following');
+  const motion = thumb.animate([place(fromRect), place(toRect)], { duration:300, easing:EASE_UI, fill:'forwards' });
+  root._follow = motion;
+  // The hand-off to the option's own fill happens in one frame, with no fade
+  const done = () => {
+    if (root._follow !== motion) return;
+    root._follow = null;
+    const active = root.querySelector(FOLLOW_ACTIVE);
+    if (active) active.style.transition = 'none';
+    root.classList.remove('is-following');
+    thumb.remove();
+    if (active) { active.offsetWidth; active.style.transition = ''; }
+  };
+  motion.finished.then(done, () => {});
+}
+function bindFollowSelection() {
+  const pending = new Map();
+  new MutationObserver(records => {
+    if (!travelOK()) return;
+    for (const record of records) {
+      const el = record.target;
+      if (record.oldValue !== 'true' || el.matches(FOLLOW_ACTIVE)) continue;
+      const root = el.closest(FOLLOW_ROOTS);
+      if (!root || pending.has(root)) continue;
+      const thumb = root._follow && root.querySelector(':scope>.follow-thumb');
+      pending.set(root, (thumb || el).getBoundingClientRect());
+    }
+    if (pending.size) requestAnimationFrame(() => { for (const [root, rect] of pending) if (rect.width) followSelection(root, rect); pending.clear(); });
+  }).observe(document.body, { subtree:true, attributes:true, attributeOldValue:true, attributeFilter:['aria-pressed','aria-selected','aria-current'] });
 }
 
 function bindSelectMenus() {
@@ -3962,6 +4137,7 @@ bindUpgradeEvents();
 bindV12Events();
 bindHomeLibraryEvents();
 bindSelectMenus();
+bindFollowSelection();
 // The title field is sized by measuring its text, so measure again once Inter has loaded
 document.fonts?.ready.then(() => { if (isEditorOpen()) fitProjectName(); });
 showHome().then(() => { if (!homeProjects.length) showOnboardingIfNeeded(); }).catch(err => { console.error(err); showToast(tr("Impossible de lire les projets. Autorisez le stockage de ce navigateur.")); });
