@@ -6,7 +6,7 @@ function createLocalId(){
   return hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20);
 }
 
-const EN={"Projets":"Projects","Projet":"Project","projets":"projects","Tous les projets":"All projects","Archivés":"Archived","Corbeille":"Trash","Nouveau projet":"New project","Nouveau storyboard":"New storyboard","2 frames par page":"2 frames per page","3 frames par page":"3 frames per page","Nom du projet":"Project name","Nom du projet · A–Z":"Project name · A–Z","Nom du client":"Client name","Client · A–Z":"Client · A–Z","Modifiés récemment":"Recently modified","Créés récemment":"Recently created","Rechercher un projet ou un client…":"Search projects or clients…","Rechercher un projet":"Search projects","Trier les projets":"Sort projects","Importer":"Import","Importer des images":"Import images","Importer les pages":"Import pages","Importer une image pour la frame {0}":"Import an image for frame {0}","Copie du projet":"Project copy","Exporter une copie":"Export a copy","Copie de sécurité":"Backup copy","Copie exportée":"Copy exported","Votre copie de sécurité":"Backup copy","ESPACE DE TRAVAIL":"WORKSPACE","Espace de travail":"Workspace","Espace personnel":"Personal workspace","Guide du studio":"Studio guide","Guide":"Help","Démo":"Demo","Explorer la démo":"Open demo","Version 1.2 · Hors ligne":"Version 1.2 · Offline","Apparence sombre":"Dark mode","Apparence claire":"Light mode","Activer l’apparence claire":"Switch to light mode","Activer l’apparence sombre":"Switch to dark mode","Changer l’apparence":"Change appearance","Aucun projet":"No projects","Aucun projet archivé":"No archived projects","Corbeille vide":"Trash is empty","Aucun projet trouvé":"No projects found","Essayez un autre nom.":"Try another name.","Effacer la recherche":"Clear search","Créez un projet ou importez un fichier .storyboard.json.":"Create a project or import a .storyboard.json file.","Vous pouvez restaurer un projet à tout moment.":"You can restore a project at any time.","Aucune suppression automatique.":"Nothing is deleted automatically.","Vos projets restent dans ce navigateur. Exportez une copie .storyboard.json pour les conserver ou les partager.":"Projects are stored in this browser. Export a .storyboard.json copy to keep or share them.","Retour aux projets":"Back to projects","Storyboard / Projet":"Storyboard / Project","Sans titre":"Untitled","Sauvegardé":"Saved","Sauvegarde…":"Saving…","Sauvegarder":"Save","Annuler":"Undo","Annuler (⌘Z)":"Undo (⌘Z)","Rétablir":"Redo","Rétablir (⇧⌘Z)":"Redo (⇧⌘Z)","Annuler / rétablir":"Undo / redo","Télécharger le projet avec ses images pour le partager ou le sauvegarder":"Download a copy including all project images","Exporter PDF":"Export PDF","Exporter le PDF":"Export PDF","Ajouter une frame":"Add frame","Ajouter des frames":"Add frames","Nouvelle frame":"New frame","Croquis":"Sketch","✎ Croquis":"✎ Sketch","Modifier le croquis":"Edit sketch","Affichage":"View","Grille":"Grid","Liste":"List","Vue grille":"Grid view","Vue liste":"List view","Taille":"Size","Taille des frames":"Frame size","Présenter":"Present","Présenter la séquence":"Present sequence","Notes de toutes les frames":"Notes for all frames","Afficher les actions de toutes les frames":"Show actions for all frames","Afficher les voix off de toutes les frames":"Show voiceovers for all frames","Voix off":"Voiceover","Voix":"Voice","Naviguer entre les frames":"Navigate frames","SÉQUENCE":"SEQUENCE","Séquence":"Sequence","Aucune frame":"No frames","Glissez vos images ici ou commencez avec une frame vide.":"Drop images here or start with an empty frame.","PNG, JPG, WebP, SVG ou PDF multipage":"PNG, JPG, WebP, SVG or multipage PDF","Exporter mes modifications":"Export my changes","Recharger la version enregistrée":"Reload saved version","Tout sélectionner":"Select all","Tout désélectionner":"Deselect all","Désélectionner":"Deselect","Désélectionner (Échap)":"Deselect (Esc)","Actions sur la sélection":"Selection actions","Déplacer…":"Move…","Déplacer":"Move","Déplacer la sélection":"Move selection","Déplacer la frame":"Move frame","Dupliquer":"Duplicate","Supprimer":"Delete","Réglages du projet":"Project settings","Fermer les réglages":"Close settings","Informations du projet":"Project information","Statut":"Status","En préparation":"Draft","À présenter":"For review","Validé":"Approved","Exportez un fichier projet avec vos images et vos textes.":"Export a project file with your images and notes.","Format des frames":"Frame format","PDF A4 paysage · 2 frames par page":"A4 landscape PDF · 2 frames per page","PDF A4 paysage · {0} frames par page":"A4 landscape PDF · {0} frames per page","A4 paysage · {0} frames par page":"A4 landscape · {0} frames per page","Première de couverture":"Front cover","Quatrième de couverture":"Back cover","Client et version en pied de page":"Client and version in footer","Couvertures du PDF":"PDF covers","PAR":"BY","Par défaut":"Default","DÉFAUT":"DEFAULT","Rétablir la couverture par défaut":"Restore default cover","Rétablir la quatrième de couverture par défaut":"Restore default back cover","A4 paysage recommandé. Un PDF utilise sa première page.":"A4 landscape recommended. PDF covers use the first page.","Lien Figma":"Figma link","Ouvrir le lien Figma":"Open Figma link","Dans ce storyboard":"In this storyboard","Raccourcis":"Shortcuts","Importez, annotez, exportez.":"Import, annotate, export.","Entrer dans le studio":"Open studio","Vos projets sont enregistrés dans ce navigateur. Une copie exportée permet de les conserver ailleurs.":"Projects are saved in this browser. Export a copy to keep them elsewhere.","Quelles pages importer ?":"Which pages do you want to import?","Pages à importer":"Pages to import","Toutes les pages":"All pages","Exemple : 1–4, 7, 9. Une page devient une frame. L’ordre du PDF est conservé.":"Example: 1–4, 7, 9. Each page becomes a frame, in PDF order.","Exemple : 1–4, 7, 9. Les pages sont importées dans l’ordre du PDF.":"Example: 1–4, 7, 9. Pages follow the PDF order.","Annuler l’import":"Cancel import","Les frames sélectionnées restent groupées, dans leur ordre actuel.":"Selected frames stay together in their current order.","Nouvelle position":"New position","Ex. Campagne de lancement":"e.g. Launch campaign","· facultatif":"· optional","Créer le projet":"Create project","Vérification avant export":"Export check","Certains éléments méritent votre attention. Vérifiez ces points avant l’envoi au client.":"Review these issues before sending the document.","Retour au storyboard":"Back to storyboard","Exporter quand même":"Export anyway","Aperçu":"Preview","Aperçu de la frame":"Frame preview","Fermer":"Close","Fermer la présentation":"Close presentation","Frame sans visuel":"Frame without image","← → pour naviguer · Échap pour fermer":"← → to navigate · Esc to close","← Précédente":"← Previous","Suivante →":"Next →","Les bons raccourcis":"Keyboard shortcuts","Les raccourcis de frames s’utilisent hors des champs de texte.":"Frame shortcuts work outside text fields.","Sélectionner une plage":"Select a range","+ clic sur une case":"+ click a checkbox","Échap":"Esc","Espace":"Space","Frame précédente / suivante":"Previous / next frame","Dupliquer la frame":"Duplicate frame","Coller une image":"Paste image","C’est noté":"Got it","Confirmer":"Confirm","Le guide du studio":"Studio guide","Fermer le guide":"Close guide","Rubriques du guide":"Guide sections","Bien démarrer":"Getting started","Vos données":"Your data","À propos":"About","Posez les bases de votre projet":"Create a project","Choisissez un nom et un format 16:9 ou 9:16. Ajoutez le client, la version et un statut dans le panneau Projet.":"Choose a name and a 16:9 or 9:16 format. Add a client, version and status in the Project panel.","Composez votre séquence":"Build your sequence","Importez vos images ou glissez-les sur la planche. PNG, JPG, WebP, SVG et PDF sont acceptés ; choisissez les pages du PDF à importer. Les fichiers numérotés sont rangés dans l’ordre naturel.":"Import or drop PNG, JPG, WebP, SVG or PDF files. Choose PDF pages to import. Numbered files are sorted naturally.","Donnez vos intentions":"Add your notes","Écrivez l’action et la voix off. Le sélecteur de la barre d’outils change toutes les frames. Les cases permettent de déplacer, dupliquer ou supprimer une sélection. Croquis ouvre le carnet de dessin.":"Write actions and voiceovers. The toolbar switches all frames at once. Select checkboxes to move, duplicate or delete a group. Sketch opens the drawing pad.","Présentez, vérifiez, exportez":"Present, review, export","Exporter PDF ouvre un aperçu. Choisissez Léger, Intermédiaire ou Haute qualité, puis téléchargez le document. Présenter parcourt les frames en plein écran.":"Export PDF opens a preview. Choose Small, Medium or High quality, then download. Present shows frames in a full-screen viewer.","« Enregistré ici » : dans ce navigateur":"“Saved here”: in this browser","La sauvegarde automatique conserve votre travail dans le stockage de ce navigateur, sur cet appareil. Elle ne crée pas de compte ni de sauvegarde en ligne. Un autre navigateur, un autre appareil ou l’effacement des données ne retrouvent pas automatiquement ces projets.":"Autosave stores your work in this browser on this device. It does not create an account or an online backup. Other browsers or devices cannot retrieve it automatically, and clearing browser data removes it.","Une copie transportable, avec tout le projet":"A portable copy of the whole project","« Copie du projet » télécharge un fichier .storyboard.json contenant les images, les textes, les couvertures et les informations du projet. Conservez-le avec vos dossiers de production. Le bouton Importer permet de le rouvrir dans le studio.":"“Project copy” downloads a .storyboard.json file with images, notes, covers and project information. Keep it with your production files. Use Import to reopen it.","Archives et corbeille":"Archive and trash","Archivez les projets terminés pour les sortir de votre espace actif. Les projets placés dans la corbeille restent récupérables jusqu’à leur suppression définitive. Les images et textes sont conservés lors d’une restauration.":"Archive finished projects to remove them from your active workspace. Trashed projects can be restored until permanently deleted, including their images and notes.","Deux onglets sur le même projet":"Two tabs editing the same project","Si une autre fenêtre a enregistré une version plus récente, le studio bloque l’écrasement de cette version. Exportez vos modifications puis rechargez le projet pour choisir la version à conserver.":"If another tab saves a newer version, the studio prevents overwriting it. Export your changes, then reload the project to choose which version to keep.","Gardez une copie exportée de vos projets importants, surtout avant de déplacer le fichier HTML ou de nettoyer votre navigateur. Pour les gros projets, privilégiez un navigateur de bureau récent et évitez la navigation privée.":"Keep exported copies of important projects, especially before moving the HTML file or clearing browser data. For large projects, use a recent desktop browser outside private browsing mode.","Un studio autonome pour vos images.":"An offline storyboard studio.","Conçu pour préparer, présenter et transmettre des storyboards. L’éditeur, les polices, l’import PDF et le moteur d’export sont inclus dans ce fichier HTML. Aucun compte n’est nécessaire. Les liens Figma s’ouvrent dans un onglet web.":"Prepare, present and share storyboards. The editor, fonts, PDF import and export engine are included in this HTML file. No account is required. Figma links open in a web tab.","PDF A4 paysage : deux frames horizontales ou trois verticales par page. Les notes longues continuent en fin de document. Les projets v1 à v4 sont importables.":"A4 landscape PDF: two horizontal frames or three vertical frames per page. Long notes continue at the end. Projects from v1 to v4 can be imported.","Les informations client, version et statut servent à votre organisation. Le client et la version peuvent apparaître en pied de page via les réglages PDF. Le statut « Validé » est un repère que vous renseignez vous-même.":"Client, version and status help organize projects. PDF settings can include the client and version in the footer. The Approved status is a label you set manually.","Composants et licences":"Components and licenses","Le studio s’appuie sur les composants libres suivants. Leurs mentions sont conservées ci-dessous.":"The studio uses the following open-source components. Their licenses are included below.","Interface français/anglais, croquis modifiables, trois qualités PDF et affichage global Action / Voix off.":"French/English interface, editable sketches, three PDF quality levels and an Action / Voiceover switch for all frames.","Fermer l’aperçu PDF":"Close PDF preview","Qualité du PDF":"PDF quality","Léger":"Small","Intermédiaire":"Medium","Haute qualité":"High quality","Envoi rapide · 1280 px":"Quick sharing · 1280 px","Équilibré · 1800 px":"Balanced · 1800 px","Détails fins · 2400 px":"Fine detail · 2400 px","Préparation du document…":"Preparing document…","Page du PDF":"PDF page","Exporter malgré ces avertissements":"Export despite these warnings","Page précédente":"Previous page","Page suivante":"Next page","Télécharger le PDF":"Download PDF","Expérimental":"Experimental","Fermer le croquis":"Close sketch","Outils de dessin":"Drawing tools","Crayon":"Pencil","Gomme":"Eraser","Trait":"Line","Flèche":"Arrow","Couleur du trait":"Stroke color","Noir":"Black","Épaisseur":"Width","Épaisseur du trait":"Stroke width","Effacer":"Clear","Zone de dessin à la souris ou au stylet":"Drawing canvas for mouse or pen","Ajouter au storyboard":"Add to storyboard","Mettre à jour la frame":"Update frame","Glisser pour réorganiser":"Drag to reorder","Remplacer l'image":"Replace image","Agrandir":"Enlarge","Retirer l'image":"Remove image","Cliquez ou glissez une image":"Click or drop an image","Description de l'animation…":"Describe the action…","Texte de la voix off…":"Voiceover script…","Action de la frame {0}":"Action for frame {0}","Voix off de la frame {0}":"Voiceover for frame {0}","Déplacer avant (Alt + ←)":"Move earlier (Alt + ←)","Déplacer après (Alt + →)":"Move later (Alt + →)","Déplacer avant":"Move earlier","Déplacer après":"Move later","Supprimer la frame":"Delete frame","Sans visuel source":"No source image","Image à ajouter":"Image needed","Action à écrire":"Action needed","Renseignée":"Complete","Sans action":"No action","Sans image":"No image","Aller à la frame {0}":"Go to frame {0}","Sélectionner la frame {0}":"Select frame {0}","Sans client":"No client","Dernière modification":"Last modified","Ouvrir ":"Open ","Restaurer ":"Restore ","Restaurer le projet":"Restore project","Dupliquer le projet":"Duplicate project","Archiver le projet":"Archive project","Mettre à la corbeille":"Move to trash","Remettre en production":"Unarchive","Supprimer définitivement":"Delete permanently","{0} projet{1}":"{0} project{1}","{0} sélectionnée{1}":"{0} selected","{0} frames · {1} pages PDF · A4 paysage":"{0} frames · {1} PDF pages · A4 landscape","{0} frame{1} · {2} pages PDF avec couvertures · A4 paysage":"{0} frame{1} · {2} PDF pages with covers · A4 landscape","{0} pages · {1} Mo":"{0} pages · {1} MB","Avant la frame {0}{1}":"Before frame {0}{1}","À la fin du storyboard":"At the end","Aucune action renseignée.":"No action notes.","Aucune voix off.":"No voiceover.","Enregistré ici":"Saved here","Enregistré dans ce navigateur":"Saved in this browser","Enregistré dans ce navigateur. Exportez une copie pour une sauvegarde indépendante.":"Saved in this browser. Export a copy for an independent backup.","Aucune copie exportée. Le projet est enregistré uniquement dans ce navigateur.":"No copy exported. This project is stored only in this browser.","Le projet a changé depuis la dernière copie. Exportez une version à jour.":"The project has changed since the last copy. Export an updated version.","Un fichier a été exporté pour cette version. Conservez-le avec vos dossiers de production.":"A copy of this version was exported. Keep it with your production files.","Ajout de frame":"Add frame","Duplication de frame":"Duplicate frame","Suppression de frame":"Delete frame","Déplacement de frame":"Move frame","Modification action":"Edit action","Modification voix off":"Edit voiceover","Remplacement image":"Replace image","Retrait image":"Remove image","Modification du client":"Edit client","Modification de la version":"Edit version","Modification du statut":"Edit status","Modification du format":"Change format","Renommage du projet":"Rename project","Modification lien Figma":"Edit Figma link","Modification couverture":"Edit cover","Modification 4ème de couverture":"Edit back cover","Suppression couverture":"Remove cover","Suppression 4ème de couverture":"Remove back cover","Réglages PDF":"PDF settings","Réorganisation des frames":"Reorder frames","Duplication de la sélection":"Duplicate selection","Suppression de la sélection":"Delete selection","Déplacement de la sélection":"Move selection","Ajout de croquis":"Add sketch","Modification du croquis":"Edit sketch","Restauration de frame":"Restore frame","Import de frames":"Import frames","Mise à jour des visuels":"Update images","Annulé : {0}":"Undone: {0}","Rétabli : {0}":"Redone: {0}","Frame dupliquée":"Frame duplicated","Frame supprimée":"Frame deleted","Frame restaurée":"Frame restored","Copie du projet exportée avec ses images et ses textes":"Project copy exported with images and notes","PDF exporté":"PDF exported","Projet archivé":"Project archived","Projet remis en production":"Project unarchived","Projet placé dans la corbeille":"Project moved to trash","Projet restauré":"Project restored","Projet restauré dans les archives":"Project restored to archive","Projet supprimé définitivement":"Project permanently deleted","Une copie indépendante du projet a été créée":"An independent project copy was created","Supprimer définitivement ce projet ?":"Permanently delete this project?","« {0} » et toutes ses images seront supprimés de ce navigateur. Cette action ne pourra pas être annulée.":"“{0}” and all its images will be removed from this browser. This cannot be undone.","Couverture":"Cover","4ème de couverture":"Back cover","1ère de couv importée":"Front cover imported","4ème de couv importée":"Back cover imported","Couverture par défaut rétablie":"Default cover restored","4ème de couv par défaut rétablie":"Default back cover restored","Image collée dans la frame":"Image pasted into frame","Image collée dans une nouvelle frame":"Image pasted into a new frame","Utilisez Annuler pour remonter l’historique.":"Use Undo to step back through history.","Utilisez Annuler dans le projet d’origine":"Use Undo in the original project","Mettre à jour les visuels ?":"Update images?","{0} image(s) correspondent à des sources existantes. La mise à jour conserve les annotations et l’ordre. Les autres fichiers deviennent de nouvelles frames.":"{0} image(s) match existing sources. Updating preserves notes and order. Other files become new frames.","Mettre à jour":"Update","Import annulé. Aucune frame modifiée.":"Import cancelled. No frames changed.","Import annulé. Les frames existantes sont conservées.":"Import cancelled. Existing frames are unchanged.","Aucune image importée":"No images imported","{0} frame(s) ajoutée(s)":"{0} frame(s) added","{0} frame(s) dupliquée(s)":"{0} frame(s) duplicated","{0} frame(s) déplacée(s)":"{0} frame(s) moved","{0} frame(s) supprimée(s)":"{0} frame(s) deleted","{0} fichier(s) ignoré(s)":"{0} file(s) skipped","{0} visuel(s) mis à jour":"{0} image(s) updated","Fichier {0} / {1}":"File {0} / {1}","Préparation des images…":"Preparing images…","Une page = une frame":"One page = one frame","Remplacement d’une frame":"Replace frame","Indiquez le numéro de la page à utiliser pour cette frame.":"Enter the page number to use for this frame.","Indiquez au moins une page.":"Enter at least one page.","Choisissez une seule page pour remplacer cette frame.":"Choose one page to replace this frame.","Choisissez des pages entre 1 et {0}, dans l’ordre croissant.":"Choose pages between 1 and {0}, in ascending order.","Utilisez des numéros ou des plages : 1-4, 7, 9.":"Use page numbers or ranges: 1-4, 7, 9.","Importez au maximum 2 000 pages à la fois.":"Import up to 2,000 pages at a time.","Un import est déjà en cours":"An import is already running","Import partiel":"Partial import","Les autres visuels ont été importés.":"The other images were imported.","25 Mo maximum par fichier.":"25 MB maximum per file.","Fichier trop volumineux ({0} Mo, max {1} Mo)":"File too large ({0} MB, max {1} MB)","Ce fichier dépasse la limite de 250 Mo":"This file exceeds the 250 MB limit","Cet import dépasse 200 Mo d’images. Aucun changement effectué.":"This import exceeds 200 MB of images. No changes made.","Cet import dépasse 200 Mo d’images. Importez moins de pages à la fois.":"This import exceeds 200 MB of images. Import fewer pages at a time.","Le projet dépasserait 2 000 frames. Aucun changement effectué.":"This would exceed 2,000 frames. No changes made.","2 000 frames maximum par projet":"2,000 frames maximum per project","Un projet peut contenir au maximum 2 000 frames":"A project can contain up to 2,000 frames","La frame de destination a été supprimée":"The target frame was deleted","Projet importé":"Imported project","Fermer le croquis ?":"Close sketch?","Les modifications du croquis ne seront pas conservées.":"Your sketch changes will be discarded.","Fermer sans enregistrer":"Close without saving","Continuer à dessiner":"Keep drawing","Continuer":"Continue","Retour":"Back","Création interrompue":"Creation cancelled","Croquis invalide":"Invalid sketch","Trait de croquis invalide":"Invalid sketch stroke","Croquis trop complexe":"Sketch is too complex","Coordonnées de croquis invalides":"Invalid sketch coordinates","Image du croquis manquante":"Sketch image is missing","Impossible de préparer le croquis":"Could not prepare the sketch","Ajoutez au moins une frame avant d’exporter.":"Add at least one frame before exporting.","Composition {0} / {1}":"Composing {0} / {1}","NOTES COMPLÉMENTAIRES":"ADDITIONAL NOTES","Suite : notes en fin de document.":"Continued in the notes at the end."," (SUITE)":" (CONTINUED)","F I N":"T H E  E N D","Page {0} du PDF":"PDF page {0}","Images illisibles : frames ":"Unreadable images: frames ","Sans image : frames ":"No image: frames ","{0} : caractères remplacés par « ? » ({1}).":"{0}: characters replaced with “?” ({1}).","Images à ajouter":"Images needed","Images illisibles":"Unreadable images","Voir la première frame concernée":"Go to the first affected frame","Frames {1}. Elles apparaîtront sans visuel.":"Frames {1}. They will appear without an image.","Caractères absents de la police PDF : {1}. Ils seront remplacés par « ? ». Corrigez-les dans vos notes si nécessaire.":"Characters missing from the PDF font: {1}. They will be replaced with “?”. Edit your notes if needed.","à l'instant":"just now","il y a {0} min":"{0} min ago","il y a 1 heure":"1 hour ago","il y a {0} h":"{0} h ago","Recharger le projet enregistré ?":"Reload saved project?","Les modifications encore présentes dans cet onglet seront remplacées. Exportez une copie avant de continuer si vous souhaitez les conserver.":"Changes in this tab will be replaced. Export a copy first if you want to keep them.","Recharger le projet":"Reload project","Ce projet a changé dans un autre onglet. Exportez vos modifications avant de recharger la version enregistrée.":"This project changed in another tab. Export your changes before reloading the saved version.","La sauvegarde dans ce navigateur a échoué. Exportez une copie pour conserver vos modifications, puis vérifiez l’espace disponible.":"Saving in this browser failed. Export a copy to keep your changes, then check available storage.","Erreur sauvegarde · cliquer pour réessayer":"Save failed · click to retry","Erreur de sauvegarde":"Save error","Sauvegarde impossible — le projet reste ouvert":"Could not save — project remains open","Sauvegarde rétablie":"Saving restored","Nouvel échec de sauvegarde":"Saving failed again","Fichier projet invalide (frames manquantes)":"Invalid project file (missing frames)","Version de projet invalide":"Invalid project version","Ce projet utilise un format plus récent (v{0})":"This project uses a newer format (v{0})","Frame invalide dans le fichier projet":"Invalid frame in project file","Ratio de projet invalide":"Invalid project ratio","Nom de projet invalide":"Invalid project name","Lien Figma invalide":"Invalid Figma link","Information projet invalide : ":"Invalid project information: ","Statut invalide":"Invalid status","Réglages PDF invalides":"Invalid PDF settings","Option PDF invalide : ":"Invalid PDF option: ","Qualité PDF invalide":"Invalid PDF quality","Frame {0} invalide":"Invalid frame {0}","Description frame {0} invalide":"Invalid description for frame {0}","Voix off frame {0} invalide":"Invalid voiceover for frame {0}","Nom de source frame {0} invalide":"Invalid source name for frame {0}","Texte trop long : frame {0} (50 000 caractères maximum)":"Text too long: frame {0} (50,000 characters maximum)","{0} : image intégrée invalide ou format non pris en charge.":"{0}: invalid embedded image or unsupported format.","{0} dépasse 25 Mo.":"{0} exceeds 25 MB.","Ce projet n’existe plus":"This project no longer exists","Fermez les autres onglets du studio pour terminer la mise à jour.":"Close other studio tabs to finish the update.","Impossible de lire les projets. Autorisez le stockage de ce navigateur.":"Could not read projects. Allow storage in this browser.","Le moteur PDF est indisponible. Téléchargez à nouveau le fichier complet du studio.":"The PDF engine is unavailable. Download the complete studio file again.","Impossible de charger le moteur PDF intégré":"Could not load the embedded PDF engine","PDF.js introuvable après chargement":"PDF.js could not be found after loading","Impossible de générer l'image":"Could not generate image","Image impossible à convertir":"Could not convert image","Image illisible":"Unreadable image","Image trop grande (60 mégapixels maximum)":"Image too large (60 megapixels maximum)","Dimensions trop grandes ou invalides (60 mégapixels maximum).":"Invalid or oversized image dimensions (60 megapixels maximum).","Dimensions de page invalides.":"Invalid page dimensions.","SVG invalide.":"Invalid SVG.","Ce SVG utilise une ressource externe. Incorporez-la ou exportez en PNG.":"This SVG uses an external resource. Embed it or export as PNG.","Exportez ce SVG sans script ni contenu HTML.":"Export this SVG without scripts or HTML content.","Format non pris en charge":"Unsupported format","Conversion impossible":"Conversion failed","PDF protégé par mot de passe. Exportez une copie accessible.":"Password-protected PDF. Export an unlocked copy.","Colle d'abord un lien Figma":"Paste a Figma link first","Lien invalide":"Invalid link","Action impossible : ":"Action failed: ","Collage impossible : ":"Paste failed: ","Création impossible : ":"Creation failed: ","Démo indisponible : ":"Demo unavailable: ","Erreur export projet : ":"Project export failed: ","Fichier projet invalide : ":"Invalid project file: ","Import impossible : ":"Import failed: ","Ouverture impossible : ":"Could not open: ","Aperçu indisponible : ":"Preview unavailable: ","Page indisponible : ":"Page unavailable: ","Projet de démonstration":"Demo project","Préparation du storyboard de démonstration…":"Preparing demo storyboard…","Projet de démonstration prêt à explorer":"Demo storyboard ready","Impossible de préparer un visuel":"Could not prepare an image","Lumière — Film de lancement":"Lumière — Launch film","Plan large. Un faisceau de lumière traverse le décor et révèle la silhouette du flacon. Apparition progressive du produit.":"Wide shot. A beam of light crosses the set and reveals the bottle silhouette. The product gradually appears.","Travelling avant. La caméra s’approche du flacon ; la lumière souligne les contours et la texture du verre.":"Push in. The camera moves toward the bottle; light reveals its contours and the texture of the glass.","Très gros plan sur le détail de la matière. Un mouvement latéral accompagne le reflet sur la surface.":"Extreme close-up of the material. A sideways move follows the reflection across the surface.","Retour au plan produit. Le flacon pivote légèrement sur son socle, dans une lumière douce et naturelle.":"Return to the product shot. The bottle turns slightly on its plinth in soft natural light.","Packshot final. Le produit se stabilise au centre du cadre. Le nom de la collection apparaît à ses côtés.":"Final packshot. The product settles at the center of the frame. The collection name appears beside it.","Tout commence par une sensation.":"It all starts with a feeling.","Lumière. La beauté du détail.":"Lumière. Beauty in the details.","La beauté du détail.":"Beauty in the details.","01 / OUVERTURE":"01 / OPENING","02 / APPROCHE":"02 / APPROACH","03 / MATIÈRE":"03 / TEXTURE","04 / MOUVEMENT":"04 / MOVEMENT","05 / SIGNATURE":"05 / SIGNATURE","STORYBOARD DE DÉMONSTRATION":"DEMO STORYBOARD"};
+const EN={"Une planche plus fluide grâce à des aperçus légers, des transitions animées et un PDF redessiné.":"A smoother board thanks to light previews, animated transitions and a redesigned PDF.","Action":"Action","Client":"Client","Version":"Version"," (suite)":" (continued)","Notes complémentaires":"Additional notes","Fin":"End","Projets":"Projects","Projet":"Project","projets":"projects","Tous les projets":"All projects","Archivés":"Archived","Corbeille":"Trash","Nouveau projet":"New project","Nouveau storyboard":"New storyboard","2 frames par page":"2 frames per page","3 frames par page":"3 frames per page","Nom du projet":"Project name","Nom du projet · A–Z":"Project name · A–Z","Nom du client":"Client name","Client · A–Z":"Client · A–Z","Modifiés récemment":"Recently modified","Créés récemment":"Recently created","Rechercher un projet ou un client…":"Search projects or clients…","Rechercher un projet":"Search projects","Trier les projets":"Sort projects","Importer":"Import","Importer des images":"Import images","Importer les pages":"Import pages","Importer une image pour la frame {0}":"Import an image for frame {0}","Copie du projet":"Project copy","Exporter une copie":"Export a copy","Copie de sécurité":"Backup copy","Copie exportée":"Copy exported","Votre copie de sécurité":"Backup copy","ESPACE DE TRAVAIL":"WORKSPACE","Espace de travail":"Workspace","Espace personnel":"Personal workspace","Guide du studio":"Studio guide","Guide":"Help","Démo":"Demo","Explorer la démo":"Open demo","Version 1.2 · Hors ligne":"Version 1.2 · Offline","Apparence sombre":"Dark mode","Apparence claire":"Light mode","Activer l’apparence claire":"Switch to light mode","Activer l’apparence sombre":"Switch to dark mode","Changer l’apparence":"Change appearance","Aucun projet":"No projects","Aucun projet archivé":"No archived projects","Corbeille vide":"Trash is empty","Aucun projet trouvé":"No projects found","Essayez un autre nom.":"Try another name.","Effacer la recherche":"Clear search","Créez un projet ou importez un fichier .storyboard.json.":"Create a project or import a .storyboard.json file.","Vous pouvez restaurer un projet à tout moment.":"You can restore a project at any time.","Aucune suppression automatique.":"Nothing is deleted automatically.","Vos projets restent dans ce navigateur. Exportez une copie .storyboard.json pour les conserver ou les partager.":"Projects are stored in this browser. Export a .storyboard.json copy to keep or share them.","Retour aux projets":"Back to projects","Storyboard / Projet":"Storyboard / Project","Sans titre":"Untitled","Sauvegardé":"Saved","Sauvegarde…":"Saving…","Sauvegarder":"Save","Annuler":"Undo","Annuler (⌘Z)":"Undo (⌘Z)","Rétablir":"Redo","Rétablir (⇧⌘Z)":"Redo (⇧⌘Z)","Annuler / rétablir":"Undo / redo","Télécharger le projet avec ses images pour le partager ou le sauvegarder":"Download a copy including all project images","Exporter PDF":"Export PDF","Exporter le PDF":"Export PDF","Ajouter une frame":"Add frame","Ajouter des frames":"Add frames","Nouvelle frame":"New frame","Croquis":"Sketch","✎ Croquis":"✎ Sketch","Modifier le croquis":"Edit sketch","Affichage":"View","Grille":"Grid","Liste":"List","Vue grille":"Grid view","Vue liste":"List view","Taille":"Size","Taille des frames":"Frame size","Présenter":"Present","Présenter la séquence":"Present sequence","Notes de toutes les frames":"Notes for all frames","Afficher les actions de toutes les frames":"Show actions for all frames","Afficher les voix off de toutes les frames":"Show voiceovers for all frames","Voix off":"Voiceover","Voix":"Voice","Naviguer entre les frames":"Navigate frames","SÉQUENCE":"SEQUENCE","Séquence":"Sequence","Aucune frame":"No frames","Glissez vos images ici ou commencez avec une frame vide.":"Drop images here or start with an empty frame.","PNG, JPG, WebP, SVG ou PDF multipage":"PNG, JPG, WebP, SVG or multipage PDF","Exporter mes modifications":"Export my changes","Recharger la version enregistrée":"Reload saved version","Tout sélectionner":"Select all","Tout désélectionner":"Deselect all","Désélectionner":"Deselect","Désélectionner (Échap)":"Deselect (Esc)","Actions sur la sélection":"Selection actions","Déplacer…":"Move…","Déplacer":"Move","Déplacer la sélection":"Move selection","Déplacer la frame":"Move frame","Dupliquer":"Duplicate","Supprimer":"Delete","Réglages du projet":"Project settings","Fermer les réglages":"Close settings","Informations du projet":"Project information","Statut":"Status","En préparation":"Draft","À présenter":"For review","Validé":"Approved","Exportez un fichier projet avec vos images et vos textes.":"Export a project file with your images and notes.","Format des frames":"Frame format","PDF A4 paysage · 2 frames par page":"A4 landscape PDF · 2 frames per page","PDF A4 paysage · {0} frames par page":"A4 landscape PDF · {0} frames per page","A4 paysage · {0} frames par page":"A4 landscape · {0} frames per page","Première de couverture":"Front cover","Quatrième de couverture":"Back cover","Client et version en pied de page":"Client and version in footer","Couvertures du PDF":"PDF covers","PAR":"BY","Par défaut":"Default","DÉFAUT":"DEFAULT","Rétablir la couverture par défaut":"Restore default cover","Rétablir la quatrième de couverture par défaut":"Restore default back cover","A4 paysage recommandé. Un PDF utilise sa première page.":"A4 landscape recommended. PDF covers use the first page.","Lien Figma":"Figma link","Ouvrir le lien Figma":"Open Figma link","Dans ce storyboard":"In this storyboard","Raccourcis":"Shortcuts","Importez, annotez, exportez.":"Import, annotate, export.","Entrer dans le studio":"Open studio","Vos projets sont enregistrés dans ce navigateur. Une copie exportée permet de les conserver ailleurs.":"Projects are saved in this browser. Export a copy to keep them elsewhere.","Quelles pages importer ?":"Which pages do you want to import?","Pages à importer":"Pages to import","Toutes les pages":"All pages","Exemple : 1–4, 7, 9. Une page devient une frame. L’ordre du PDF est conservé.":"Example: 1–4, 7, 9. Each page becomes a frame, in PDF order.","Exemple : 1–4, 7, 9. Les pages sont importées dans l’ordre du PDF.":"Example: 1–4, 7, 9. Pages follow the PDF order.","Annuler l’import":"Cancel import","Les frames sélectionnées restent groupées, dans leur ordre actuel.":"Selected frames stay together in their current order.","Nouvelle position":"New position","Ex. Campagne de lancement":"e.g. Launch campaign","· facultatif":"· optional","Créer le projet":"Create project","Vérification avant export":"Export check","Certains éléments méritent votre attention. Vérifiez ces points avant l’envoi au client.":"Review these issues before sending the document.","Retour au storyboard":"Back to storyboard","Exporter quand même":"Export anyway","Aperçu":"Preview","Aperçu de la frame":"Frame preview","Fermer":"Close","Fermer la présentation":"Close presentation","Frame sans visuel":"Frame without image","← → pour naviguer · Échap pour fermer":"← → to navigate · Esc to close","← Précédente":"← Previous","Suivante →":"Next →","Les bons raccourcis":"Keyboard shortcuts","Les raccourcis de frames s’utilisent hors des champs de texte.":"Frame shortcuts work outside text fields.","Sélectionner une plage":"Select a range","+ clic sur une case":"+ click a checkbox","Échap":"Esc","Espace":"Space","Frame précédente / suivante":"Previous / next frame","Dupliquer la frame":"Duplicate frame","Coller une image":"Paste image","C’est noté":"Got it","Confirmer":"Confirm","Le guide du studio":"Studio guide","Fermer le guide":"Close guide","Rubriques du guide":"Guide sections","Bien démarrer":"Getting started","Vos données":"Your data","À propos":"About","Posez les bases de votre projet":"Create a project","Choisissez un nom et un format 16:9 ou 9:16. Ajoutez le client, la version et un statut dans le panneau Projet.":"Choose a name and a 16:9 or 9:16 format. Add a client, version and status in the Project panel.","Composez votre séquence":"Build your sequence","Importez vos images ou glissez-les sur la planche. PNG, JPG, WebP, SVG et PDF sont acceptés ; choisissez les pages du PDF à importer. Les fichiers numérotés sont rangés dans l’ordre naturel.":"Import or drop PNG, JPG, WebP, SVG or PDF files. Choose PDF pages to import. Numbered files are sorted naturally.","Donnez vos intentions":"Add your notes","Écrivez l’action et la voix off. Le sélecteur de la barre d’outils change toutes les frames. Les cases permettent de déplacer, dupliquer ou supprimer une sélection. Croquis ouvre le carnet de dessin.":"Write actions and voiceovers. The toolbar switches all frames at once. Select checkboxes to move, duplicate or delete a group. Sketch opens the drawing pad.","Présentez, vérifiez, exportez":"Present, review, export","Exporter PDF ouvre un aperçu. Choisissez Léger, Intermédiaire ou Haute qualité, puis téléchargez le document. Présenter parcourt les frames en plein écran.":"Export PDF opens a preview. Choose Small, Medium or High quality, then download. Present shows frames in a full-screen viewer.","« Enregistré ici » : dans ce navigateur":"“Saved here”: in this browser","La sauvegarde automatique conserve votre travail dans le stockage de ce navigateur, sur cet appareil. Elle ne crée pas de compte ni de sauvegarde en ligne. Un autre navigateur, un autre appareil ou l’effacement des données ne retrouvent pas automatiquement ces projets.":"Autosave stores your work in this browser on this device. It does not create an account or an online backup. Other browsers or devices cannot retrieve it automatically, and clearing browser data removes it.","Une copie transportable, avec tout le projet":"A portable copy of the whole project","« Copie du projet » télécharge un fichier .storyboard.json contenant les images, les textes, les couvertures et les informations du projet. Conservez-le avec vos dossiers de production. Le bouton Importer permet de le rouvrir dans le studio.":"“Project copy” downloads a .storyboard.json file with images, notes, covers and project information. Keep it with your production files. Use Import to reopen it.","Archives et corbeille":"Archive and trash","Archivez les projets terminés pour les sortir de votre espace actif. Les projets placés dans la corbeille restent récupérables jusqu’à leur suppression définitive. Les images et textes sont conservés lors d’une restauration.":"Archive finished projects to remove them from your active workspace. Trashed projects can be restored until permanently deleted, including their images and notes.","Deux onglets sur le même projet":"Two tabs editing the same project","Si une autre fenêtre a enregistré une version plus récente, le studio bloque l’écrasement de cette version. Exportez vos modifications puis rechargez le projet pour choisir la version à conserver.":"If another tab saves a newer version, the studio prevents overwriting it. Export your changes, then reload the project to choose which version to keep.","Gardez une copie exportée de vos projets importants, surtout avant de déplacer le fichier HTML ou de nettoyer votre navigateur. Pour les gros projets, privilégiez un navigateur de bureau récent et évitez la navigation privée.":"Keep exported copies of important projects, especially before moving the HTML file or clearing browser data. For large projects, use a recent desktop browser outside private browsing mode.","Un studio autonome pour vos images.":"An offline storyboard studio.","Conçu pour préparer, présenter et transmettre des storyboards. L’éditeur, les polices, l’import PDF et le moteur d’export sont inclus dans ce fichier HTML. Aucun compte n’est nécessaire. Les liens Figma s’ouvrent dans un onglet web.":"Prepare, present and share storyboards. The editor, fonts, PDF import and export engine are included in this HTML file. No account is required. Figma links open in a web tab.","PDF A4 paysage : deux frames horizontales ou trois verticales par page. Les notes longues continuent en fin de document. Les projets v1 à v4 sont importables.":"A4 landscape PDF: two horizontal frames or three vertical frames per page. Long notes continue at the end. Projects from v1 to v4 can be imported.","Les informations client, version et statut servent à votre organisation. Le client et la version peuvent apparaître en pied de page via les réglages PDF. Le statut « Validé » est un repère que vous renseignez vous-même.":"Client, version and status help organize projects. PDF settings can include the client and version in the footer. The Approved status is a label you set manually.","Composants et licences":"Components and licenses","Le studio s’appuie sur les composants libres suivants. Leurs mentions sont conservées ci-dessous.":"The studio uses the following open-source components. Their licenses are included below.","Interface français/anglais, croquis modifiables, trois qualités PDF et affichage global Action / Voix off.":"French/English interface, editable sketches, three PDF quality levels and an Action / Voiceover switch for all frames.","Fermer l’aperçu PDF":"Close PDF preview","Qualité du PDF":"PDF quality","Léger":"Small","Intermédiaire":"Medium","Haute qualité":"High quality","Envoi rapide · 1280 px":"Quick sharing · 1280 px","Équilibré · 1800 px":"Balanced · 1800 px","Détails fins · 2400 px":"Fine detail · 2400 px","Préparation du document…":"Preparing document…","Page du PDF":"PDF page","Exporter malgré ces avertissements":"Export despite these warnings","Page précédente":"Previous page","Page suivante":"Next page","Télécharger le PDF":"Download PDF","Expérimental":"Experimental","Fermer le croquis":"Close sketch","Outils de dessin":"Drawing tools","Crayon":"Pencil","Gomme":"Eraser","Trait":"Line","Flèche":"Arrow","Couleur du trait":"Stroke color","Noir":"Black","Épaisseur":"Width","Épaisseur du trait":"Stroke width","Effacer":"Clear","Zone de dessin à la souris ou au stylet":"Drawing canvas for mouse or pen","Ajouter au storyboard":"Add to storyboard","Mettre à jour la frame":"Update frame","Glisser pour réorganiser":"Drag to reorder","Remplacer l'image":"Replace image","Agrandir":"Enlarge","Retirer l'image":"Remove image","Cliquez ou glissez une image":"Click or drop an image","Description de l'animation…":"Describe the action…","Texte de la voix off…":"Voiceover script…","Action de la frame {0}":"Action for frame {0}","Voix off de la frame {0}":"Voiceover for frame {0}","Déplacer avant (Alt + ←)":"Move earlier (Alt + ←)","Déplacer après (Alt + →)":"Move later (Alt + →)","Déplacer avant":"Move earlier","Déplacer après":"Move later","Supprimer la frame":"Delete frame","Sans visuel source":"No source image","Image à ajouter":"Image needed","Action à écrire":"Action needed","Renseignée":"Complete","Sans action":"No action","Sans image":"No image","Aller à la frame {0}":"Go to frame {0}","Sélectionner la frame {0}":"Select frame {0}","Sans client":"No client","Dernière modification":"Last modified","Ouvrir ":"Open ","Restaurer ":"Restore ","Restaurer le projet":"Restore project","Dupliquer le projet":"Duplicate project","Archiver le projet":"Archive project","Mettre à la corbeille":"Move to trash","Remettre en production":"Unarchive","Supprimer définitivement":"Delete permanently","{0} projet{1}":"{0} project{1}","{0} sélectionnée{1}":"{0} selected","{0} frames · {1} pages PDF · A4 paysage":"{0} frames · {1} PDF pages · A4 landscape","{0} frame{1} · {2} pages PDF avec couvertures · A4 paysage":"{0} frame{1} · {2} PDF pages with covers · A4 landscape","{0} pages · {1} Mo":"{0} pages · {1} MB","Avant la frame {0}{1}":"Before frame {0}{1}","À la fin du storyboard":"At the end","Aucune action renseignée.":"No action notes.","Aucune voix off.":"No voiceover.","Enregistré ici":"Saved here","Enregistré dans ce navigateur":"Saved in this browser","Enregistré dans ce navigateur. Exportez une copie pour une sauvegarde indépendante.":"Saved in this browser. Export a copy for an independent backup.","Aucune copie exportée. Le projet est enregistré uniquement dans ce navigateur.":"No copy exported. This project is stored only in this browser.","Le projet a changé depuis la dernière copie. Exportez une version à jour.":"The project has changed since the last copy. Export an updated version.","Un fichier a été exporté pour cette version. Conservez-le avec vos dossiers de production.":"A copy of this version was exported. Keep it with your production files.","Ajout de frame":"Add frame","Duplication de frame":"Duplicate frame","Suppression de frame":"Delete frame","Déplacement de frame":"Move frame","Modification action":"Edit action","Modification voix off":"Edit voiceover","Remplacement image":"Replace image","Retrait image":"Remove image","Modification du client":"Edit client","Modification de la version":"Edit version","Modification du statut":"Edit status","Modification du format":"Change format","Renommage du projet":"Rename project","Modification lien Figma":"Edit Figma link","Modification couverture":"Edit cover","Modification 4ème de couverture":"Edit back cover","Suppression couverture":"Remove cover","Suppression 4ème de couverture":"Remove back cover","Réglages PDF":"PDF settings","Réorganisation des frames":"Reorder frames","Duplication de la sélection":"Duplicate selection","Suppression de la sélection":"Delete selection","Déplacement de la sélection":"Move selection","Ajout de croquis":"Add sketch","Modification du croquis":"Edit sketch","Restauration de frame":"Restore frame","Import de frames":"Import frames","Mise à jour des visuels":"Update images","Annulé : {0}":"Undone: {0}","Rétabli : {0}":"Redone: {0}","Frame dupliquée":"Frame duplicated","Frame supprimée":"Frame deleted","Frame restaurée":"Frame restored","Copie du projet exportée avec ses images et ses textes":"Project copy exported with images and notes","PDF exporté":"PDF exported","Projet archivé":"Project archived","Projet remis en production":"Project unarchived","Projet placé dans la corbeille":"Project moved to trash","Projet restauré":"Project restored","Projet restauré dans les archives":"Project restored to archive","Projet supprimé définitivement":"Project permanently deleted","Une copie indépendante du projet a été créée":"An independent project copy was created","Supprimer définitivement ce projet ?":"Permanently delete this project?","« {0} » et toutes ses images seront supprimés de ce navigateur. Cette action ne pourra pas être annulée.":"“{0}” and all its images will be removed from this browser. This cannot be undone.","Couverture":"Cover","4ème de couverture":"Back cover","1ère de couv importée":"Front cover imported","4ème de couv importée":"Back cover imported","Couverture par défaut rétablie":"Default cover restored","4ème de couv par défaut rétablie":"Default back cover restored","Image collée dans la frame":"Image pasted into frame","Image collée dans une nouvelle frame":"Image pasted into a new frame","Utilisez Annuler pour remonter l’historique.":"Use Undo to step back through history.","Utilisez Annuler dans le projet d’origine":"Use Undo in the original project","Mettre à jour les visuels ?":"Update images?","{0} image(s) correspondent à des sources existantes. La mise à jour conserve les annotations et l’ordre. Les autres fichiers deviennent de nouvelles frames.":"{0} image(s) match existing sources. Updating preserves notes and order. Other files become new frames.","Mettre à jour":"Update","Import annulé. Aucune frame modifiée.":"Import cancelled. No frames changed.","Import annulé. Les frames existantes sont conservées.":"Import cancelled. Existing frames are unchanged.","Aucune image importée":"No images imported","{0} frame(s) ajoutée(s)":"{0} frame(s) added","{0} frame(s) dupliquée(s)":"{0} frame(s) duplicated","{0} frame(s) déplacée(s)":"{0} frame(s) moved","{0} frame(s) supprimée(s)":"{0} frame(s) deleted","{0} fichier(s) ignoré(s)":"{0} file(s) skipped","{0} visuel(s) mis à jour":"{0} image(s) updated","Fichier {0} / {1}":"File {0} / {1}","Préparation des images…":"Preparing images…","Une page = une frame":"One page = one frame","Remplacement d’une frame":"Replace frame","Indiquez le numéro de la page à utiliser pour cette frame.":"Enter the page number to use for this frame.","Indiquez au moins une page.":"Enter at least one page.","Choisissez une seule page pour remplacer cette frame.":"Choose one page to replace this frame.","Choisissez des pages entre 1 et {0}, dans l’ordre croissant.":"Choose pages between 1 and {0}, in ascending order.","Utilisez des numéros ou des plages : 1-4, 7, 9.":"Use page numbers or ranges: 1-4, 7, 9.","Importez au maximum 2 000 pages à la fois.":"Import up to 2,000 pages at a time.","Un import est déjà en cours":"An import is already running","Import partiel":"Partial import","Les autres visuels ont été importés.":"The other images were imported.","25 Mo maximum par fichier.":"25 MB maximum per file.","Fichier trop volumineux ({0} Mo, max {1} Mo)":"File too large ({0} MB, max {1} MB)","Ce fichier dépasse la limite de 250 Mo":"This file exceeds the 250 MB limit","Cet import dépasse 200 Mo d’images. Aucun changement effectué.":"This import exceeds 200 MB of images. No changes made.","Cet import dépasse 200 Mo d’images. Importez moins de pages à la fois.":"This import exceeds 200 MB of images. Import fewer pages at a time.","Le projet dépasserait 2 000 frames. Aucun changement effectué.":"This would exceed 2,000 frames. No changes made.","2 000 frames maximum par projet":"2,000 frames maximum per project","Un projet peut contenir au maximum 2 000 frames":"A project can contain up to 2,000 frames","La frame de destination a été supprimée":"The target frame was deleted","Projet importé":"Imported project","Fermer le croquis ?":"Close sketch?","Les modifications du croquis ne seront pas conservées.":"Your sketch changes will be discarded.","Fermer sans enregistrer":"Close without saving","Continuer à dessiner":"Keep drawing","Continuer":"Continue","Retour":"Back","Création interrompue":"Creation cancelled","Croquis invalide":"Invalid sketch","Trait de croquis invalide":"Invalid sketch stroke","Croquis trop complexe":"Sketch is too complex","Coordonnées de croquis invalides":"Invalid sketch coordinates","Image du croquis manquante":"Sketch image is missing","Impossible de préparer le croquis":"Could not prepare the sketch","Ajoutez au moins une frame avant d’exporter.":"Add at least one frame before exporting.","Composition {0} / {1}":"Composing {0} / {1}","NOTES COMPLÉMENTAIRES":"ADDITIONAL NOTES","Suite : notes en fin de document.":"Continued in the notes at the end."," (SUITE)":" (CONTINUED)","F I N":"T H E  E N D","Page {0} du PDF":"PDF page {0}","Images illisibles : frames ":"Unreadable images: frames ","Sans image : frames ":"No image: frames ","{0} : caractères remplacés par « ? » ({1}).":"{0}: characters replaced with “?” ({1}).","Images à ajouter":"Images needed","Images illisibles":"Unreadable images","Voir la première frame concernée":"Go to the first affected frame","Frames {1}. Elles apparaîtront sans visuel.":"Frames {1}. They will appear without an image.","Caractères absents de la police PDF : {1}. Ils seront remplacés par « ? ». Corrigez-les dans vos notes si nécessaire.":"Characters missing from the PDF font: {1}. They will be replaced with “?”. Edit your notes if needed.","à l'instant":"just now","il y a {0} min":"{0} min ago","il y a 1 heure":"1 hour ago","il y a {0} h":"{0} h ago","Recharger le projet enregistré ?":"Reload saved project?","Les modifications encore présentes dans cet onglet seront remplacées. Exportez une copie avant de continuer si vous souhaitez les conserver.":"Changes in this tab will be replaced. Export a copy first if you want to keep them.","Recharger le projet":"Reload project","Ce projet a changé dans un autre onglet. Exportez vos modifications avant de recharger la version enregistrée.":"This project changed in another tab. Export your changes before reloading the saved version.","La sauvegarde dans ce navigateur a échoué. Exportez une copie pour conserver vos modifications, puis vérifiez l’espace disponible.":"Saving in this browser failed. Export a copy to keep your changes, then check available storage.","Erreur sauvegarde · cliquer pour réessayer":"Save failed · click to retry","Erreur de sauvegarde":"Save error","Sauvegarde impossible — le projet reste ouvert":"Could not save — project remains open","Sauvegarde rétablie":"Saving restored","Nouvel échec de sauvegarde":"Saving failed again","Fichier projet invalide (frames manquantes)":"Invalid project file (missing frames)","Version de projet invalide":"Invalid project version","Ce projet utilise un format plus récent (v{0})":"This project uses a newer format (v{0})","Frame invalide dans le fichier projet":"Invalid frame in project file","Ratio de projet invalide":"Invalid project ratio","Nom de projet invalide":"Invalid project name","Lien Figma invalide":"Invalid Figma link","Information projet invalide : ":"Invalid project information: ","Statut invalide":"Invalid status","Réglages PDF invalides":"Invalid PDF settings","Option PDF invalide : ":"Invalid PDF option: ","Qualité PDF invalide":"Invalid PDF quality","Frame {0} invalide":"Invalid frame {0}","Description frame {0} invalide":"Invalid description for frame {0}","Voix off frame {0} invalide":"Invalid voiceover for frame {0}","Nom de source frame {0} invalide":"Invalid source name for frame {0}","Texte trop long : frame {0} (50 000 caractères maximum)":"Text too long: frame {0} (50,000 characters maximum)","{0} : image intégrée invalide ou format non pris en charge.":"{0}: invalid embedded image or unsupported format.","{0} dépasse 25 Mo.":"{0} exceeds 25 MB.","Ce projet n’existe plus":"This project no longer exists","Fermez les autres onglets du studio pour terminer la mise à jour.":"Close other studio tabs to finish the update.","Impossible de lire les projets. Autorisez le stockage de ce navigateur.":"Could not read projects. Allow storage in this browser.","Le moteur PDF est indisponible. Téléchargez à nouveau le fichier complet du studio.":"The PDF engine is unavailable. Download the complete studio file again.","Impossible de charger le moteur PDF intégré":"Could not load the embedded PDF engine","PDF.js introuvable après chargement":"PDF.js could not be found after loading","Impossible de générer l'image":"Could not generate image","Image impossible à convertir":"Could not convert image","Image illisible":"Unreadable image","Image trop grande (60 mégapixels maximum)":"Image too large (60 megapixels maximum)","Dimensions trop grandes ou invalides (60 mégapixels maximum).":"Invalid or oversized image dimensions (60 megapixels maximum).","Dimensions de page invalides.":"Invalid page dimensions.","SVG invalide.":"Invalid SVG.","Ce SVG utilise une ressource externe. Incorporez-la ou exportez en PNG.":"This SVG uses an external resource. Embed it or export as PNG.","Exportez ce SVG sans script ni contenu HTML.":"Export this SVG without scripts or HTML content.","Format non pris en charge":"Unsupported format","Conversion impossible":"Conversion failed","PDF protégé par mot de passe. Exportez une copie accessible.":"Password-protected PDF. Export an unlocked copy.","Colle d'abord un lien Figma":"Paste a Figma link first","Lien invalide":"Invalid link","Action impossible : ":"Action failed: ","Collage impossible : ":"Paste failed: ","Création impossible : ":"Creation failed: ","Démo indisponible : ":"Demo unavailable: ","Erreur export projet : ":"Project export failed: ","Fichier projet invalide : ":"Invalid project file: ","Import impossible : ":"Import failed: ","Ouverture impossible : ":"Could not open: ","Aperçu indisponible : ":"Preview unavailable: ","Page indisponible : ":"Page unavailable: ","Projet de démonstration":"Demo project","Préparation du storyboard de démonstration…":"Preparing demo storyboard…","Projet de démonstration prêt à explorer":"Demo storyboard ready","Impossible de préparer un visuel":"Could not prepare an image","Lumière — Film de lancement":"Lumière — Launch film","Plan large. Un faisceau de lumière traverse le décor et révèle la silhouette du flacon. Apparition progressive du produit.":"Wide shot. A beam of light crosses the set and reveals the bottle silhouette. The product gradually appears.","Travelling avant. La caméra s’approche du flacon ; la lumière souligne les contours et la texture du verre.":"Push in. The camera moves toward the bottle; light reveals its contours and the texture of the glass.","Très gros plan sur le détail de la matière. Un mouvement latéral accompagne le reflet sur la surface.":"Extreme close-up of the material. A sideways move follows the reflection across the surface.","Retour au plan produit. Le flacon pivote légèrement sur son socle, dans une lumière douce et naturelle.":"Return to the product shot. The bottle turns slightly on its plinth in soft natural light.","Packshot final. Le produit se stabilise au centre du cadre. Le nom de la collection apparaît à ses côtés.":"Final packshot. The product settles at the center of the frame. The collection name appears beside it.","Tout commence par une sensation.":"It all starts with a feeling.","Lumière. La beauté du détail.":"Lumière. Beauty in the details.","La beauté du détail.":"Beauty in the details.","01 / OUVERTURE":"01 / OPENING","02 / APPROCHE":"02 / APPROACH","03 / MATIÈRE":"03 / TEXTURE","04 / MOUVEMENT":"04 / MOVEMENT","05 / SIGNATURE":"05 / SIGNATURE","STORYBOARD DE DÉMONSTRATION":"DEMO STORYBOARD"};
 Object.assign(EN,{"Annuler le dernier trait":"Undo last stroke","Annuler le dernier trait (⌘Z)":"Undo last stroke (⌘Z)","Rétablir le trait":"Redo stroke","Rétablir le trait (⇧⌘Z)":"Redo stroke (⇧⌘Z)","Tout effacer":"Clear all","Plein écran":"Fullscreen","Quitter le plein écran":"Exit fullscreen","Plein écran (F)":"Fullscreen (F)","Plein écran (présentation)":"Fullscreen (presentation)","Plein écran indisponible dans ce navigateur":"Fullscreen is not available in this browser","← → pour naviguer · F plein écran · Échap pour fermer":"← → to navigate · F fullscreen · Esc to close","Réduire la séquence":"Collapse sequence","Afficher la séquence":"Show sequence","Largeur de la séquence":"Sequence width","Glisser pour redimensionner · Flèches gauche/droite · Double-clic pour réinitialiser":"Drag to resize · Left/right arrows · Double-click to reset","{0} pixels":"{0} pixels"});
 // A saved choice wins; otherwise follow the browser (French browsers get French, everyone else English).
 let uiLanguage=(()=>{
@@ -60,21 +60,18 @@ const PDF_JPEG_QUALITY = 0.82;
 const PDF_JS_CDN = '@@datajs:vendor/pdf.min.js@@';
 const PDF_JS_WORKER = URL.createObjectURL(new Blob([Uint8Array.from(atob('@@b64:vendor/pdf.worker.min.js@@'),c=>c.charCodeAt(0))],{type:'application/javascript'}));
 
+// PDF geometry, in points (A4 landscape). The page uses the app's own voice:
+// Inter, light numerals, grey labels, hairlines.
 const PAGE_W = 842;
 const PAGE_H = 595;
-const MARGIN = 28;
-const COL_GAP = 20;
-const DESC_HEADER_H = 18;
-const DESC_PAD = 6;
-const LINE_HEIGHT = 11;
-const DESC_MAX_LINES = 5;
-const BADGE_SIZE = 18;
-const BADGE_GAP = 8;
-const DESC_GAP = 8;
-const PAGE_NUM_SIZE = 8;
-const ORANGE = '#FF5E1A';
-const COVER_W = 1684;
-const COVER_H = 1190;
+const PDF_MARGIN = 36;
+const PDF_GUTTER = 24;
+const PDF_FOOTER = 22;
+const PDF_TEXT_SIZE = 9;
+const PDF_LINE = 12.5;
+const PDF_LABEL_SIZE = 7.5;
+const PDF_LABEL_W = 46;
+const PDF_ROW_PAD = 8;
 
 // ── State ──────────────────────────────────────────────────
 let currentProject = null;
@@ -587,130 +584,9 @@ async function homeFrameCoverBlob(frameId) {
 // ══════════════════════════════════════════════════════════
 // COVER GENERATION
 // ══════════════════════════════════════════════════════════
-async function ensurePoppinsLoaded() {
+async function ensureInterLoaded() {
   if (!document.fonts || !document.fonts.load) return;
-  try {
-    await Promise.all([
-      document.fonts.load('700 40px Poppins'),
-      document.fonts.load('500 14px Poppins'),
-      document.fonts.load('600 20px Poppins'),
-    ]);
-  } catch (_) { /* fallback Arial */ }
-}
-
-function fitFontSize(ctx, text, maxWidth, startSize) {
-  let size = startSize;
-  ctx.font = `700 ${size}px Poppins, Arial, sans-serif`;
-  while (ctx.measureText(text).width > maxWidth && size > 12) {
-    size -= 1;
-    ctx.font = `700 ${size}px Poppins, Arial, sans-serif`;
-  }
-  return size;
-}
-
-async function renderFrontCover(projectName, meta = {}) {
-  await ensurePoppinsLoaded();
-  const canvas = document.createElement('canvas');
-  canvas.width = COVER_W;
-  canvas.height = COVER_H;
-  const ctx = canvas.getContext('2d');
-
-  ctx.fillStyle = '#070D0D';
-  ctx.fillRect(0, 0, COVER_W, COVER_H);
-
-  ctx.strokeStyle = 'rgba(255,255,255,0.04)';
-  ctx.lineWidth = 1;
-  for (let x = 0; x < COVER_W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, COVER_H); ctx.stroke(); }
-  for (let y = 0; y < COVER_H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(COVER_W, y); ctx.stroke(); }
-
-  const cx = COVER_W / 2;
-  const cy = COVER_H * 0.42;
-  const boxW = COVER_W * 0.58;
-  const boxH = COVER_H * 0.115;
-
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.rotate(-0.018);
-  ctx.fillStyle = ORANGE;
-  ctx.fillRect(-boxW / 2, -boxH / 2, boxW, boxH);
-  ctx.restore();
-
-  const title = (projectName || 'Storyboard').toUpperCase();
-  const maxW = boxW * 0.88;
-  const fontSize = fitFontSize(ctx, title, maxW, COVER_H * 0.055);
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.rotate(-0.018);
-  ctx.fillStyle = '#070D0D';
-  ctx.font = `700 ${fontSize}px Poppins, Arial, sans-serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(title, 0, 0);
-  ctx.restore();
-
-  const date = new Date().toLocaleDateString(uiLanguage === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-  const details = [meta.client, meta.revision, date].map(v => String(v || '').trim()).filter(Boolean).join('  ·  ');
-  ctx.fillStyle = 'rgba(255,255,255,0.62)';
-  ctx.font = `500 ${fitFontSize(ctx, details, boxW, 22)}px Poppins, Arial, sans-serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(details, cx, cy + boxH * 1.15);
-
-  ctx.fillStyle = 'rgba(255,255,255,0.15)';
-  ctx.font = '400 13px Poppins, Arial, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'bottom';
-  ctx.fillText('STORYBOARD', cx, COVER_H - 32);
-
-  return new Promise((resolve, reject) => canvas.toBlob(
-    b => b ? resolve(b) : reject(new Error('toBlob failed')),
-    'image/jpeg', 0.92
-  ));
-}
-
-async function renderBackCover(projectName) {
-  await ensurePoppinsLoaded();
-  const canvas = document.createElement('canvas');
-  canvas.width = COVER_W;
-  canvas.height = COVER_H;
-  const ctx = canvas.getContext('2d');
-
-  ctx.fillStyle = '#070D0D';
-  ctx.fillRect(0, 0, COVER_W, COVER_H);
-
-  // Accent ligne orange en bas
-  ctx.fillStyle = ORANGE;
-  ctx.fillRect(0, COVER_H - 6, COVER_W, 4);
-
-  // Grille subtile
-  ctx.strokeStyle = 'rgba(255,255,255,0.03)';
-  ctx.lineWidth = 1;
-  for (let x = 0; x < COVER_W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, COVER_H); ctx.stroke(); }
-  for (let y = 0; y < COVER_H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(COVER_W, y); ctx.stroke(); }
-
-  const cx = COVER_W / 2;
-  const cy = COVER_H / 2;
-
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillStyle = 'rgba(255,255,255,0.3)';
-  ctx.font = '500 12px Poppins, Arial, sans-serif';
-  ctx.fillText(tr("F I N"), cx, cy - 32);
-
-  ctx.fillStyle = 'rgba(255,255,255,0.75)';
-  const title = (projectName || 'Storyboard').toUpperCase();
-  const fontSize = fitFontSize(ctx, title, COVER_W * 0.6, 28);
-  ctx.font = `600 ${fontSize}px Poppins, Arial, sans-serif`;
-  ctx.fillText(title, cx, cy + 8);
-
-  ctx.fillStyle = 'rgba(255,255,255,0.08)';
-  ctx.font = '400 11px Poppins, Arial, sans-serif';
-  ctx.fillText('STORYBOARD', cx, COVER_H - 36);
-
-  return new Promise((resolve, reject) => canvas.toBlob(
-    b => b ? resolve(b) : reject(new Error('toBlob failed')),
-    'image/jpeg', 0.9
-  ));
+  try { await Promise.all([document.fonts.load('500 16px Inter'), document.fonts.load('400 16px Inter')]); } catch (_) { /* system fallback */ }
 }
 
 // ══════════════════════════════════════════════════════════
@@ -906,24 +782,22 @@ function getPdfLib() {
 }
 
 async function loadFonts(pdfDoc, StandardFonts) {
-  // Poppins is bundled at its original weights; no network is required.
+  // Inter is bundled as three static weights; no network is required. The fonts
+  // are embedded whole: pdf-lib's subsetter drops most of Inter's glyphs.
   try {
     if (!window.fontkit) throw new Error('fontkit non chargé');
     pdfDoc.registerFontkit(window.fontkit);
-    const [regBytes, blackBytes] = await Promise.all([
-      Promise.resolve(Uint8Array.from(atob('@@b64:fonts/pdf/Poppins-PDF-Regular.ttf@@'), c => c.charCodeAt(0)).buffer),
-      Promise.resolve(Uint8Array.from(atob('@@b64:fonts/pdf/Poppins-PDF-Black.ttf@@'), c => c.charCodeAt(0)).buffer),
+    const bytes = encoded => Uint8Array.from(atob(encoded), c => c.charCodeAt(0)).buffer;
+    const [light, regular, medium] = await Promise.all([
+      pdfDoc.embedFont(bytes('@@b64:fonts/pdf/Inter-PDF-Light.ttf@@'), { subset: false }),
+      pdfDoc.embedFont(bytes('@@b64:fonts/pdf/Inter-PDF-Regular.ttf@@'), { subset: false }),
+      pdfDoc.embedFont(bytes('@@b64:fonts/pdf/Inter-PDF-Medium.ttf@@'), { subset: false }),
     ]);
-    return {
-      font: await pdfDoc.embedFont(regBytes, { subset: true }),
-      fontBold: await pdfDoc.embedFont(blackBytes, { subset: true }),
-    };
+    return { light, regular, medium };
   } catch (err) {
-    console.warn('Poppins PDF indisponible, fallback Helvetica :', err?.message || err);
-    return {
-      font: await pdfDoc.embedFont(StandardFonts.Helvetica),
-      fontBold: await pdfDoc.embedFont(StandardFonts.HelveticaBold),
-    };
+    console.warn('Inter PDF indisponible, fallback Helvetica :', err?.message || err);
+    const regular = await pdfDoc.embedFont(StandardFonts.Helvetica);
+    return { light: regular, regular, medium: await pdfDoc.embedFont(StandardFonts.HelveticaBold) };
   }
 }
 
@@ -994,33 +868,55 @@ async function exportStoryboardPdf(project, frameList, options = {}) {
   const checkCancelled=()=>{if(options.isCancelled?.())throw Object.assign(new Error('Export annulé'),{name:'AbortError'});};
   checkCancelled();
   const settings = normalizePdfSettings(project.pdfSettings);
-  const { PDFDocument, rgb, StandardFonts } = getPdfLib();
+  const { PDFDocument, rgb, StandardFonts, setCharacterSpacing } = getPdfLib();
   const pdfDoc = await PDFDocument.create();
-  const { font, fontBold } = await loadFonts(pdfDoc, StandardFonts);
+  const { light, regular, medium } = await loadFonts(pdfDoc, StandardFonts);
   pdfDoc.setTitle(project.name || 'Storyboard');
   pdfDoc.setSubject([project.client, project.revision].filter(Boolean).join(' · '));
-  pdfDoc.setCreator('Storyboard Studio 1.3');
-  const characterSet = new Set(font.getCharacterSet());
+  pdfDoc.setCreator('Storyboard Studio 1.4');
+  const hex = value => rgb(parseInt(value.slice(1,3),16)/255, parseInt(value.slice(3,5),16)/255, parseInt(value.slice(5,7),16)/255);
+  const INK = hex('#2F2F2F'), GREY = hex('#8A857E'), RULE = hex('#D5D1CA'), RULE_STRONG = hex('#B9B4AC'), WELL = hex('#EFEDE8'), PAPER = hex('#E4E1DB'), ACCENT = hex('#FF4F17');
+  const characterSet = new Set(regular.getCharacterSet());
   const unsupported = new Map();
-  const safeText = (text, context = 'Document') => Array.from(String(text || '').normalize('NFC').replace(/\r\n?/g, '\n').replace(/\t/g, '    ').replace(/\u00a0/g, ' ')).map(ch => {
+  const safeText = (text, context = 'Document') => Array.from(String(text || '').normalize('NFC').replace(/\r\n?/g, '\n').replace(/\t/g, '    ').replace(/ /g, ' ')).map(ch => {
     if (ch === '\n' || characterSet.has(ch.codePointAt(0))) return ch;
     if (ch.codePointAt(0) < 32) return '';
     if (!unsupported.has(context)) unsupported.set(context, new Set());
     unsupported.get(context).add(ch);
     return '?';
   }).join('');
+  // Text with optional tracking (in em), which pdf-lib's drawText does not offer.
+  const widthOf = (text, font, size, tracking = 0) => font.widthOfTextAtSize(text, size) + tracking * size * Array.from(text).length;
+  const draw = (page, text, x, y, { font = regular, size = PDF_TEXT_SIZE, color = INK, tracking = 0, align = 'left' } = {}) => {
+    if (!text) return;
+    if (align === 'right') x -= widthOf(text, font, size, tracking);
+    if (tracking) page.pushOperators(setCharacterSpacing(tracking * size));
+    page.drawText(text, { x, y, size, font, color });
+    if (tracking) page.pushOperators(setCharacterSpacing(0));
+  };
+  const rule = (page, x, y, width, color = RULE, thickness = .5) => page.drawLine({ start:{ x, y }, end:{ x:x + width, y }, thickness, color });
+  const ellipsize = (value, font, size, width, context = tr("Informations du projet")) => {
+    let text = safeText(value, context).replace(/\n/g, ' ');
+    if (font.widthOfTextAtSize(text, size) <= width) return text;
+    while (text && font.widthOfTextAtSize(text + '…', size) > width) text = Array.from(text).slice(0,-1).join('');
+    return text + '…';
+  };
+  const two = value => String(value).padStart(2, '0');
+
   const projectName = project.name || 'Storyboard';
   const isVertical = (project.frameRatio || DEFAULT_RATIO) === '9/16';
   const perPage = isVertical ? 3 : 2;
-  const colGap = isVertical ? 16 : COL_GAP;
   const storyboardPages = Math.ceil(frameList.length / perPage);
-  const colW = (PAGE_W - MARGIN * 2 - colGap * (perPage - 1)) / perPage;
+  const colW = (PAGE_W - PDF_MARGIN * 2 - PDF_GUTTER * (perPage - 1)) / perPage;
   const anyVo = frameList.some(f => (f.voiceover || '').trim());
-  const descBlockH = DESC_HEADER_H + (anyVo ? 2 : 1) * (DESC_PAD + DESC_MAX_LINES * LINE_HEIGHT + 2) + 6;
-  const frameH = PAGE_H - MARGIN * 2 - BADGE_SIZE - BADGE_GAP - descBlockH - DESC_GAP - 20;
-  const frameActualH = Math.min(frameH, colW * (isVertical ? 16/9 : 9/16));
-  const blockH = BADGE_SIZE + BADGE_GAP + frameActualH + DESC_GAP + descBlockH;
-  const pageTopOffset = Math.max(0, Math.floor((PAGE_H - MARGIN * 2 - 20 - blockH) / 2));
+  const top = PAGE_H - PDF_MARGIN, bottom = PDF_MARGIN + PDF_FOOTER;
+  const NUMBER_H = 16, IMAGE_GAP = 10, TEXT_GAP = 14;
+  // Vertical frames give some of their height to the notes; horizontal ones are bound by the column.
+  const reservedText = isVertical ? (anyVo ? 2 : 1) * PDF_ROW_PAD * 2 + (anyVo ? 10 : 7) * PDF_LINE : 0;
+  const imageH = Math.min(colW * (isVertical ? 16/9 : 9/16), top - bottom - NUMBER_H - IMAGE_GAP - TEXT_GAP - reservedText);
+  const imageW = Math.min(colW, imageH * (isVertical ? 9/16 : 16/9));
+  const textH = top - bottom - NUMBER_H - IMAGE_GAP - imageH - TEXT_GAP;
+  const textW = colW - PDF_LABEL_W;
   const imageErrors = [], missingImages = [], continuedNotes = [];
   const contentPages = [];
   const embedded = new Map();
@@ -1032,105 +928,157 @@ async function exportStoryboardPdf(project, frameList, options = {}) {
     embedded.set(frame.imageBlob, img);
     return img;
   };
+
+  // ── Covers: typographic, drawn as vectors ──
+  const formatLabel = isVertical ? '9:16 · Vertical' : '16:9 · Horizontal';
+  const dateLabel = new Date().toLocaleDateString(uiLanguage === 'en' ? 'en-GB' : 'fr-FR', { day:'numeric', month:'long', year:'numeric' });
+  const COVER_MARGIN = 44;
+  const coverBase = page => {
+    page.drawRectangle({ x:0, y:0, width:PAGE_W, height:PAGE_H, color:PAPER });
+    page.drawCircle({ x:COVER_MARGIN + 3.5, y:PAGE_H - COVER_MARGIN - 3.2, size:3.5, color:ACCENT });
+    draw(page, 'Storyboard', COVER_MARGIN + 14, PAGE_H - COVER_MARGIN - 6.8, { font:medium, size:10 });
+  };
+  const fitTitle = (value, width, sizes, maxLines) => {
+    const text = safeText(value, tr("Informations du projet")).replace(/\s*\n\s*/g, ' ').trim();
+    for (const size of sizes) {
+      const lines = wrapPdfText(text, medium, size, width);
+      if (lines.length <= maxLines) return { size, lines };
+    }
+    const size = sizes.at(-1), lines = wrapPdfText(text, medium, size, width).slice(0, maxLines);
+    lines[maxLines - 1] = ellipsize(lines[maxLines - 1] + '…', medium, size, width);
+    return { size, lines };
+  };
+  const drawFrontCover = page => {
+    coverBase(page);
+    draw(page, safeText(dateLabel), PAGE_W - COVER_MARGIN, PAGE_H - COVER_MARGIN - 6.8, { size:10, color:GREY, align:'right' });
+    const title = fitTitle(projectName, PAGE_W - COVER_MARGIN * 2 - 120, [64, 56, 48, 42, 36, 30, 26], 3);
+    const leading = title.size * 1.04;
+    title.lines.forEach((line, i) => draw(page, line, COVER_MARGIN - title.size * .04, 150 + (title.lines.length - 1 - i) * leading, { font:medium, size:title.size, tracking:-.028 }));
+    rule(page, COVER_MARGIN, 112, PAGE_W - COVER_MARGIN * 2, RULE_STRONG, .75);
+    const facts = [[tr("Client"), project.client], [tr("Version"), project.revision], ['Format', formatLabel], ['Frames', two(frameList.length)]].filter(([, value]) => String(value || '').trim());
+    const factW = (PAGE_W - COVER_MARGIN * 2) / 4;
+    facts.forEach(([label, value], i) => {
+      draw(page, safeText(label), COVER_MARGIN + i * factW, 92, { size:8, color:GREY });
+      draw(page, ellipsize(value, medium, 10.5, factW - 16), COVER_MARGIN + i * factW, 76, { font:medium, size:10.5 });
+    });
+  };
+  const drawBackCover = page => {
+    coverBase(page);
+    draw(page, safeText(tr("Fin")), COVER_MARGIN, 150, { size:10, color:GREY });
+    const title = fitTitle(projectName, PAGE_W - COVER_MARGIN * 2 - 120, [28, 24, 20], 1);
+    draw(page, title.lines[0], COVER_MARGIN - title.size * .03, 122, { font:medium, size:title.size, tracking:-.02 });
+    rule(page, COVER_MARGIN, 100, PAGE_W - COVER_MARGIN * 2, RULE_STRONG, .75);
+    draw(page, ellipsize([project.client, project.revision, dateLabel].map(v => String(v || '').trim()).filter(Boolean).join('  ·  '), regular, 9, PAGE_W - COVER_MARGIN * 2), COVER_MARGIN, 80, { size:9, color:GREY });
+  };
+
   if (settings.front) {
-    await embedFullPageImage(pdfDoc, pdfDoc.addPage([PAGE_W, PAGE_H]), project.coverBlob || await renderFrontCover(projectName, { client: project.client, revision: project.revision }), settings.quality);
+    const page = pdfDoc.addPage([PAGE_W, PAGE_H]);
+    if (project.coverBlob) await embedFullPageImage(pdfDoc, page, project.coverBlob, settings.quality);
+    else drawFrontCover(page);
   }
+
+  // ── Frames ──
   for (let pageIdx = 0; pageIdx < storyboardPages; pageIdx++) {
     checkCancelled();
     options.onProgress?.(tr("Composition {0} / {1}",pageIdx + 1,storyboardPages));
     const page = pdfDoc.addPage([PAGE_W, PAGE_H]);
     contentPages.push(page);
-    const topY = PAGE_H - MARGIN - pageTopOffset;
     for (let col = 0; col < perPage; col++) {
       checkCancelled();
       const index = pageIdx * perPage + col;
       if (index >= frameList.length) break;
       const frame = frameList[index];
-      const colX = MARGIN + col * (colW + colGap);
-      const frameYBase = topY - BADGE_SIZE - BADGE_GAP - frameActualH;
+      const colX = PDF_MARGIN + col * (colW + PDF_GUTTER);
+      draw(page, two(index + 1), colX - .8, top - NUMBER_H, { font:light, size:22, tracking:-.02 });
+      const boxY = top - NUMBER_H - IMAGE_GAP - imageH;
       let img = null;
       if (frame.imageBlob) {
         try { img = await embedFrame(frame); }
         catch (error) { imageErrors.push(index + 1); console.warn('Frame illisible', index + 1, error.message); }
       } else missingImages.push(index + 1);
-      const fit = containRect(img?.width || (isVertical ? 9 : 16), img?.height || (isVertical ? 16 : 9), colW, frameActualH);
-      const x = colX + fit.x, y = frameYBase + fit.y, w = fit.width, h = fit.height;
-      if (img) page.drawImage(img, {x, y, width:w, height:h});
-      page.drawRectangle({x, y, width:w, height:h, ...(img ? {} : {color:rgb(.96,.96,.96)}), borderColor:rgb(0,0,0), borderWidth:1});
-      page.drawRectangle({x, y:topY - BADGE_SIZE, width:BADGE_SIZE, height:BADGE_SIZE, color:rgb(0,0,0)});
-      const num = String(index + 1), numSize = num.length > 2 ? 7 : 10;
-      page.drawText(num, {x:x + (BADGE_SIZE - fontBold.widthOfTextAtSize(num, numSize))/2, y:topY - BADGE_SIZE + 5, size:numSize, font:fontBold, color:rgb(1,1,1)});
-      // A very narrow imported image must not collapse the width available to notes.
-      const textW = Math.max(w, colW * .7), textX = colX + (colW - textW) / 2;
-      const descTop = y - DESC_GAP;
-      page.drawRectangle({x:textX, y:descTop - DESC_HEADER_H, width:textW, height:DESC_HEADER_H, color:rgb(0,0,0)});
-      page.drawText('DESCRIPTION', {x:textX + 6, y:descTop - DESC_HEADER_H + 5, size:8, font:fontBold, color:rgb(1,1,1)});
-      let cursorY = descTop - DESC_HEADER_H;
-      const sections = frame.voiceover?.trim() ? [[tr("Voix off"), frame.voiceover], ['Action', frame.description]] : [['Action', frame.description]];
-      for (const [sectionIndex, [label, text]] of sections.entries()) {
-        if (sectionIndex) page.drawLine({start:{x:textX,y:cursorY},end:{x:textX+textW,y:cursorY},thickness:.5,color:rgb(0,0,0)});
-        cursorY -= DESC_PAD;
-        const prefix = label + ' : ', prefixWidth = fontBold.widthOfTextAtSize(prefix, 8);
-        const body = safeText(String(text || '').trim(), `Frame ${index + 1} · ${label}`);
-        const width = textW - DESC_PAD * 2 - 4;
-        const lines = wrapPdfText(body, font, 8, width, width - prefixWidth);
-        const overflow = lines.length > DESC_MAX_LINES;
-        const shown = lines.slice(0, overflow ? DESC_MAX_LINES - 1 : DESC_MAX_LINES);
-        if (overflow) continuedNotes.push({frame:index + 1, section:label, text:body});
-        shown.forEach((line, i) => {
-          const baseline = cursorY - LINE_HEIGHT + 2 - i * LINE_HEIGHT;
-          if (!i) page.drawText(prefix, {x:textX + DESC_PAD, y:baseline, size:8, font:fontBold, color:rgb(.1,.1,.1)});
-          if (line) page.drawText(line, {x:textX + DESC_PAD + (i ? 0 : prefixWidth), y:baseline, size:8, font, color:rgb(.1,.1,.1)});
-        });
-        if (overflow) {
-          page.drawText(tr("Suite : notes en fin de document."), {x:textX + DESC_PAD, y:cursorY - LINE_HEIGHT + 2 - shown.length * LINE_HEIGHT, size:Math.min(7, (width / font.widthOfTextAtSize(tr("Suite : notes en fin de document."), 7)) * 7), font, color:rgb(.4,.4,.4)});
-        }
-        cursorY -= Math.max(shown.length + (overflow ? 1 : 0), 1) * LINE_HEIGHT + DESC_PAD;
+      // Every frame keeps the same footprint; an image of another shape sits centred in its well.
+      page.drawRectangle({ x:colX, y:boxY, width:imageW, height:imageH, color:WELL });
+      if (img) {
+        const fit = containRect(img.width, img.height, imageW, imageH);
+        page.drawImage(img, { x:colX + fit.x, y:boxY + fit.y, width:fit.width, height:fit.height });
+      } else {
+        const label = safeText(tr("Sans image"));
+        draw(page, label, colX + (imageW - widthOf(label, regular, 8)) / 2, boxY + imageH / 2 - 3, { size:8, color:GREY });
       }
-      page.drawLine({start:{x:textX,y:cursorY},end:{x:textX+textW,y:cursorY},thickness:.5,color:rgb(0,0,0)});
+      page.drawRectangle({ x:colX, y:boxY, width:imageW, height:imageH, borderColor:RULE, borderWidth:.5 });
+
+      // Notes: a label column and a text column, one ruled row per section.
+      const sections = [[tr("Action"), frame.description], [tr("Voix off"), frame.voiceover]]
+        .map(([label, text]) => ({ label, body:safeText(String(text || '').trim(), `Frame ${index + 1} · ${label}`) }))
+        .filter(section => section.body)
+        .map(section => ({ ...section, lines:wrapPdfText(section.body, regular, PDF_TEXT_SIZE, textW) }));
+      if (!sections.length) continue;
+      const capacity = Math.max(sections.length, Math.floor((textH - sections.length * PDF_ROW_PAD * 2) / PDF_LINE));
+      const share = Math.floor(capacity / sections.length);
+      let spare = capacity - sections.reduce((sum, section) => sum + Math.min(section.lines.length, share), 0);
+      for (const section of sections) {
+        const extra = Math.max(0, Math.min(spare, section.lines.length - share));
+        section.room = Math.min(section.lines.length, share) + extra;
+        spare -= extra;
+      }
+      let y = boxY - TEXT_GAP;
+      for (const section of sections) {
+        const overflow = section.lines.length > section.room;
+        const shown = section.lines.slice(0, overflow ? Math.max(1, section.room - 1) : section.room);
+        if (overflow) continuedNotes.push({ frame:index + 1, section:section.label, text:section.body });
+        rule(page, colX, y, colW);
+        const baseline = y - PDF_ROW_PAD - PDF_TEXT_SIZE + 1.5;
+        draw(page, safeText(section.label), colX, baseline, { size:PDF_LABEL_SIZE, color:GREY });
+        shown.forEach((line, i) => draw(page, line, colX + PDF_LABEL_W, baseline - i * PDF_LINE));
+        if (overflow) draw(page, safeText(tr("Suite : notes en fin de document.")), colX + PDF_LABEL_W, baseline - shown.length * PDF_LINE, { size:PDF_LABEL_SIZE, color:GREY });
+        y -= (shown.length + (overflow ? 1 : 0)) * PDF_LINE + PDF_ROW_PAD * 2;
+      }
     }
   }
-  // Preserve every note without shrinking the main storyboard or clipping text.
+
+  // ── Notes that did not fit: every word is kept, on their own pages ──
+  const NOTE_LABEL_W = 120, NOTE_SIZE = 9.5, NOTE_LINE = 14;
   let notePage = null, noteY = 0;
   const nextNotesPage = () => {
     notePage = pdfDoc.addPage([PAGE_W, PAGE_H]); contentPages.push(notePage);
-    notePage.drawRectangle({x:MARGIN,y:PAGE_H - MARGIN - 25,width:PAGE_W - MARGIN*2,height:25,color:rgb(0,0,0)});
-    notePage.drawText(tr("NOTES COMPLÉMENTAIRES"), {x:MARGIN+10,y:PAGE_H-MARGIN-17,size:10,font:fontBold,color:rgb(1,1,1)});
-    noteY = PAGE_H - MARGIN - 47;
+    draw(notePage, safeText(tr("Notes complémentaires")), PDF_MARGIN - .5, top - 13, { font:medium, size:16, tracking:-.02 });
+    noteY = top - 34;
   };
   for (const note of continuedNotes) {
     checkCancelled();
-    const lines = wrapPdfText(note.text, font, 10, PAGE_W - MARGIN*2 - 20);
+    const lines = wrapPdfText(note.text, regular, NOTE_SIZE, PAGE_W - PDF_MARGIN * 2 - NOTE_LABEL_W);
     let offset = 0;
     while (offset < lines.length) {
-      if (!notePage || noteY < MARGIN + 70) nextNotesPage();
-      const title = `FRAME ${note.frame} / ${note.section.toUpperCase()}${offset ? tr(" (SUITE)") : ''}`;
-      notePage.drawText(title, {x:MARGIN+10,y:noteY,size:9,font:fontBold,color:rgb(.1,.1,.1)});
-      noteY -= 20;
-      while (offset < lines.length && noteY >= MARGIN + 27) {
-        if (lines[offset]) notePage.drawText(lines[offset], {x:MARGIN+10,y:noteY,size:10,font,color:rgb(.1,.1,.1)});
-        noteY -= 15; offset++;
+      if (!notePage || noteY < bottom + NOTE_LINE * 3) nextNotesPage();
+      rule(notePage, PDF_MARGIN, noteY, PAGE_W - PDF_MARGIN * 2);
+      const baseline = noteY - PDF_ROW_PAD - NOTE_SIZE + 1.5;
+      draw(notePage, `Frame ${two(note.frame)}`, PDF_MARGIN, baseline, { font:medium, size:NOTE_SIZE });
+      draw(notePage, safeText(note.section + (offset ? tr(" (suite)") : '')), PDF_MARGIN, baseline - NOTE_LINE, { size:PDF_LABEL_SIZE, color:GREY });
+      let row = 0;
+      while (offset < lines.length && baseline - row * NOTE_LINE >= bottom) {
+        if (lines[offset]) draw(notePage, lines[offset], PDF_MARGIN + NOTE_LABEL_W, baseline - row * NOTE_LINE, { size:NOTE_SIZE });
+        row++; offset++;
       }
-      if (offset < lines.length) nextNotesPage(); else noteY -= 22;
+      noteY = baseline - Math.max(row, 2) * NOTE_LINE - PDF_ROW_PAD + NOTE_SIZE;
+      if (offset < lines.length) notePage = null;
     }
   }
-  const ellipsize = (value, width, size) => {
-    let text = safeText(value, tr("Informations du projet")).replace(/\n/g, ' ');
-    if (font.widthOfTextAtSize(text, size) <= width) return text;
-    while (text && font.widthOfTextAtSize(text + '…', size) > width) text = Array.from(text).slice(0,-1).join('');
-    return text + '…';
-  };
+
+  // ── Page furniture ──
   contentPages.forEach((page, i) => {
-    const label = `${i + 1} / ${contentPages.length}`;
-    page.drawText(label, {x:(PAGE_W-font.widthOfTextAtSize(label,PAGE_NUM_SIZE))/2,y:MARGIN-14,size:PAGE_NUM_SIZE,font,color:rgb(.45,.45,.5)});
+    draw(page, `${two(i + 1)} / ${two(contentPages.length)}`, PAGE_W - PDF_MARGIN, PDF_MARGIN - 8, { size:8, color:GREY, align:'right' });
     if (settings.metadata) {
-      const info = ellipsize([project.client, projectName].filter(Boolean).join(' / '), 325, 7);
-      page.drawText(info, {x:MARGIN,y:MARGIN-14,size:7,font,color:rgb(.45,.45,.5)});
-      const version = ellipsize(project.revision || '', 130, 7);
-      page.drawText(version,{x:PAGE_W-MARGIN-font.widthOfTextAtSize(version,7),y:MARGIN-14,size:7,font,color:rgb(.45,.45,.5)});
+      const name = ellipsize(projectName, medium, 8, 300);
+      draw(page, name, PDF_MARGIN, PDF_MARGIN - 8, { font:medium, size:8 });
+      draw(page, ellipsize([project.client, project.revision].map(v => String(v || '').trim()).filter(Boolean).join('  ·  '), regular, 8, 280), PDF_MARGIN + medium.widthOfTextAtSize(name, 8) + 12, PDF_MARGIN - 8, { size:8, color:GREY });
     }
   });
-  if (settings.back) await embedFullPageImage(pdfDoc, pdfDoc.addPage([PAGE_W,PAGE_H]), project.backCoverBlob || await renderBackCover(projectName), settings.quality);
+
+  if (settings.back) {
+    const page = pdfDoc.addPage([PAGE_W, PAGE_H]);
+    if (project.backCoverBlob) await embedFullPageImage(pdfDoc, page, project.backCoverBlob, settings.quality);
+    else drawBackCover(page);
+  }
   const warnings = {textOverflows:[], missingImages, imageErrors, unsupportedCharacters:[...unsupported].map(([context, chars])=>({context,characters:[...chars].join(' ')}))};
   const hasWarnings = missingImages.length || imageErrors.length || unsupported.size;
   if (hasWarnings && !options.allowWarnings) return {ok:false,requiresConfirmation:true,warnings,continuedNotes};
@@ -1472,8 +1420,10 @@ function renderFrames() {
   requestFramePreviews();
 }
 
+// A card depends on its frame's id, image and sketch state; everything else is
+// refreshed in place, so it also survives undo and redo (which swap the frame objects).
 function canReuseFrameCard(card, frame) {
-  return card._frame === frame && card._image === (frame.objectUrl || '') && card._sketch === !!frame.sketch && card._language === uiLanguage;
+  return card._image === (frame.objectUrl || '') && card._sketch === !!frame.sketch && card._language === uiLanguage;
 }
 
 // Everything on a kept card that depends on its place or on shared state
@@ -1486,6 +1436,8 @@ function refreshFrameCard(card, frame, index) {
   const taAction = card.querySelector('.desc-action'), taVo = card.querySelector('.desc-vo');
   if (document.activeElement !== taAction && taAction.value !== (frame.description || '')) taAction.value = frame.description || '';
   if (document.activeElement !== taVo && taVo.value !== (frame.voiceover || '')) taVo.value = frame.voiceover || '';
+  const source = card.querySelector('.frame-source');
+  if (source && source.title !== (frame.sourceFilename || '')) { source.textContent = frame.sourceFilename || tr("Sans visuel source"); source.title = frame.sourceFilename || ''; }
   const activeTab = frame.activeTab || globalNoteMode;
   card.querySelectorAll('.desc-tab').forEach(b => { b.classList.toggle('active', b.dataset.tab === activeTab); b.setAttribute('aria-pressed', b.dataset.tab === activeTab); });
   taAction.classList.toggle('hidden', activeTab !== 'action');
@@ -1688,7 +1640,7 @@ function createFrameElement(frame, index) {
   card.querySelectorAll('.desc-tab').forEach(btn => {
     btn.addEventListener('click', () => {
       const tab = btn.dataset.tab;
-      frame.activeTab = tab;syncGlobalNoteMode();
+      (frames.find(f => f.id === frame.id) || frame).activeTab = tab;syncGlobalNoteMode();
       card.querySelectorAll('.desc-tab').forEach(b => { b.classList.toggle('active', b.dataset.tab === tab); b.setAttribute('aria-pressed', b.dataset.tab === tab); });
       taAction.classList.toggle('hidden', tab !== 'action');
       taVo.classList.toggle('hidden',     tab !== 'vo');
@@ -1710,7 +1662,7 @@ function createFrameElement(frame, index) {
   }
 
   decorateFrame(card, frame, index);
-  Object.assign(card, { _frame:frame, _image:frame.objectUrl || '', _sketch:!!frame.sketch, _language:uiLanguage });
+  Object.assign(card, { _image:frame.objectUrl || '', _sketch:!!frame.sketch, _language:uiLanguage, _index:index, _count:frames.length });
   return card;
 }
 
@@ -1742,6 +1694,8 @@ function updateFrameNumbers() {
 }
 
 function labelFrameCard(card, i) {
+    if (card._index === i && card._count === frames.length) return;
+    card._index = i; card._count = frames.length;
     const indexLabel = card.querySelector('.frame-index');
     if (indexLabel) rollText(indexLabel, String(i + 1).padStart(2, '0'), indexLabel._rollValue ?? indexLabel.textContent);
     card.setAttribute('aria-label', `Frame ${i + 1}`);
@@ -3492,7 +3446,7 @@ async function createDemoProject(){
     const existing=(await getAllProjects()).find(p=>p.isDemo && !p.trashedAt);
     if(existing){if(!isEditorOpen())await openProject(existing.id);return;}
     showToast(tr("Préparation du storyboard de démonstration…"));
-    await ensurePoppinsLoaded();
+    await ensureInterLoaded();
     project=await createProject(tr("Lumière — Film de lancement"));
     Object.assign(project,{client:tr("Projet de démonstration"),revision:'V1',status:'review',isDemo:true});
     const descriptions=[
@@ -3512,10 +3466,10 @@ async function createDemoProject(){
       c.fillStyle='#26332226';c.beginPath();c.ellipse(40,215,200,28,0,0,Math.PI*2);c.fill();
       c.fillStyle='#ccd1b9';c.fillRect(-150,195,300,70);c.fillStyle='#e3e6d4';c.beginPath();c.ellipse(0,195,150,24,0,0,Math.PI*2);c.fill();
       const bottle=c.createLinearGradient(-100,0,100,0);bottle.addColorStop(0,'#a74524');bottle.addColorStop(.28,'#d96c37');bottle.addColorStop(.7,'#db7b42');bottle.addColorStop(1,'#b0552a');c.fillStyle=bottle;c.beginPath();c.roundRect(-82,-134,164,310,28);c.fill();
-      c.fillStyle='#363d2d';c.beginPath();c.roundRect(-60,-186,120,66,6);c.fill();c.fillStyle='#f4ebd5';c.fillRect(-65,-32,130,112);c.fillStyle='#424a37';c.font='600 55px Poppins';c.textAlign='center';c.fillText('L.',0,36);c.font='500 9px Poppins';c.fillText('L U M I È R E',0,64);c.restore();
-      c.textAlign='left';c.fillStyle='#424b36';c.font='500 16px Poppins';c.fillText([tr("01 / OUVERTURE"),tr("02 / APPROCHE"),tr("03 / MATIÈRE"),tr("04 / MOUVEMENT"),tr("05 / SIGNATURE")][i],45,48);
-      if(i===4){c.font='500 49px Poppins';c.fillText('Lumière.',69,300);c.font='400 17px Poppins';c.fillText(tr("La beauté du détail."),72,337);}
-      c.font='400 13px Poppins';c.fillStyle='#47503e';c.fillText(tr("STORYBOARD DE DÉMONSTRATION"),45,710);
+      c.fillStyle='#363d2d';c.beginPath();c.roundRect(-60,-186,120,66,6);c.fill();c.fillStyle='#f4ebd5';c.fillRect(-65,-32,130,112);c.fillStyle='#424a37';c.font='600 55px Inter';c.textAlign='center';c.fillText('L.',0,36);c.font='500 9px Inter';c.fillText('L U M I È R E',0,64);c.restore();
+      c.textAlign='left';c.fillStyle='#424b36';c.font='500 16px Inter';c.fillText([tr("01 / OUVERTURE"),tr("02 / APPROCHE"),tr("03 / MATIÈRE"),tr("04 / MOUVEMENT"),tr("05 / SIGNATURE")][i],45,48);
+      if(i===4){c.font='500 49px Inter';c.fillText('Lumière.',69,300);c.font='400 17px Inter';c.fillText(tr("La beauté du détail."),72,337);}
+      c.font='400 13px Inter';c.fillStyle='#47503e';c.fillText(tr("STORYBOARD DE DÉMONSTRATION"),45,710);
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
       if(!blob)throw new Error(tr("Impossible de préparer un visuel"));
       demos.push({id:createLocalId(),stableRef:createLocalId(),sourceFilename:`lumiere_0${i+1}.png`,description:descriptions[i],voiceover:i===0?tr("Tout commence par une sensation."):i===4?tr("Lumière. La beauté du détail."):'',imageBlob:blob,imageMimeType:'image/png',imageDirty:true});
@@ -3827,7 +3781,7 @@ function bindSketchEvents(){
   canvas.addEventListener('lostpointercapture',e=>{if(sketchState?.captured)finishStroke(e,false);});
   document.getElementById('sketch-modal').addEventListener('keydown',e=>{if(!sketchState || e.target.matches('input'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.stopPropagation();sketchUndo(e.shiftKey);}});
 }
-Object.assign(EN,{"Dossiers":"Folders","Dossier":"Folder","← Tous les projets":"← All projects","Nouveau dossier":"New folder","+ Nouveau dossier":"+ New folder","Créer le dossier":"Create folder","Nom du dossier":"Folder name","Nom du nouveau dossier":"New folder name","Renommer le dossier":"Rename folder","Supprimer le dossier":"Delete folder","Supprimer le dossier ?":"Delete folder?","Le dossier « {0} » sera supprimé. Ses projets seront conservés dans « Sans dossier ».":"The folder “{0}” will be deleted. Its projects will be kept in “Unfiled”.","Dossier supprimé, projets conservés.":"Folder deleted; projects kept.","Sans dossier":"Unfiled","Ce dossier est vide":"This folder is empty","Créez un projet ici ou déplacez un projet existant dans ce dossier.":"Create a project here or move an existing project into this folder.","Saisissez un nom de dossier.":"Enter a folder name.","Le nom du dossier est limité à 80 caractères.":"Folder names are limited to 80 characters.","Un dossier porte déjà ce nom.":"A folder already has that name.","Ce dossier n’existe plus.":"This folder no longer exists.","Enregistrement interrompu.":"Saving was interrupted.","Actions du dossier":"Folder actions","Actions du dossier {0}":"Actions for folder {0}","Actions du projet":"Project actions","Actions du projet {0}":"Actions for project {0}","Déplacer le projet":"Move project","Déplacer vers un dossier…":"Move to folder…","Projet déplacé":"Project moved","Couverture du projet":"Project cover","Ajouter une couverture":"Add cover","Modifier la couverture":"Edit cover","Aperçu de la couverture":"Cover preview","Aucune image":"No image","Importer une image":"Upload image","Aperçu automatique":"Automatic preview","Cadrage":"Framing","Horizontal":"Horizontal","Vertical":"Vertical","Cette image apparaît uniquement sur la page d’accueil.":"This image appears only on the homepage.","Enregistrer":"Save","Couverture enregistrée":"Cover saved","Choisissez une image PNG, JPG, WebP ou SVG.":"Choose a PNG, JPG, WebP or SVG image.","Impossible de préparer la couverture.":"Could not prepare the cover.","Impossible de lire cette image.":"Could not read this image.","Couverture de la page d’accueil":"Homepage cover","Nom de dossier invalide":"Invalid folder name","Cadrage de couverture invalide":"Invalid cover framing","copie":"copy","Version 1.3 · Hors ligne":"Version 1.3 · Offline","STORYBOARD STUDIO · 1.3":"STORYBOARD STUDIO · 1.3","Storyboard Studio · 1.3":"Storyboard Studio · 1.3","Version 1.3":"Version 1.3","Dossiers et couvertures de projets sur la page d’accueil.":"Project folders and covers on the homepage.","PDF A4 paysage : deux frames horizontales ou trois verticales par page. Les notes longues continuent en fin de document. Les projets v1 à v5 sont importables.":"A4 landscape PDF: two horizontal frames or three vertical frames per page. Long notes continue at the end. Projects v1 to v5 can be imported."});
+Object.assign(EN,{"Dossiers":"Folders","Dossier":"Folder","← Tous les projets":"← All projects","Nouveau dossier":"New folder","+ Nouveau dossier":"+ New folder","Créer le dossier":"Create folder","Nom du dossier":"Folder name","Nom du nouveau dossier":"New folder name","Renommer le dossier":"Rename folder","Supprimer le dossier":"Delete folder","Supprimer le dossier ?":"Delete folder?","Le dossier « {0} » sera supprimé. Ses projets seront conservés dans « Sans dossier ».":"The folder “{0}” will be deleted. Its projects will be kept in “Unfiled”.","Dossier supprimé, projets conservés.":"Folder deleted; projects kept.","Sans dossier":"Unfiled","Ce dossier est vide":"This folder is empty","Créez un projet ici ou déplacez un projet existant dans ce dossier.":"Create a project here or move an existing project into this folder.","Saisissez un nom de dossier.":"Enter a folder name.","Le nom du dossier est limité à 80 caractères.":"Folder names are limited to 80 characters.","Un dossier porte déjà ce nom.":"A folder already has that name.","Ce dossier n’existe plus.":"This folder no longer exists.","Enregistrement interrompu.":"Saving was interrupted.","Actions du dossier":"Folder actions","Actions du dossier {0}":"Actions for folder {0}","Actions du projet":"Project actions","Actions du projet {0}":"Actions for project {0}","Déplacer le projet":"Move project","Déplacer vers un dossier…":"Move to folder…","Projet déplacé":"Project moved","Couverture du projet":"Project cover","Ajouter une couverture":"Add cover","Modifier la couverture":"Edit cover","Aperçu de la couverture":"Cover preview","Aucune image":"No image","Importer une image":"Upload image","Aperçu automatique":"Automatic preview","Cadrage":"Framing","Horizontal":"Horizontal","Vertical":"Vertical","Cette image apparaît uniquement sur la page d’accueil.":"This image appears only on the homepage.","Enregistrer":"Save","Couverture enregistrée":"Cover saved","Choisissez une image PNG, JPG, WebP ou SVG.":"Choose a PNG, JPG, WebP or SVG image.","Impossible de préparer la couverture.":"Could not prepare the cover.","Impossible de lire cette image.":"Could not read this image.","Couverture de la page d’accueil":"Homepage cover","Nom de dossier invalide":"Invalid folder name","Cadrage de couverture invalide":"Invalid cover framing","copie":"copy","Version 1.4 · Hors ligne":"Version 1.4 · Offline","STORYBOARD STUDIO · 1.4":"STORYBOARD STUDIO · 1.4","Storyboard Studio · 1.4":"Storyboard Studio · 1.4","Version 1.4":"Version 1.4","Dossiers et couvertures de projets sur la page d’accueil.":"Project folders and covers on the homepage.","PDF A4 paysage : deux frames horizontales ou trois verticales par page. Les notes longues continuent en fin de document. Les projets v1 à v5 sont importables.":"A4 landscape PDF: two horizontal frames or three vertical frames per page. Long notes continue at the end. Projects v1 to v5 can be imported."});
 let homeFolders = [];
 let homeFolderId = null; // null = all projects; 'unfiled' = no folder.
 let homeFolderEditId = null;

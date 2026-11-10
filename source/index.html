@@ -7,7 +7,6 @@
 <meta name="description" content="Créez, organisez et présentez vos storyboards. Export PDF A4 paysage et sauvegarde de projets." />
 <style>@@style@@</style>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("storyboard-theme")||"light"}catch(_){}</script>
-<!-- UI font: Pixel Operator by Jayvee Enaguas, CC0 1.0. https://notabug.org/HarvettFox96/ttf-pixeloperator -->
 </head>
 <body><div id="home-action-menu" class="home-action-menu hidden" role="menu" aria-label="Actions du projet"></div>
 
@@ -71,7 +70,7 @@
     </header></div><div class="app-system"><button type="button" class="desktop-window-button" data-open-help="start" aria-label="Guide du studio" title="Guide du studio">?</button><button type="button" class="desktop-window-button" data-toggle-theme aria-label="Changer l’apparence" title="Changer l’apparence"><i data-icon="theme"></i></button></div></header>
   <!-- Home: project list -->
   <div id="view-home" class="view">
-    <aside class="home-sidebar"><div class="sidebar-brand"><span class="app-name">Storyboard Studio</span></div><div class="sidebar-caption">Espace de travail</div><nav class="home-navigation" aria-label="Projets"><button class="home-nav" data-project-filter="active" aria-current="true"><i data-icon="grid"></i><span>Tous les projets</span><b id="count-active">0</b></button><button class="home-nav" data-project-filter="archived" aria-current="false"><i data-icon="archive"></i><span>Archivés</span><b id="count-archived">0</b></button><button class="home-nav" data-project-filter="trash" aria-current="false"><i data-icon="trash"></i><span>Corbeille</span><b id="count-trash">0</b></button></nav><section class="home-folders" aria-label="Dossiers"><div class="home-folders-heading"><span>Dossiers</span><button id="sidebar-new-folder" type="button" class="btn btn-ghost btn-icon" aria-label="Nouveau dossier" title="Nouveau dossier"></button></div><div id="home-folder-list" class="home-folder-list"></div></section><div class="sidebar-bottom"><button class="btn btn-ghost" data-open-help="start"><i data-icon="help"></i> Guide du studio</button><button class="btn btn-ghost" data-toggle-theme><i data-icon="theme"></i> <span class="theme-label">Apparence sombre</span></button><div class="local-status"><span class="status-dot"></span> Version 1.3 · Hors ligne</div></div></aside>
+    <aside class="home-sidebar"><div class="sidebar-brand"><span class="app-name">Storyboard Studio</span></div><div class="sidebar-caption">Espace de travail</div><nav class="home-navigation" aria-label="Projets"><button class="home-nav" data-project-filter="active" aria-current="true"><i data-icon="grid"></i><span>Tous les projets</span><b id="count-active">0</b></button><button class="home-nav" data-project-filter="archived" aria-current="false"><i data-icon="archive"></i><span>Archivés</span><b id="count-archived">0</b></button><button class="home-nav" data-project-filter="trash" aria-current="false"><i data-icon="trash"></i><span>Corbeille</span><b id="count-trash">0</b></button></nav><section class="home-folders" aria-label="Dossiers"><div class="home-folders-heading"><span>Dossiers</span><button id="sidebar-new-folder" type="button" class="btn btn-ghost btn-icon" aria-label="Nouveau dossier" title="Nouveau dossier"></button></div><div id="home-folder-list" class="home-folder-list"></div></section><div class="sidebar-bottom"><button class="btn btn-ghost" data-open-help="start"><i data-icon="help"></i> Guide du studio</button><button class="btn btn-ghost" data-toggle-theme><i data-icon="theme"></i> <span class="theme-label">Apparence sombre</span></button><div class="local-status"><span class="status-dot"></span> Version 1.4 · Hors ligne</div></div></aside>
     
     <main class="home-main">
       <section class="home-intro"><div class="home-title-group"><button id="home-folder-back" type="button" class="home-folder-back hidden">← Tous les projets</button><h2 id="home-heading">Projets</h2></div><div class="home-heading-tools"><button id="home-folder-options" type="button" class="btn btn-ghost btn-icon hidden" aria-label="Actions du dossier" aria-haspopup="menu"></button><div class="home-total"><strong id="project-total">00</strong><span id="project-total-label">projets actifs</span></div></div></section>
@@ -208,7 +207,7 @@
 <div id="help-modal" class="format-modal-overlay" style="display:none"><div class="format-modal help-modal"><header class="help-header"><h3>Le guide du studio</h3><button id="help-close" class="btn btn-ghost btn-icon" aria-label="Fermer le guide"><i data-icon="close"></i></button></header><nav class="help-tabs" role="tablist" aria-label="Rubriques du guide"><button data-help-tab="start" role="tab" aria-selected="true">Bien démarrer</button><button data-help-tab="data" role="tab" aria-selected="false">Vos données</button><button data-help-tab="about" role="tab" aria-selected="false">À propos</button></nav><div class="help-content">
 <section data-help-page="start"><div class="help-step"><b>01</b><div><h4>Posez les bases de votre projet</h4><p>Choisissez un nom et un format 16:9 ou 9:16. Ajoutez le client, la version et un statut dans le panneau Projet.</p></div></div><div class="help-step"><b>02</b><div><h4>Composez votre séquence</h4><p>Importez vos images ou glissez-les sur la planche. PNG, JPG, WebP, SVG et PDF sont acceptés ; choisissez les pages du PDF à importer. Les fichiers numérotés sont rangés dans l’ordre naturel.</p></div></div><div class="help-step"><b>03</b><div><h4>Donnez vos intentions</h4><p>Écrivez l’action et la voix off. Le sélecteur de la barre d’outils change toutes les frames. Les cases permettent de déplacer, dupliquer ou supprimer une sélection. Croquis ouvre le carnet de dessin.</p></div></div><div class="help-step"><b>04</b><div><h4>Présentez, vérifiez, exportez</h4><p>Exporter PDF ouvre un aperçu. Choisissez Léger, Intermédiaire ou Haute qualité, puis téléchargez le document. Présenter parcourt les frames en plein écran.</p></div></div><p class="callout">Les informations client, version et statut servent à votre organisation. Le client et la version peuvent apparaître en pied de page via les réglages PDF. Le statut « Validé » est un repère que vous renseignez vous-même.</p></section>
 <section data-help-page="data" class="hidden"><h4>« Enregistré ici » : dans ce navigateur</h4><p>La sauvegarde automatique conserve votre travail dans le stockage de ce navigateur, sur cet appareil. Elle ne crée pas de compte ni de sauvegarde en ligne. Un autre navigateur, un autre appareil ou l’effacement des données ne retrouvent pas automatiquement ces projets.</p><h4>Une copie transportable, avec tout le projet</h4><p>« Copie du projet » télécharge un fichier .storyboard.json contenant les images, les textes, les couvertures et les informations du projet. Conservez-le avec vos dossiers de production. Le bouton Importer permet de le rouvrir dans le studio.</p><h4>Archives et corbeille</h4><p>Archivez les projets terminés pour les sortir de votre espace actif. Les projets placés dans la corbeille restent récupérables jusqu’à leur suppression définitive. Les images et textes sont conservés lors d’une restauration.</p><h4>Deux onglets sur le même projet</h4><p>Si une autre fenêtre a enregistré une version plus récente, le studio bloque l’écrasement de cette version. Exportez vos modifications puis rechargez le projet pour choisir la version à conserver.</p><p class="callout">Gardez une copie exportée de vos projets importants, surtout avant de déplacer le fichier HTML ou de nettoyer votre navigateur. Pour les gros projets, privilégiez un navigateur de bureau récent et évitez la navigation privée.</p></section>
-<section data-help-page="about" class="hidden"><span class="eyebrow">Storyboard Studio · 1.3</span><h4 style="margin-top:9px">Un studio autonome pour vos images.</h4><p>Conçu pour préparer, présenter et transmettre des storyboards. L’éditeur, les polices, l’import PDF et le moteur d’export sont inclus dans ce fichier HTML. Aucun compte n’est nécessaire. Les liens Figma s’ouvrent dans un onglet web.</p><p>PDF A4 paysage : deux frames horizontales ou trois verticales par page. Les notes longues continuent en fin de document. Les projets v1 à v5 sont importables.</p><h4>Version 1.3</h4><p>Dossiers et couvertures de projets sur la page d’accueil.</p><h4>Composants et licences</h4><p>Le studio s’appuie sur les composants libres suivants. Leurs mentions sont conservées ci-dessous.</p><details><summary>pdf-lib · MIT</summary><pre>MIT License
+<section data-help-page="about" class="hidden"><span class="eyebrow">Storyboard Studio · 1.4</span><h4 style="margin-top:9px">Un studio autonome pour vos images.</h4><p>Conçu pour préparer, présenter et transmettre des storyboards. L’éditeur, les polices, l’import PDF et le moteur d’export sont inclus dans ce fichier HTML. Aucun compte n’est nécessaire. Les liens Figma s’ouvrent dans un onglet web.</p><p>PDF A4 paysage : deux frames horizontales ou trois verticales par page. Les notes longues continuent en fin de document. Les projets v1 à v5 sont importables.</p><h4>Version 1.4</h4><p>Une planche plus fluide grâce à des aperçus légers, des transitions animées et un PDF redessiné.</p><h4>Composants et licences</h4><p>Le studio s’appuie sur les composants libres suivants. Leurs mentions sont conservées ci-dessous.</p><details><summary>pdf-lib · MIT</summary><pre>MIT License
 
 Copyright (c) 2019 Andrew Dillon
 
@@ -435,100 +434,7 @@ The unmodified distribution is embedded with its third-party copyright and licen
 
    END OF TERMS AND CONDITIONS
 </pre></details>
-<details><summary>Poppins · SIL Open Font License</summary><pre>Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
 
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
-
-
------------------------------------------------------------
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
------------------------------------------------------------
-
-PREAMBLE
-The goals of the Open Font License (OFL) are to stimulate worldwide
-development of collaborative font projects, to support the font creation
-efforts of academic and linguistic communities, and to provide a free and
-open framework in which fonts may be shared and improved in partnership
-with others.
-
-The OFL allows the licensed fonts to be used, studied, modified and
-redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
-redistributed and/or sold with any software provided that any reserved
-names are not used by derivative works. The fonts and derivatives,
-however, cannot be released under any other type of license. The
-requirement for fonts to remain under this license does not apply
-to any document created using the fonts or their derivatives.
-
-DEFINITIONS
-&quot;Font Software&quot; refers to the set of files released by the Copyright
-Holder(s) under this license and clearly marked as such. This may
-include source files, build scripts and documentation.
-
-&quot;Reserved Font Name&quot; refers to any names specified as such after the
-copyright statement(s).
-
-&quot;Original Version&quot; refers to the collection of Font Software components as
-distributed by the Copyright Holder(s).
-
-&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
-or substituting -- in part or in whole -- any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
-new environment.
-
-&quot;Author&quot; refers to any designer, engineer, programmer, technical
-writer or other person who contributed to the Font Software.
-
-PERMISSION &amp; CONDITIONS
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of the Font Software, to use, study, copy, merge, embed, modify,
-redistribute, and sell modified and unmodified copies of the Font
-Software, subject to the following conditions:
-
-1) Neither the Font Software nor any of its individual components,
-in Original or Modified Versions, may be sold by itself.
-
-2) Original or Modified Versions of the Font Software may be bundled,
-redistributed and/or sold with any software, provided that each copy
-contains the above copyright notice and this license. These can be
-included either as stand-alone text files, human-readable headers or
-in the appropriate machine-readable metadata fields within text or
-binary files as long as those fields can be easily viewed by the user.
-
-3) No Modified Version of the Font Software may use the Reserved Font
-Name(s) unless explicit written permission is granted by the corresponding
-Copyright Holder. This restriction only applies to the primary font name as
-presented to the users.
-
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-Software shall not be used to promote, endorse or advertise any
-Modified Version, except to acknowledge the contribution(s) of the
-Copyright Holder(s) and the Author(s) or with their explicit written
-permission.
-
-5) The Font Software, modified or unmodified, in part or in whole,
-must be distributed entirely under this license, and must not be
-distributed under any other license. The requirement for fonts to
-remain under this license does not apply to any document created
-using the Font Software.
-
-TERMINATION
-This license becomes null and void if any of the above conditions are
-not met.
-
-DISCLAIMER
-THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-OTHER DEALINGS IN THE FONT SOFTWARE.
-</pre></details>
 <details><summary>SortableJS · MIT</summary><pre>MIT License
 
 Copyright (c) 2019 All contributors to Sortable

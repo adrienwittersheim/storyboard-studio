@@ -577,10 +577,8 @@ html[lang=en] .editor-main.is-file-dragging::after{content:"Drop your images her
 .cover-preview{position:relative;display:grid;place-items:center;width:84px;aspect-ratio:1.414;border-radius:8px;overflow:hidden;background:var(--well);flex-shrink:0}
 .cover-preview img{width:100%;height:100%;object-fit:cover}
 /* Default covers preview the real default cover */
-.cover-preview.empty{background:#0B0B0B;color:#F3F0EA}
-.cover-preview.empty::before{content:'';position:absolute;left:18%;right:18%;top:44%;height:14%;background:var(--accent);transform:rotate(-2deg)}
-.cover-preview.empty span{position:absolute;left:0;right:0;bottom:6px;font:400 9px/1 var(--sans);text-align:center;opacity:.55}
-#back-cover-preview.empty::before{left:30%;right:30%;top:48%;height:5%;background:#F3F0EA;opacity:.6;transform:none}
+.cover-preview.empty{background:var(--well-hi);color:var(--text-3)}
+.cover-preview.empty span{font:400 10px/1 var(--sans)}
 .cover-uploader .btn{height:var(--h-sm);font-size:12.5px;padding:0 12px}
 .panel-link{display:flex;align-items:flex-end;gap:10px}
 .panel-link .btn{width:var(--h);height:var(--h);flex-shrink:0;padding:0}
@@ -844,10 +842,15 @@ html[data-theme=dark] .sketch-color-ink{box-shadow:inset 0 0 0 1px #ffffff33}
 /* Lists keep a box for what is leaving */
 .frame-list,.navigator-list,.project-list{position:relative}
 .is-ghost{position:absolute!important;margin:0!important;pointer-events:none;z-index:0}
-/* Reduce motion: nothing travels, scales or blinks; layers still dissolve.
-   Only these properties keep their transitions, and allow-discrete lets a
-   layer keep its box while it fades out. */
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition-property:opacity,color,background-color,box-shadow,display!important;transition-behavior:allow-discrete!important}}
+/* Reduce motion: nothing travels, scales or blinks. Colours and opacity still
+   ease; only true layers (dialogs, panel, selection bar, menu) keep their box
+   while they fade out. Everything else that is hidden disappears at once —
+   letting display linger on ordinary elements leaves two screens stacked. */
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition-property:opacity,color,background-color,box-shadow!important}
+ .format-modal-overlay,.onboarding,.project-panel,.batch-bar,.home-action-menu{transition:opacity .14s var(--ease-ui),display .14s allow-discrete!important}
+ #view-home,#view-editor,.app-slot{transition:none!important}
+}
 
 /* ── 9. Responsive ─────────────────────────────────────────────────── */
 @media (max-width:1200px){
