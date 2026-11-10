@@ -510,6 +510,16 @@ html[lang=en] .editor-main.is-file-dragging::after{content:"Drop your images her
 .frame-description{display:flex;flex-direction:column;margin-top:6px}
 /* Note tabs: text, ruled underneath; the active one carries the line */
 .frame-desc-tabs{display:flex;gap:18px;padding:0 6px;box-shadow:inset 0 -1px 0 var(--rule)}
+/* Shot and duration: two quiet fields at the end of the tab row */
+.frame-meta{margin-left:auto;display:flex;align-items:center;gap:2px;min-width:0}
+.frame-meta input{height:26px;padding:0 7px;border:0;border-radius:7px;background:transparent;box-shadow:none;color:var(--text);font:400 12.5px/1 var(--sans);text-align:right;transition:background .12s}
+.frame-meta input::placeholder{color:var(--text-4)}
+.frame-meta input:hover{background:var(--well)}
+.frame-meta input:focus{background:var(--well);box-shadow:none!important}
+.frame-shot{flex:0 1 120px;width:120px;min-width:44px;text-overflow:ellipsis}
+.frame-duration{display:inline-flex;align-items:center;flex-shrink:0;font:400 12.5px/1 var(--sans);color:var(--text-3)}
+.frame-seconds{width:40px;padding-right:3px!important;font-variant-numeric:tabular-nums}
+.frame-duration span{padding-right:4px}
 .desc-tab{position:relative;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0;color:var(--text-3);font:500 13px/1 var(--sans);transition:color .12s}
 .desc-tab:hover{color:var(--text)}
 .desc-tab.active{color:var(--text);box-shadow:inset 0 -1.5px 0 var(--ink)}
@@ -727,6 +737,11 @@ html[data-theme=dark] .sketch-color-ink{box-shadow:inset 0 0 0 1px #ffffff33}
 .presentation-steps.is-track{height:2px;flex-wrap:nowrap;border-radius:2px;background:var(--rule);overflow:hidden;justify-content:flex-start}
 .presentation-steps.is-track::before{content:'';display:block;height:100%;width:var(--progress,0%);background:var(--accent);transition:width .2s}
 .presentation-buttons{display:flex;gap:8px;flex-shrink:0}
+.presentation-shot{margin-left:14px;padding-bottom:2px;font:400 13px/1 var(--sans);color:var(--text-3);white-space:nowrap}
+.presentation-shot:empty{display:none}
+#presentation-play[aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
+/* Playback: a hairline that fills over the frame's duration */
+.presentation-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform-origin:left;transform:scaleX(0)}
 .presentation-controls .btn{height:var(--h-lg);padding:0 22px}
 #presentation-modal:fullscreen{padding:0;background:var(--tile)}
 #presentation-modal:fullscreen .presentation{width:100vw;height:100dvh;max-height:none;border-radius:0;box-shadow:none}
