@@ -2,6 +2,7 @@
 """Storyboard Studio build: assembles source/ into one self-contained HTML file.
 
 Usage:  python3 source/build.py [output.html]
+Without an argument it also refreshes docs/ (the public site: landing page + app).
 Markers in index.html / app.js / fonts.css:
   @@style@@            fonts.css (one rule per line, joined) + studio.css
   @@raw:path@@         file contents as text
@@ -34,3 +35,14 @@ if __name__ == '__main__':
     assert not left, f'unresolved marker: {left.group(0)}'
     with open(out, 'w', encoding='utf-8') as f: f.write(html)
     print(f'Built {os.path.relpath(out)} · {len(html.encode()) / 1e6:.2f} MB')
+    # The public site (GitHub Pages serves docs/): landing page, the app, shared assets
+    if len(sys.argv) == 1:
+        import shutil
+        site = os.path.join(ROOT, '..', 'docs')
+        os.makedirs(os.path.join(site, 'fonts'), exist_ok=True)
+        with open(os.path.join(site, 'app.html'), 'w', encoding='utf-8') as f: f.write(html)
+        shutil.copy(os.path.join(ROOT, 'landing', 'index.html'), os.path.join(site, 'index.html'))
+        shutil.copy(os.path.join(ROOT, 'landing', 'og.png'), os.path.join(site, 'og.png'))
+        shutil.copy(os.path.join(ROOT, 'fonts', 'InterVariable.woff2'), os.path.join(site, 'fonts', 'InterVariable.woff2'))
+        open(os.path.join(site, '.nojekyll'), 'w').close()
+        print(f'Built {os.path.relpath(site)}/ · landing + app')

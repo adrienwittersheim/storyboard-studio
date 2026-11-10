@@ -4461,7 +4461,13 @@ bindSelectMenus();
 bindFollowSelection();
 // The title field is sized by measuring its text, so measure again once Inter has loaded
 document.fonts?.ready.then(() => { if (isEditorOpen()) fitProjectName(); });
-showHome().then(() => { if (!homeProjects.length) showOnboardingIfNeeded(); }).catch(err => { console.error(err); showToast(tr("Impossible de lire les projets. Autorisez le stockage de ce navigateur.")); });
+// ?demo opens the demonstration storyboard straight away (used by the landing page)
+const startWithDemo = new URLSearchParams(location.search).has('demo');
+showHome().then(() => {
+  // The page embedding the demo is told when it is on screen
+  if (startWithDemo) return createDemoProject().finally(() => { if (window.parent !== window) window.parent.postMessage('storyboard-demo-ready', '*'); });
+  if (!homeProjects.length) showOnboardingIfNeeded();
+}).catch(err => { console.error(err); showToast(tr("Impossible de lire les projets. Autorisez le stockage de ce navigateur.")); });
 
 if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
 setTimeout(sweepStoredPreviews, 6000);
