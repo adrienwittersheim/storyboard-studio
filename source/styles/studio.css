@@ -492,6 +492,8 @@ html[lang=en] .editor-main.is-file-dragging::after{content:"Drop your images her
 .frame-image-area{position:relative;width:100%;aspect-ratio:var(--frame-ratio);border-radius:var(--r-well);overflow:hidden;background:var(--well)}
 .frame-list.is-vertical:not(.is-list) .frame-image-area{aspect-ratio:9/16}
 .frame-image-area img{width:100%;height:100%;object-fit:contain}
+/* Until its preview is ready an image shows the bare well, never a broken icon */
+.frame-image-area img:not([src]),.navigator-thumb img:not([src]){visibility:hidden}
 /* Empty frame: just the instruction */
 .frame-image-area.empty{cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background-color .12s}
 .frame-image-area.empty:hover{background-color:var(--well-hi)}

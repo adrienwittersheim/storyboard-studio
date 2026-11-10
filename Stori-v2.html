@@ -500,6 +500,8 @@ html[lang=en] .editor-main.is-file-dragging::after{content:"Drop your images her
 .frame-image-area{position:relative;width:100%;aspect-ratio:var(--frame-ratio);border-radius:var(--r-well);overflow:hidden;background:var(--well)}
 .frame-list.is-vertical:not(.is-list) .frame-image-area{aspect-ratio:9/16}
 .frame-image-area img{width:100%;height:100%;object-fit:contain}
+/* Until its preview is ready an image shows the bare well, never a broken icon */
+.frame-image-area img:not([src]),.navigator-thumb img:not([src]){visibility:hidden}
 /* Empty frame: just the instruction */
 .frame-image-area.empty{cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background-color .12s}
 .frame-image-area.empty:hover{background-color:var(--well-hi)}
@@ -1713,6 +1715,11 @@ let undoStack = [];
 let redoStack = [];
 const textEditSnapshots = new Map();
 const objectUrls = new Map(); // frameId → objectURL
+// frameId → the image Blob storage currently holds for it. An image is written
+// again only when it differs, so undo and redo no longer re-save every image.
+let storedImages = new Map();
+function rememberStoredImages(savedFrames) { storedImages = new Map(savedFrames.filter(f => f.imageBlob).map(f => [f.id, f.imageBlob])); }
+function refreshImageDirtiness() { for (const f of frames) f.imageDirty = !!f.imageBlob && storedImages.get(f.id) !== f.imageBlob; }
 
 // ══════════════════════════════════════════════════════════
 // DB — IndexedDB wrapper
@@ -2016,6 +2023,189 @@ async function blobToDataUrl(blob) {
 
 // Fast-path : si le blob est déjà un JPEG < MAX_PX, on l'utilise tel quel (pas de recompression)
 
+
+// ══════════════════════════════════════════════════════════
+// DISPLAY PREVIEWS
+// The board, the sequence list and the library never paint the original
+// files: a 4K frame costs 33 MB of memory per copy and is resampled on every
+// repaint, which is what makes scrolling and motion stutter. Each image gets
+// one light preview, built off the main path and kept in its own small
+// database so reopening a project is instant. Originals stay untouched for
+// the full view, the presentation, the sketch editor and the PDF.
+// ══════════════════════════════════════════════════════════
+const PREVIEW_MAX_PX = 1280;       // longest side of a preview
+const PREVIEW_SKIP_BELOW = 1600;   // sources this small are shown as they are
+const PREVIEW_DB = 'StoryboardStudioPreviews';
+let previewCache = new WeakMap();  // source Blob → { done, url, blob, promise }
+let previewUrls = new Set();       // released when the project closes
+let previewSession = 0;
+const previewPersisted = new Set();
+const previewQueue = [];
+let previewRunning = 0;
+let previewDbPromise = null;
+
+// The preview database is a cache: if it cannot open, the app works without it.
+function openPreviewDb() {
+  if (!previewDbPromise) previewDbPromise = new Promise((resolve, reject) => {
+    const req = indexedDB.open(PREVIEW_DB, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('previews', { keyPath:'frameId' });
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+    req.onblocked = () => reject(new Error('blocked'));
+  }).catch(() => null);
+  return previewDbPromise;
+}
+
+async function readStoredPreviews(frameIds) {
+  const found = new Map();
+  const db = await openPreviewDb();
+  if (!db || !frameIds.length) return found;
+  await new Promise(resolve => {
+    const t = db.transaction('previews', 'readonly'), store = t.objectStore('previews');
+    for (const id of frameIds) { const req = store.get(id); req.onsuccess = () => { if (req.result) found.set(id, req.result); }; }
+    t.oncomplete = t.onerror = t.onabort = resolve;
+  });
+  return found;
+}
+
+async function writeStoredPreview(frameId, sourceBlob, previewBlob) {
+  const db = await openPreviewDb();
+  if (!db) return;
+  try { db.transaction('previews', 'readwrite').objectStore('previews').put({ frameId, sourceSize:sourceBlob.size, blob:previewBlob || null }); } catch (_) {}
+}
+
+// Previews of frames that no longer exist are dropped, a little after start-up.
+async function sweepStoredPreviews() {
+  try {
+    const [cache, main] = await Promise.all([openPreviewDb(), openDB()]);
+    if (!cache) return;
+    const keysOf = (db, name) => new Promise((resolve, reject) => { const req = db.transaction(name, 'readonly').objectStore(name).getAllKeys(); req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error); });
+    const [stored, live] = await Promise.all([keysOf(cache, 'previews'), keysOf(main, 'frames')]);
+    const alive = new Set(live), orphans = stored.filter(id => !alive.has(id));
+    if (!orphans.length) return;
+    const store = cache.transaction('previews', 'readwrite').objectStore('previews');
+    for (const id of orphans) store.delete(id);
+  } catch (_) {}
+}
+
+// Returns a smaller copy, or null when the source is already light enough.
+async function buildPreview(blob) {
+  const bitmap = await createImageBitmap(blob);
+  try {
+    const longest = Math.max(bitmap.width, bitmap.height);
+    if (longest <= PREVIEW_SKIP_BELOW) return null;
+    const scale = PREVIEW_MAX_PX / longest;
+    const width = Math.max(1, Math.round(bitmap.width * scale)), height = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(width, height) : Object.assign(document.createElement('canvas'), { width, height });
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bitmap, 0, 0, width, height);
+    return canvas.convertToBlob ? await canvas.convertToBlob({ type:'image/webp', quality:.86 }) : await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', .86));
+  } finally { bitmap.close(); }
+}
+
+function trackPreviewUrl(blob) { const url = URL.createObjectURL(blob); previewUrls.add(url); return url; }
+
+function requestPreview(blob) {
+  let entry = previewCache.get(blob);
+  if (!entry) {
+    entry = { done:false, url:null, blob:null };
+    entry.promise = new Promise(resolve => previewQueue.push({ blob, entry, resolve, session:previewSession }));
+    previewCache.set(blob, entry);
+    pumpPreviews();
+  }
+  return entry;
+}
+
+// Two at a time: enough to fill a board quickly without holding many decoded originals.
+function pumpPreviews() {
+  while (previewRunning < 2 && previewQueue.length) {
+    const job = previewQueue.shift();
+    if (job.session !== previewSession) { job.resolve(job.entry); continue; }
+    previewRunning++;
+    buildPreview(job.blob).catch(() => null).then(result => {
+      previewRunning--;
+      if (job.session === previewSession) {
+        job.entry.blob = result;
+        job.entry.url = result ? trackPreviewUrl(result) : null;
+        job.entry.done = true;
+      }
+      job.resolve(job.entry);
+      pumpPreviews();
+    });
+  }
+}
+
+function resetPreviews() {
+  previewSession++;
+  previewQueue.length = 0;
+  for (const url of previewUrls) URL.revokeObjectURL(url);
+  previewUrls = new Set();
+  previewCache = new WeakMap();
+  previewPersisted.clear();
+}
+
+// What a frame shows on the board: its preview, the original when it is
+// already light, or nothing yet while the preview is being made.
+function frameDisplayUrl(frame) {
+  if (!frame?.imageBlob) return '';
+  const entry = previewCache.get(frame.imageBlob);
+  return entry?.done ? (entry.url || frame.objectUrl || '') : '';
+}
+
+function showFramePreview(frame) {
+  const url = frameDisplayUrl(frame);
+  if (!url) return;
+  for (const img of [
+    frameList.querySelector(`.frame-card[data-frame-id="${CSS.escape(frame.id)}"] .frame-image-area img`),
+    document.querySelector(`.navigator-item[data-frame-id="${CSS.escape(frame.id)}"] img`)
+  ]) {
+    if (!img || img.getAttribute('src') === url) continue;
+    img.src = url;
+    if (motionOK()) img.animate([{ opacity:0 }, { opacity:1 }], { duration:220, easing:EASE_UI });
+  }
+}
+
+// Called after each render: asks for the previews that are missing, shows
+// them as they arrive and stores them for the next time the project opens.
+function requestFramePreviews() {
+  const session = previewSession;
+  for (const frame of frames) {
+    if (!frame.imageBlob) continue;
+    const blob = frame.imageBlob, entry = requestPreview(blob);
+    const settle = () => {
+      if (session !== previewSession || !entry.done) return;
+      for (const live of frames) {
+        if (live.imageBlob !== blob) continue;
+        showFramePreview(live);
+        if (!previewPersisted.has(live.id)) { previewPersisted.add(live.id); writeStoredPreview(live.id, blob, entry.blob); }
+      }
+    };
+    if (entry.done) settle();
+    else if (!entry.waiting) { entry.waiting = true; entry.promise.then(settle); }
+  }
+}
+
+// Previews stored on an earlier visit are ready before the first paint.
+function primeStoredPreviews(frameList, stored) {
+  for (const frame of frameList) {
+    const record = frame.imageBlob && stored.get(frame.id);
+    if (!record || record.sourceSize !== frame.imageBlob.size) continue;
+    previewCache.set(frame.imageBlob, { done:true, blob:record.blob || null, url:record.blob ? trackPreviewUrl(record.blob) : null, promise:Promise.resolve() });
+    previewPersisted.add(frame.id);
+  }
+}
+
+// The library cover of a project without its own cover: the first frame's
+// preview when there is one, otherwise the original (and a preview for next time).
+async function homeFrameCoverBlob(frameId) {
+  const [image, stored] = await Promise.all([getOne('images', frameId), readStoredPreviews([frameId])]);
+  if (!image?.blob) return null;
+  const record = stored.get(frameId);
+  if (record && record.sourceSize === image.blob.size) return record.blob || image.blob;
+  buildPreview(image.blob).then(preview => writeStoredPreview(frameId, image.blob, preview)).catch(() => {});
+  return image.blob;
+}
 
 // ══════════════════════════════════════════════════════════
 // COVER GENERATION
@@ -2675,12 +2865,20 @@ function pushHistory(label, snapshot = captureEditorSnapshot()) {
   updateHistoryButtons();
 }
 
-function rebuildFrameObjectUrls() {
-  revokeAllUrls();
+// After undo/redo: a frame whose image is unchanged keeps its URL, so its
+// card is not rebuilt and nothing is decoded again.
+function rebuildFrameObjectUrls(previousFrames = []) {
+  const previous = new Map(previousFrames.map(f => [f.id, f]));
+  const kept = new Map();
   for (const frame of frames) {
-    frame.objectUrl = frame.imageBlob ? blobToObjectUrl(frame.imageBlob) : null;
-    if (frame.objectUrl) objectUrls.set(frame.id, frame.objectUrl);
+    const before = previous.get(frame.id);
+    frame.objectUrl = !frame.imageBlob ? null : before?.objectUrl && before.imageBlob === frame.imageBlob ? before.objectUrl : blobToObjectUrl(frame.imageBlob);
+    if (frame.objectUrl) kept.set(frame.id, frame.objectUrl);
   }
+  const live = new Set(kept.values());
+  for (const url of objectUrls.values()) if (!live.has(url)) URL.revokeObjectURL(url);
+  objectUrls.clear();
+  for (const [id, url] of kept) objectUrls.set(id, url);
 }
 
 function restoreEditorSnapshot(snapshot) {
@@ -2692,9 +2890,11 @@ function restoreEditorSnapshot(snapshot) {
   currentProject.coverObjectUrl = currentProject.coverBlob ? blobToObjectUrl(currentProject.coverBlob) : null;
   currentProject.backCoverObjectUrl = currentProject.backCoverBlob ? blobToObjectUrl(currentProject.backCoverBlob) : null;
   selectedFrameIds = new Set(snapshot.selectedFrameIds || []);
-  frames = snapshot.frames.map((f) => ({ ...f, objectUrl: null, imageDirty: !!f.imageBlob }));
+  const previousFrames = frames;
+  frames = snapshot.frames.map((f) => ({ ...f, objectUrl: null }));
   selectedFrameId = frames.some(f => f.id === snapshot.selectedFrameId) ? snapshot.selectedFrameId : null;
-  rebuildFrameObjectUrls();
+  rebuildFrameObjectUrls(previousFrames);
+  refreshImageDirtiness();
 
   projectNameInput.value = currentProject.name;
   applyFrameRatio(currentProject.frameRatio);
@@ -2768,6 +2968,8 @@ async function showHome() {
   currentProject = null;
   frames = [];
   revokeAllUrls();
+  resetPreviews();
+  storedImages = new Map();
   await renderProjectList();
 }
 
@@ -2795,6 +2997,7 @@ async function openProject(id) {
   }
 
   const savedFrames = await getFrames(id);
+  const storedPreviews = token === loadToken ? await readStoredPreviews(savedFrames.filter(f => f.image?.blob).map(f => f.id)) : null;
   if (token !== loadToken) {
     if (project.coverObjectUrl) URL.revokeObjectURL(project.coverObjectUrl);
     if (project.backCoverObjectUrl) URL.revokeObjectURL(project.backCoverObjectUrl);
@@ -2818,6 +3021,9 @@ async function openProject(id) {
   for (const f of frames) {
     if (f.objectUrl) objectUrls.set(f.id, f.objectUrl);
   }
+  resetPreviews();
+  primeStoredPreviews(frames, storedPreviews);
+  rememberStoredImages(frames);
 
   projectNameInput.value = currentProject.name;
   applyFrameRatio(currentProject.frameRatio);
@@ -2886,6 +3092,7 @@ function renderFrames() {
     existing.forEach(el => el.remove());
     if (frameList.lastElementChild !== emptyFrames) frameList.appendChild(emptyFrames);
   }, { onPersist:settleFrameCard });
+  requestFramePreviews();
 }
 
 function canReuseFrameCard(card, frame) {
@@ -2954,12 +3161,12 @@ function createFrameElement(frame, index) {
     </div>
     <div class="frame-image-area ${hasImage ? 'has-image' : 'empty'}" data-frame-id="${frame.id}">
       ${hasImage
-        ? (uiLanguage==='en'?`<img src="${frame.objectUrl}" alt="Frame ${index + 1}" draggable="false" />
+        ? (uiLanguage==='en'?`<img ${frameDisplayUrl(frame) ? `src="${frameDisplayUrl(frame)}"` : ''} alt="Frame ${index + 1}" draggable="false" />
            <div class="frame-image-actions">
              <button type="button" class="frame-image-action btn-replace-image" data-frame-id="${frame.id}" title="Replace image" aria-label="Replace image">${uiIcon("replace")}</button>
              <button type="button" class="frame-image-action btn-preview-image" data-frame-id="${frame.id}" title="Enlarge" aria-label="Enlarge">${uiIcon("expand")}</button>
              <button type="button" class="frame-image-action danger btn-remove-image" data-frame-id="${frame.id}" title="Remove image" aria-label="Remove image">${uiIcon("close")}</button>
-           </div>`:`<img src="${frame.objectUrl}" alt="Frame ${index + 1}" draggable="false" />
+           </div>`:`<img ${frameDisplayUrl(frame) ? `src="${frameDisplayUrl(frame)}"` : ''} alt="Frame ${index + 1}" draggable="false" />
            <div class="frame-image-actions">
              <button type="button" class="frame-image-action btn-replace-image" data-frame-id="${frame.id}" title="Remplacer l'image" aria-label="Remplacer l'image">${uiIcon("replace")}</button>
              <button type="button" class="frame-image-action btn-preview-image" data-frame-id="${frame.id}" title="Agrandir" aria-label="Agrandir">${uiIcon("expand")}</button>
@@ -3014,12 +3221,12 @@ function createFrameElement(frame, index) {
     </div>
     <div class="frame-image-area ${hasImage ? 'has-image' : 'empty'}" data-frame-id="${frame.id}">
       ${hasImage
-        ? (uiLanguage==='en'?`<img src="${frame.objectUrl}" alt="Frame ${index + 1}" draggable="false" />
+        ? (uiLanguage==='en'?`<img ${frameDisplayUrl(frame) ? `src="${frameDisplayUrl(frame)}"` : ''} alt="Frame ${index + 1}" draggable="false" />
            <div class="frame-image-actions">
              <button type="button" class="frame-image-action btn-replace-image" data-frame-id="${frame.id}" title="Replace image" aria-label="Replace image">${uiIcon("replace")}</button>
              <button type="button" class="frame-image-action btn-preview-image" data-frame-id="${frame.id}" title="Enlarge" aria-label="Enlarge">${uiIcon("expand")}</button>
              <button type="button" class="frame-image-action danger btn-remove-image" data-frame-id="${frame.id}" title="Remove image" aria-label="Remove image">${uiIcon("close")}</button>
-           </div>`:`<img src="${frame.objectUrl}" alt="Frame ${index + 1}" draggable="false" />
+           </div>`:`<img ${frameDisplayUrl(frame) ? `src="${frameDisplayUrl(frame)}"` : ''} alt="Frame ${index + 1}" draggable="false" />
            <div class="frame-image-actions">
              <button type="button" class="frame-image-action btn-replace-image" data-frame-id="${frame.id}" title="Remplacer l'image" aria-label="Remplacer l'image">${uiIcon("replace")}</button>
              <button type="button" class="frame-image-action btn-preview-image" data-frame-id="${frame.id}" title="Agrandir" aria-label="Agrandir">${uiIcon("expand")}</button>
@@ -3597,12 +3804,9 @@ async function runSaveQueue() {
   saveInFlight = (async () => {
     await saveProject(projectSnapshot, frameSnapshot);
     if (currentProject?.id === projectSnapshot.id) { currentProject.storeRevision = projectSnapshot.storeRevision; currentProject.updatedAt = projectSnapshot.updatedAt; }
-    // Ne nettoyer imageDirty que si l'image n'a pas changé pendant la transaction.
-    for (const saved of frameSnapshot) {
-      if (!saved.imageDirty) continue;
-      const live = frames.find(f => f.id === saved.id);
-      if (live && live.imageBlob === saved.imageBlob) live.imageDirty = false;
-    }
+    // Storage now holds exactly this snapshot's images; anything that changed
+    // during the transaction stays marked for the next save.
+    if (currentProject?.id === projectSnapshot.id) { rememberStoredImages(frameSnapshot); refreshImageDirtiness(); }
     savedRevision = Math.max(savedRevision, revision);
   })();
 
@@ -3690,6 +3894,8 @@ function bindEvents() {
         currentProject.revision = 'V1';
         await saveProject(currentProject, []);
         frames = [];
+        resetPreviews();
+        rememberStoredImages(frames);
         selectedFrameId = null;
         resetSaveState();
         resetHistory();
@@ -3851,6 +4057,8 @@ function bindEvents() {
       for (const f of frames) {
         if (f.objectUrl) objectUrls.set(f.id, f.objectUrl);
       }
+      resetPreviews();
+      rememberStoredImages(frames);
 
       projectNameInput.value = currentProject.name;
       applyFrameRatio(currentProject.frameRatio);
@@ -4247,7 +4455,7 @@ function syncWorkspace(rebuildNavigator = true) {
       button.dataset.frameId = frame.id;
       button._image = frame.objectUrl || '';
       button.innerHTML = `<span class="navigator-thumb">${frame.objectUrl ? '<img alt="" decoding="async" />' : ''}</span><strong class="navigator-number">${number}</strong>`;
-      if (frame.objectUrl) button.querySelector('img').src = frame.objectUrl;
+      if (frameDisplayUrl(frame)) button.querySelector('img').src = frameDisplayUrl(frame);
       button.addEventListener('click', () => revealFrame(frame.id));
     }
     button.setAttribute('aria-label', tr("Aller à la frame {0}",i + 1));
@@ -4334,6 +4542,9 @@ function renderPresentation() {
     img.src = frame.objectUrl; img.alt = `Frame ${presentationIndex + 1}`;
     if (motionOK()) img.animate(moving({ opacity:0, transform:'scale(.99)' }, { opacity:1, transform:'none' }), { duration:220, easing:EASE_UI });
   }
+  // The next frame is decoded ahead, so advancing never waits on a large image
+  const upcoming = frames[presentationIndex + 1];
+  if (upcoming?.objectUrl) { const ahead = new Image(); ahead.decoding = 'async'; ahead.src = upcoming.objectUrl; }
   else img.removeAttribute('src');
   document.getElementById('presentation-empty').classList.toggle('hidden', !!frame.objectUrl);
   document.getElementById('presentation-action').textContent = frame.description || tr("Aucune action renseignée.");
@@ -4774,7 +4985,7 @@ function renderProductGalleryNow() {
   // A cover already shown keeps its URL, so a re-render paints it at once instead of reloading it
   const coverKey=`${project.updatedAt||''}|${project.thumbnailBlob?.size||''}|${project.coverBlob?.size||''}|${framesMeta[0]?.id||''}`;
   const cached=homeCoverUrls.get(project.id);
-  const preview=cached?.key===coverKey?Promise.resolve(cached.url):(project.thumbnailBlob?Promise.resolve(project.thumbnailBlob):project.coverBlob?Promise.resolve(project.coverBlob):framesMeta[0]?getOne('images',framesMeta[0].id).then(image=>image?.blob):Promise.resolve(null)).then(blob=>{
+  const preview=cached?.key===coverKey?Promise.resolve(cached.url):(project.thumbnailBlob?Promise.resolve(project.thumbnailBlob):project.coverBlob?Promise.resolve(project.coverBlob):framesMeta[0]?homeFrameCoverBlob(framesMeta[0].id):Promise.resolve(null)).then(blob=>{
    if(!blob)return null;if(cached)URL.revokeObjectURL(cached.url);
    const url=URL.createObjectURL(blob);homeCoverUrls.set(project.id,{key:coverKey,url});return url;
   });
@@ -5806,6 +6017,7 @@ document.fonts?.ready.then(() => { if (isEditorOpen()) fitProjectName(); });
 showHome().then(() => { if (!homeProjects.length) showOnboardingIfNeeded(); }).catch(err => { console.error(err); showToast(tr("Impossible de lire les projets. Autorisez le stockage de ce navigateur.")); });
 
 if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
+setTimeout(sweepStoredPreviews, 6000);
 
 </script>
 </body>
