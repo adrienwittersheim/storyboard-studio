@@ -8,7 +8,6 @@ It runs in the browser. Projects stay on your device; there is no account and
 no server.
 
 **Open it:** https://adrienwittersheim.github.io/storyboard-studio/
-(add `?demo` to start with a sample storyboard)
 
 ## Files
 
