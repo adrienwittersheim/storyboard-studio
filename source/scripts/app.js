@@ -4463,7 +4463,7 @@ bindSelectMenus();
 bindFollowSelection();
 // The title field is sized by measuring its text, so measure again once Inter has loaded
 document.fonts?.ready.then(() => { if (isEditorOpen()) fitProjectName(); });
-// ?demo opens the demonstration storyboard straight away (used by the landing page)
+// ?demo opens the demonstration storyboard straight away
 const startWithDemo = new URLSearchParams(location.search).has('demo');
 showHome().then(() => {
   // The page embedding the demo is told when it is on screen

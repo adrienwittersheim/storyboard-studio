@@ -1,13 +1,20 @@
 # Storyboard Studio
 
-A storyboard tool that runs entirely in the browser: import visuals, write the
-action and the voiceover, time each shot, present the sequence and export a
-clean PDF. No account and no server; projects are saved in the browser.
+A storyboard tool I made for my own motion design work: drop in frames, write
+the action and the voiceover, time each shot, play the sequence, export a PDF
+for the client.
 
-- `Stori-v2.html` is the whole app in one file. Open it in a browser.
-- `docs/` is the public site: `index.html` (landing page with a live demo) and
-  `app.html` (the same app). GitHub Pages can serve this folder as it is.
-- `source/` holds what the app is built from.
+It runs in the browser. Projects stay on your device; there is no account and
+no server.
+
+**Open it:** https://adrienwittersheim.github.io/storyboard-studio/
+(add `?demo` to start with a sample storyboard)
+
+## Files
+
+- `Stori-v2.html`: the whole app in one file. Open it in a browser.
+- `docs/index.html`: the same file, served by GitHub Pages.
+- `source/`: what the app is built from.
 
 ## Build
 
@@ -15,16 +22,7 @@ clean PDF. No account and no server; projects are saved in the browser.
 python3 source/build.py
 ```
 
-This rewrites `Stori-v2.html` and refreshes `docs/`. Python 3 is the only
-requirement; there is nothing to install.
-
-## Publish
-
-In the GitHub repository settings, under Pages, choose "Deploy from a branch",
-branch `main`, folder `/docs`. Once the address is known, set it as an absolute
-URL in the `og:image` tags of `source/index.html` and
-`source/landing/index.html` (link previews need an absolute address), then
-build again.
+Rewrites `Stori-v2.html` and `docs/index.html`. Needs Python 3 and nothing else.
 
 ## Browser support
 
@@ -34,3 +32,5 @@ Chrome and Edge 108+, Safari 16+, Firefox 121+.
 
 Inter (SIL Open Font License), pdf-lib (MIT), fontkit (MIT), PDF.js
 (Apache 2.0), SortableJS (MIT). Full notices are in the app, under Help.
+
+Adrien Wittersheim-Reichard, [adwth.com](https://adwth.com)
