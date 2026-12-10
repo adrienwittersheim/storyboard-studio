@@ -28,7 +28,7 @@ to the approved version.
 - **Handoff.** The PDF, or the project file (`.storyboard.json`, with every
   image and text), goes to the motion designers.
 
-French and English interface, light and dark appearance, keyboard shortcuts.
+French and English interface, keyboard shortcuts.
 
 ## Your data
 
